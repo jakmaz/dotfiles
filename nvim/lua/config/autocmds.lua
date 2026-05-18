@@ -22,3 +22,12 @@ vim.api.nvim_create_autocmd('FileChangedShellPost', {
   desc = 'Notify when file changed on disk',
   callback = function() vim.notify('File changed on disk. Buffer reloaded.', vim.log.levels.INFO) end,
 })
+
+-- Enable treesitter highlighting when a parser is available
+vim.api.nvim_create_autocmd('FileType', {
+  desc = 'Enable treesitter highlighting',
+  group = vim.api.nvim_create_augroup('treesitter-highlight', { clear = true }),
+  callback = function(args)
+    pcall(vim.treesitter.start, args.buf)
+  end,
+})
