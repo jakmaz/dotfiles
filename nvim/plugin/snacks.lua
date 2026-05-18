@@ -3,6 +3,18 @@ vim.pack.add { 'https://github.com/folke/snacks.nvim' }
 -- INIT BLOCK
 vim.g.snacks_animate = false
 
+-- Count plugins from vim.pack lockfile
+local function plugin_count()
+  local lockfile = vim.fs.joinpath(vim.fn.stdpath 'config', 'nvim-pack-lock.json')
+  local ok, data = pcall(function()
+    return vim.json.decode(table.concat(vim.fn.readfile(lockfile), '\n'))
+  end)
+  if ok and data and data.plugins then
+    return vim.tbl_count(data.plugins)
+  end
+  return 0
+end
+
 -- Create some toggle mappings
 Snacks.toggle.option('wrap', { name = 'Wrap' }):map '<leader>uw'
 Snacks.toggle.option('relativenumber', { name = 'Relative Number' }):map '<leader>uL'
@@ -135,7 +147,7 @@ require('snacks').setup {
       {
         align = 'center',
         padding = 1,
-        text = { { '󱐋 Loaded 51 plugins via vim.pack', hl = 'footer' } },
+        text = { { '󱐋 Loaded ' .. tostring(plugin_count()) .. ' plugins via vim.pack', hl = 'footer' } },
       },
     },
     enabled = true,
