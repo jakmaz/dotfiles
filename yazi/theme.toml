@@ -1,168 +1,116 @@
-# Oxocarbon Dark color palette (based on oxocarbon fennel code)
-# ---
-# base00 "#161616" bg
-# base01 "#262626" bg-2 (blend-hex base00 base06 0.085)
-# base02 "#393939" ui (blend-hex base00 base06 0.18)
-# base03 "#525252" ui-2 (blend-hex base00 base06 0.3)
-# base04 "#dde1e6" tx-2 (blend-hex base00 base06 0.82)
-# base05 "#f2f4f8" tx (blend-hex base00 base06 0.95)
-# base06 "#ffffff" bright
-# base07 "#08bdba" cyan-special
-# base08 "#3ddbd9" cyan
-# base09 "#78a9ff" blue
-# base10 "#ee5396" pink/error
-# base11 "#33b1ff" light-blue
-# base12 "#ff7eb6" magenta
-# base13 "#42be65" green
-# base14 "#be95ff" purple
-# base15 "#82cfff" ice-blue
-# blend  "#131313" blend color for UI
+[app]
+overall = { bg = "#161616" }
 
 [mgr]
-cwd = { fg = "#f2f4f8", bold = true } # base05
+cwd = { fg = "#cecece" }
 
-# Hovered
-hovered = { bg = "#262626" } # base01
-preview_hovered = { underline = true }
+find_keyword = { fg = "#c39900", italic = true }
+find_position = { fg = "#aeaeae", bg = "reset", italic = true }
 
-# Find
-find_keyword = { fg = "#ee5396", reversed = true } # base10 (error/pink)
-find_position = { fg = "#525252", bold = true, italic = true } # base03
+marker_copied = { fg = "#5bb661", bg = "#5bb661" }
+marker_cut = { fg = "#ed756e", bg = "#ed756e" }
+marker_marked = { fg = "#00baaa", bg = "#00baaa" }
+marker_selected = { fg = "#222222", bg = "#222222" }
 
-# Marker - using semantic colors from oxocarbon
-marker_copied = { fg = "#42be65", bg = "#42be65" } # base13 (green)
-marker_cut = { fg = "#ee5396", bg = "#ee5396" } # base10 (error/pink)
-marker_marked = { fg = "#08bdba", bg = "#08bdba" } # base07 (cyan-special)
-marker_selected = { fg = "#3ddbd9", bg = "#3ddbd9" } # base08 (cyan)
+count_copied = { fg = "#161616", bg = "#5bb661" }
+count_cut = { fg = "#161616", bg = "#ed756e" }
+count_selected = { fg = "#cecece", bg = "#222222" }
 
-# Count
-count_copied = { fg = "#42be65", bold = true, reversed = true } # base13 (green)
-count_cut = { fg = "#ee5396", bold = true, reversed = true } # base10 (error/pink)
-count_selected = { fg = "#3ddbd9", bold = true, reversed = true } # base08 (cyan)
-
-# Border
 border_symbol = "│"
-border_style = { fg = "#393939" } # base02
+border_style = { fg = "#2e2e2e" }
 
 [tabs]
-active = { fg = "#f2f4f8", bg = "#525252", bold = true } # base05, base03
-inactive = { fg = "#dde1e6", bg = "#393939" } # base04, base02
-sep_inner = { open = "", close = "" }
-sep_outer = { open = "", close = "" }
+active = { fg = "#eeeeee", bg = "#2e2e2e", bold = true }
+inactive = { fg = "#808080", bg = "#222222" }
 
 [mode]
-# Normal mode
-normal_main = { fg = "#f2f4f8", bg = "#525252", bold = true } # base05, base03
-normal_alt = { fg = "#dde1e6", bg = "#393939" } # base04, base02
+normal_main = { fg = "#161616", bg = "#3ba6f5", bold = true }
+normal_alt = { fg = "#3ba6f5", bg = "#222222" }
 
-# Select mode - using cyan colors like oxocarbon
-select_main = { fg = "#161616", bg = "#3ddbd9", bold = true } # base00, base08
-select_alt = { fg = "#3ddbd9", bg = "#262626" } # base08, base01
+select_main = { fg = "#161616", bg = "#5bb661", bold = true }
+select_alt = { fg = "#5bb661", bg = "#222222" }
 
-# Unset mode
-unset_main = { fg = "#161616", bg = "#3ddbd9", bold = true } # base00, base08
-unset_alt = { fg = "#3ddbd9", bg = "#262626" } # base08, base01
+unset_main = { fg = "#161616", bg = "#ed756e", bold = true }
+unset_alt = { fg = "#ed756e", bg = "#222222" }
+
+[indicator]
+parent = { fg = "#cecece", bg = "#222222" }
+current = { fg = "#eeeeee", bg = "#2e2e2e" }
+preview = { fg = "#cecece", bg = "#222222" }
 
 [status]
-overall = { fg = "#f2f4f8" } # base05
+overall = { fg = "#cecece", bg = "#121212" }
 
-# Completely flat status bar (no separators)
-sep_left = { open = "", close = "" }
-sep_right = { open = "", close = "" }
+progress_label = { fg = "#eeeeee", bold = true }
+progress_normal = { fg = "#5bb661", bg = "#222222" }
+progress_error = { fg = "#c39900", bg = "#ed756e" }
 
-# Permissions - following oxocarbon semantic assignments
-perm_type = { fg = "#78a9ff" } # base09 (blue)
-perm_read = { fg = "#82cfff" } # base15 (ice-blue) 
-perm_write = { fg = "#ee5396" } # base10 (error/pink)
-perm_exec = { fg = "#42be65" } # base13 (green)
-perm_sep = { fg = "#dde1e6" } # base04
-
-# Progress
-progress_label = { fg = "#161616" } # base00
-progress_normal = { fg = "#3ddbd9", bg = "#08bdba" } # base08, base07
-progress_error = { bg = "#ee5396" } # base10 (error/pink)
+perm_type = { fg = "#808080" }
+perm_read = { fg = "#c39900" }
+perm_write = { fg = "#ed756e" }
+perm_exec = { fg = "#5bb661" }
+perm_sep = { fg = "#555555" }
 
 [which]
-cols = 3
-mask = { bg = "#262626" } # base01
-cand = { fg = "#33b1ff", bold = true } # base11 (light-blue)
-rest = { fg = "#33b1ff", italic = true } # base11 (light-blue)
-desc = { fg = "#525252" } # base03
-separator = " "
-separator_style = { }
-
-[confirm]
-border = { fg = "#525252" } # base03
-title = { fg = "#525252", bold = true } # base03
-content = { fg = "#f2f4f8", bold = true } # base05
-list = { fg = "#f2f4f8" } # base05
-btn_yes = { fg = "#f2f4f8", bg = "#525252", bold = true } # base05, base03
-btn_no = { fg = "#dde1e6", bg = "#393939" } # base04, base02
-
-[spot]
-border = { fg = "#525252" } # base03
-title = { fg = "#525252", bold = true } # base03
-tbl_col = { fg = "#dde1e6" } # base04
-tbl_cell = { bg = "#262626" } # base01
-
-[notify]
-# Notification title - using oxocarbon semantic colors
-title_info = { fg = "#78a9ff" } # base09 (blue)
-title_warn = { fg = "#be95ff" } # base14 (purple) - oxocarbon uses this for warnings
-title_error = { fg = "#ee5396" } # base10 (error/pink)
-
-[pick]
-border = { fg = "#525252", bold = true } # base03
-active = { fg = "#f2f4f8" } # base05
-inactive = { fg = "#dde1e6" } # base04
-
-[input]
-border = { fg = "#525252" } # base03
-title = { fg = "#525252", bold = true } # base03
-value = { fg = "#f2f4f8" } # base05
-selected = { bg = "#262626" } # base01
-
-[cmp]
-border = { fg = "#525252", bold = true } # base03
-active = { fg = "#dde1e6", bg = "#262626" } # base04, base01
-inactive = { fg = "#dde1e6" } # base04
-
-[tasks]
-border = { fg = "#525252" } # base03
-title = { fg = "#525252", bold = true } # base03
-hovered = { bg = "#262626" } # base01
+mask = { bg = "#222222" }
+cand = { fg = "#00baaa" }
+rest = { fg = "#808080" }
+desc = { fg = "#aeaeae" }
+separator = "  "
+separator_style = { fg = "#3a3a3a" }
 
 [help]
-on = { fg = "#78a9ff" } # base09 (blue)
-run = { fg = "#3ddbd9" } # base08 (cyan)
-desc = { fg = "#525252", italic = true } # base03
-hovered = { bg = "#262626" } # base01
-footer = { fg = "#f2f4f8", bg = "#393939", bold = true } # base05, base02
+on = { fg = "#00baaa" }
+run = { fg = "#cecece" }
+desc = { fg = "#808080" }
+hovered = { bg = "#222222", bold = true }
+footer = { fg = "#cecece", bg = "#222222" }
+
+[notify]
+title_info = { fg = "#cecece" }
+title_warn = { fg = "#e48233" }
+title_error = { fg = "#ed756e" }
+
+[pick]
+border = { fg = "#2e2e2e" }
+active = { fg = "#eeeeee" }
+inactive = { fg = "#808080" }
+
+[input]
+border = { fg = "#2e2e2e" }
+value = { fg = "#cecece" }
+selected = { reversed = true }
+
+[confirm]
+border = { fg = "#2e2e2e" }
+title = { fg = "#cecece" }
+btn_yes = { reversed = true }
+
+[cmp]
+border = { fg = "#2e2e2e" }
+active = { fg = "#eeeeee" }
+
+[tasks]
+border = { fg = "#2e2e2e" }
+hovered = { fg = "#eeeeee", bold = true }
+
+[spot]
+border = { fg = "#2e2e2e" }
+title = { fg = "#cecece" }
+tbl_cell = { fg = "#cecece", reversed = true }
+tbl_col = { bold = true }
 
 [filetype]
 rules = [
-  # Images - using purple like oxocarbon
-  { mime = "image/*", fg = "#be95ff" }, # base14 (purple)
-
-  # Media - using light-blue
-  { mime = "video/*", fg = "#33b1ff" }, # base11 (light-blue)
-  { mime = "audio/*", fg = "#33b1ff" }, # base11 (light-blue)
-
-  # Broken symbolic link
-  { name = "*", is = "orphan", fg = "#525252", crossed = true }, # base03
-  { name = "*/", is = "orphan", fg = "#525252", crossed = true }, # base03
-
-  # Symbolic links - using cyan like oxocarbon Directory
-  { name = "*", is = "link", fg = "#3ddbd9" }, # base08 (cyan)
-  { name = "*/", is = "link", fg = "#3ddbd9" }, # base08 (cyan)
-
-  # Executable - using green
-  { name = "*", is = "exec", fg = "#42be65" }, # base13 (green)
-
-  # Empty files
-  { mime = "inode/empty", fg = "#525252" }, # base03
-
-  # Fallback - following oxocarbon Normal colors
-  { name = "*", fg = "#dde1e6" }, # base04 (normal text)
-  { name = "*/", fg = "#f2f4f8" } # base05 (primary text)
+  { mime = "image/*", fg = "#e48233" },
+  { mime = "{audio,video}/*", fg = "#968ff7" },
+  { mime = "application/*zip", fg = "#e48233" },
+  { mime = "application/x-{tar,bzip*,7z-compressed,xz,rar}", fg = "#e48233" },
+  { mime = "application/{pdf,doc,rtf}", fg = "#5bb661" },
+  { mime = "vfs/{absent,stale}", fg = "#555555" },
+  { url = "*", is = "orphan", bg = "#ed756e" },
+  { url = "*", is = "exec", fg = "#5bb661" },
+  { url = "*", is = "dummy", bg = "#ed756e" },
+  { url = "*/", is = "dummy", bg = "#ed756e" },
+  { url = "*/", fg = "#808080" },
 ]
