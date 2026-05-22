@@ -60,6 +60,10 @@ vim.keymap.set('n', '<C-u>', '<C-u>zz', { desc = 'Scroll up and center' })
 vim.keymap.set('n', 'n', 'nzzzv', { desc = 'Next search result centered' })
 vim.keymap.set('n', 'N', 'Nzzzv', { desc = 'Previous search result centered' })
 
+-- Navigate wrapped lines with arrow keys (gj/gk moves by visual line)
+vim.keymap.set({ 'n', 'v' }, '<Down>', 'gj', { noremap = true, silent = true, desc = 'Move down by visual line' })
+vim.keymap.set({ 'n', 'v' }, '<Up>', 'gk', { noremap = true, silent = true, desc = 'Move up by visual line' })
+
 -- Map Ctrl-h and Ctrl-k to replicate default actions of Ctrl-o and Ctrl-i which are used by harpoon
 vim.keymap.set('n', '<C-h>', '<C-o>', { desc = 'Jump back in jump list (same as Ctrl-o)' })
 vim.keymap.set('n', '<C-k>', '<C-i>', { desc = 'Jump forward in jump list (same as Ctrl-i)' })

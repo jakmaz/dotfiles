@@ -81,6 +81,9 @@ vim.opt.autoindent = true -- Copy indent from current line when starting a new o
 -- Disable line wrap
 vim.opt.wrap = false
 
+-- Break lines at word boundaries when wrap is enabled
+vim.opt.linebreak = true
+
 -- Disable native statusline (lualine will manage it)
 vim.opt.laststatus = 0
 
