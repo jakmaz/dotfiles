@@ -272,6 +272,95 @@ $env.config = {
     highlight_resolved_externals: false # true enables highlighting of external commands in the repl resolved by which.
     recursion_limit: 50 # the maximum number of times nushell allows recursion before stopping it
 
+    abbreviations: {
+        # just
+        jr: "just run"
+        jb: "just build"
+        jd: "just dev"
+        jt: "just test"
+        js: "just start"
+        jl: "just --list"
+        jc: "just clean"
+
+        # bun
+        bd: "bun run dev"
+        bb: "bun run build"
+        bs: "bun run start"
+        bo: "bun outdated"
+        ba: "bun add"
+        bt: "bun run test"
+        bl: "bun run lint"
+        bf: "bun run format"
+        bp: "bun run preview"
+        bv: "bun --version"
+        bnew: "bun create next-app"
+
+        # shadcn
+        bsi: "bunx --bun shadcn@latest init"
+        bsa: "bunx --bun shadcn@latest add"
+
+        # npm
+        nd: "npm run dev"
+        nb: "npm run build"
+        ns: "npm run start"
+        no: "npm outdated"
+        na: "npm install"
+        nt: "npm run test"
+        nl: "npm run lint"
+        nf: "npm run format"
+        np: "npm run preview"
+        nv: "npm --version"
+        nnew: "npx create-next-app"
+        nsi: "npx shadcn@latest init"
+        nsa: "npx shadcn@latest add"
+
+        # go
+        gb: "go build"
+        gr: "go run"
+        gt: "go test"
+        gta: "go test ./..."
+        gm: "go mod"
+        gmt: "go mod tidy"
+        gmv: "go mod verify"
+        gmi: "go mod init"
+        gf: "go fmt"
+        gc: "go clean"
+        gv: "go version"
+        gi: "go install"
+        gg: "go get"
+        ggu: "go get -u"
+        gwork: "go work"
+        gvet: "go vet"
+        gdoc: "go doc"
+        ggen: "go generate"
+        glist: "go list"
+        genv: "go env"
+
+        # docker
+        d: "docker"
+        dc: "docker compose"
+        dps: "docker ps"
+        di: "docker images"
+        dex: "docker exec -it"
+        dlog: "docker logs"
+        dstop: "docker stop"
+        drm: "docker rm"
+        drmi: "docker rmi"
+        dprune: "docker system prune"
+
+        # system/navigation
+        ll: "ls -la"
+        "..": "cd .."
+        "...": "cd ../.."
+        "....": "cd ../../.."
+
+        # tools
+        v: "nvim"
+        oc: "opencode"
+        lg: "lazygit"
+        ld: "lazydocker"
+    }
+
     plugins: {} # Per-plugin configuration. See https://www.nushell.sh/contributor-book/plugins.html#configuration.
 
     plugin_gc: {
@@ -937,110 +1026,23 @@ source ~/.local/share/atuin/init.nu
 
 # Aliases
 
-
-# Just aliases
-alias jr = just run
-alias jb = just build
-alias jd = just dev
-alias jt = just test
-alias js = just start
-alias jl = just --list
-alias jc = just clean
-
-# Bun aliases
-alias bd = bun run dev           # Start development server
-alias bb = bun run build         # Build your project
-alias bs = bun run start         # Run the production server
-alias bo = bun outdated          # Check for outdated packages
-alias ba = bun add               # Add new dependencies
-alias bt = bun run test          # Run tests (if configured)
-alias bl = bun run lint          # Lint your code (if configured)
-alias bf = bun run format        # Format your code (if configured)
-alias bp = bun run preview       # Preview the production build (if available)
-alias bv = bun --version         # Display Bun version
-alias bnew = bun create next-app # Scaffold a new Next.js project with Bun
-
-# Shadcn Aliases
-alias bsi = bunx --bun shadcn@latest init
-alias bsa = bunx --bun shadcn@latest add
-
-# Npm aliases (equivalent to Bun aliases but with 'n' prefix)
-alias nd = npm run dev           # Start development server
-alias nb = npm run build         # Build your project
-alias ns = npm run start         # Run the production server
-alias no = npm outdated          # Check for outdated packages
-alias na = npm install           # Install dependencies (or npm add for specific packages)
-alias nt = npm run test          # Run tests (if configured)
-alias nl = npm run lint          # Lint your code (if configured)
-alias nf = npm run format        # Format your code (if configured)
-alias np = npm run preview       # Preview the production build (if available)
-alias nv = npm --version         # Display npm version
-alias nnew = npx create-next-app # Scaffold a new Next.js project with npm
-
-# Shadcn Aliases for npm
-alias nsi = npx shadcn@latest init
-alias nsa = npx shadcn@latest add
-
-# Go aliases
-alias gb = go build              # Build the current package
-alias gr = go run                # Run a Go file
-alias gt = go test               # Run tests
-alias gta = go test ./...        # Test all packages
-alias gm = go mod                # Go module commands
-alias gmt = go mod tidy          # Clean up dependencies
-alias gmv = go mod verify        # Verify dependencies
-alias gmi = go mod init          # Initialize module
-alias gf = go fmt                # Format code
-alias gc = go clean              # Remove object files
-alias gv = go version            # Show Go version
-alias gi = go install           # Install packages
-alias gg = go get                # Download and install packages
-alias ggu = go get -u            # Update packages
-alias gwork = go work            # Go workspace commands
-alias gvet = go vet              # Examine Go source code
-alias gdoc = go doc              # Show documentation
-alias ggen = go generate         # Run code generators
-alias glist = go list            # List packages
-alias genv = go env              # Print Go environment
-
-# Docker aliases
-alias d = docker
-alias dc = docker-compose
-alias dps = docker ps
-alias di = docker images
-alias dex = docker exec -it
-alias dlog = docker logs
-alias dstop = docker stop
-alias drm = docker rm
-alias drmi = docker rmi
-alias dprune = docker system prune
-
-# System/navigation aliases
-alias ll = ls -la
-alias .. = cd ..
-alias ... = cd ../..
-alias .... = cd ../../..
+# Behavior overrides — keep as aliases so history stays short
 alias cp = cp -r
-
-# Other aliases
-alias v = nvim
 alias vim = nvim
+alias cd = z
+
+# Custom commands with args or specific behavior
 alias myip = curl ifconfig.me
 alias ports = netstat -tulpn
 alias path = echo $env.PATH | split row ':'
-alias oc = opencode
-alias nf = neofetch
-alias cd = z
-alias lg = lazygit
-alias ld = lazydocker
+alias moviessync = rsync -av --progress --ignore-existing `/Volumes/Jakub's SSD/Movies/` /Volumes/main-pool/Upload/Movies/
+alias tunnel = cloudflared --url localhost:
+
 def brewup [] {
     brew update
     brew upgrade
     brew cleanup
 }
-alias moviessync = rsync -av --progress --ignore-existing `/Volumes/Jakub's SSD/Movies/` /Volumes/main-pool/Upload/Movies/
-
-alias tunnel = cloudflared --url localhost:
 
 # Yazi function with directory changing capability
 def --env y [...args] {
