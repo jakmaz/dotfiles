@@ -1,58 +1,40 @@
 # Nushell Environment Config File
 #
-# version = "0.100.0"
+# version = "0.113.0"
 
 $env.PATH = (
-  $env.PATH 
-  | split row (char esep) 
-  | append '/opt/homebrew/bin' 
-  | append '/opt/homebrew/sbin'
-  | append '/usr/local/bin' 
-  | append '/Users/jakubmazur/.bun/bin'
-  | append '/Users/jakubmazur/go/bin'
-  | append '/Users/jakubmazur/.local/bin' # UV Posting
-  | uniq
+    $env.PATH
+    | append '/opt/homebrew/bin'
+    | append '/opt/homebrew/sbin'
+    | append '/usr/local/bin'
+    | append '/Users/jakubmazur/.bun/bin'
+    | append '/Users/jakubmazur/go/bin'
+    | append '/Users/jakubmazur/.local/bin'
+    | uniq
 )
 
 $env.EDITOR = "nvim"
 $env.VISUAL = "nvim"
 
-# Specifies how environment variables are:
-# - converted from a string to a value on Nushell startup (from_string)
-# - converted from a value back to a string when running external commands (to_string)
-# Note: The conversions happen *after* config.nu is loaded
-$env.ENV_CONVERSIONS = {
-    "PATH": {
-        from_string: { |s| $s | split row (char esep) | path expand --no-symlink }
-        to_string: { |v| $v | path expand --no-symlink | str join (char esep) }
-    }
-    "Path": {
-        from_string: { |s| $s | split row (char esep) | path expand --no-symlink }
-        to_string: { |v| $v | path expand --no-symlink | str join (char esep) }
-    }
+const NU_LIB_DIRS = [
+    ($nu.default-config-dir | path join 'scripts')
+    ($nu.data-dir | path join 'completions')
+]
+
+const NU_PLUGIN_DIRS = [
+    ($nu.default-config-dir | path join 'plugins')
+]
+
+let zoxide_init = ('~/.zoxide.nu' | path expand)
+if not ($zoxide_init | path exists) {
+    zoxide init nushell | save -f $zoxide_init
 }
 
-# Directories to search for scripts when calling source or use
-# The default for this is $nu.default-config-dir/scripts
-$env.NU_LIB_DIRS = [
-    ($nu.default-config-dir | path join 'scripts') # add <nushell-config-dir>/scripts
-    ($nu.data-dir | path join 'completions') # default home for nushell completions
-]
+$env.CARAPACE_BRIDGES = 'zsh,fish,bash,inshellisense'
 
-# Directories to search for plugin binaries when calling register
-# The default for this is $nu.default-config-dir/plugins
-$env.NU_PLUGIN_DIRS = [
-    ($nu.default-config-dir | path join 'plugins') # add <nushell-config-dir>/plugins
-]
-
-# Starship config
-# mkdir ~/.cache/starship
-# starship init nu | save -f ~/.cache/starship/init.nu
-
-# Zoxide
-zoxide init nushell | save -f ~/.zoxide.nu
-
-# Carapace
-$env.CARAPACE_BRIDGES = 'zsh,fish,bash,inshellisense' # optional
-mkdir ~/.cache/carapace
-carapace _carapace nushell | save --force ~/.cache/carapace/init.nu
+let carapace_cache = ('~/.cache/carapace' | path expand)
+let carapace_init = ($carapace_cache | path join 'init.nu')
+if not ($carapace_init | path exists) {
+    mkdir $carapace_cache
+    carapace _carapace nushell | save --force $carapace_init
+}
