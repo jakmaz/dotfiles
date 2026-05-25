@@ -59,6 +59,7 @@ source $ITEM_DIR/apple_music.sh
 source $ITEM_DIR/calendar.sh
 source $ITEM_DIR/wifi.sh
 source $ITEM_DIR/battery.sh
+source $ITEM_DIR/token_usage.sh
 source $ITEM_DIR/memory.sh
 source $ITEM_DIR/cpu.sh
 source $ITEM_DIR/pomodoro.sh
@@ -90,6 +91,7 @@ sketchybar --add bracket right_pill \
             calendar \
             wifi \
             battery \
+            token_usage \
             cpu \
             memory \
             pomodoro \
@@ -103,4 +105,3 @@ sketchybar --add bracket right_pill \
 
 ##### Force all scripts to run the first time (never do this in a script) #####
 sketchybar --update
-
