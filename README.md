@@ -4,26 +4,31 @@ Personal configuration files for macOS
 
 ![Setup Image](images/nvim.png)
 
-## Contents
+## Active
 
-| Tool | Description | Status |
-|------|-------------|--------|
-| **aerospace** | Tiling window manager | Not used |
-| **atuin** | Shell history sync | Active |
-| **ghostty** | Terminal emulator with custom shaders | Active |
-| **gitconfig** | Global Git configuration | Active |
-| **hammerspoon** | macOS automation | Not used |
-| **kanata** | Keyboard remapping with Colemak and hyper layers | Active |
-| **karabiner** | Key remapping | Not used |
-| **nushell** | Modern shell | Active |
-| **nvim** | Neovim with lazy.nvim | Active |
-| **opencode** | AI assistant | Active |
-| **sesh** | Session manager | Active |
-| **sketchybar** | Menu bar customization | Active |
-| **tmux** | Terminal multiplexer | Active |
-| **yabai** | Tiling window manager | Not used |
-| **yazi** | File manager | Active |
-| **zellij** | Terminal workspace manager | Not used |
+| Tool | Description |
+|------|-------------|
+| **atuin** | Shell history sync |
+| **ghostty** | Terminal emulator with custom shaders |
+| **gitconfig** | Global Git configuration |
+| **kanata** | Keyboard remapping with Colemak and hyper layers |
+| **nushell** | Modern shell |
+| **nvim** | Neovim with lazy.nvim |
+| **opencode** | AI assistant |
+| **sesh** | Session manager |
+| **sketchybar** | Menu bar customization |
+| **tmux** | Terminal multiplexer |
+| **yazi** | File manager |
+
+## Inactive / Not Used
+
+| Tool | Description |
+|------|-------------|
+| **aerospace** | Tiling window manager |
+| **hammerspoon** | macOS automation |
+| **karabiner** | Key remapping |
+| **yabai** | Tiling window manager |
+| **zellij** | Terminal workspace manager |
 
 ## Workflow
 
