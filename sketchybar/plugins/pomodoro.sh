@@ -4,30 +4,27 @@ STATE_FILE="/tmp/pomodoro_state"
 SIT_DURATION=1200  # 20 minutes in seconds
 STAND_DURATION=600  # 10 minutes in seconds
 
-# Initialize state file if it doesn't exist
-if [ ! -f "$STATE_FILE" ]; then
-    echo '{"running":false,"mode":"sit","end_time":0}' > "$STATE_FILE"
+# Initialize state file if it doesn't exist, or if it has the old JSON format
+if [ ! -f "$STATE_FILE" ] || grep -q "{" "$STATE_FILE"; then
+    echo 'RUNNING=false; MODE="sit"; END_TIME=0;' > "$STATE_FILE"
 fi
-
-# Read current state
-STATE=$(cat "$STATE_FILE")
-RUNNING=$(echo "$STATE" | jq -r '.running')
-MODE=$(echo "$STATE" | jq -r '.mode')
-END_TIME=$(echo "$STATE" | jq -r '.end_time')
 
 # Handle mouse click events
 if [ "$SENDER" = "mouse.clicked" ]; then
+    # Load state
+    source "$STATE_FILE"
+    
     case "$BUTTON" in
         "left")
             # Toggle running/stopped
             if [ "$RUNNING" = "true" ]; then
                 # Stop the timer
-                echo '{"running":false,"mode":"sit","end_time":0}' > "$STATE_FILE"
+                echo 'RUNNING=false; MODE="sit"; END_TIME=0;' > "$STATE_FILE"
                 sketchybar --animate tanh 15 --set "$NAME" y_offset=2 y_offset=0
             else
                 # Start fresh with 20 min sit
                 END_TIME=$(($(date +%s) + SIT_DURATION))
-                echo "{\"running\":true,\"mode\":\"sit\",\"end_time\":$END_TIME}" > "$STATE_FILE"
+                echo "RUNNING=true; MODE=\"sit\"; END_TIME=$END_TIME;" > "$STATE_FILE"
                 sketchybar --animate tanh 15 --set "$NAME" y_offset=2 y_offset=0
             fi
             ;;
@@ -36,23 +33,20 @@ if [ "$SENDER" = "mouse.clicked" ]; then
             if [ "$RUNNING" = "true" ]; then
                 if [ "$MODE" = "sit" ]; then
                     END_TIME=$(($(date +%s) + STAND_DURATION))
-                    echo "{\"running\":true,\"mode\":\"stand\",\"end_time\":$END_TIME}" > "$STATE_FILE"
+                    echo "RUNNING=true; MODE=\"stand\"; END_TIME=$END_TIME;" > "$STATE_FILE"
                 else
                     END_TIME=$(($(date +%s) + SIT_DURATION))
-                    echo "{\"running\":true,\"mode\":\"sit\",\"end_time\":$END_TIME}" > "$STATE_FILE"
+                    echo "RUNNING=true; MODE=\"sit\"; END_TIME=$END_TIME;" > "$STATE_FILE"
                 fi
                 # Animate icon bounce on skip
                 sketchybar --animate tanh 15 --set "$NAME" y_offset=2 y_offset=0
             fi
             ;;
     esac
-
-    # Re-read state after potential change
-    STATE=$(cat "$STATE_FILE")
-    RUNNING=$(echo "$STATE" | jq -r '.running')
-    MODE=$(echo "$STATE" | jq -r '.mode')
-    END_TIME=$(echo "$STATE" | jq -r '.end_time')
 fi
+
+# Load state (might have been updated by event)
+source "$STATE_FILE"
 
 # Update display based on current state
 if [ "$RUNNING" = "false" ]; then
@@ -68,7 +62,7 @@ else
         if [ "$MODE" = "sit" ]; then
             # Switch to stand
             END_TIME=$((CURRENT_TIME + STAND_DURATION))
-            echo "{\"running\":true,\"mode\":\"stand\",\"end_time\":$END_TIME}" > "$STATE_FILE"
+            echo "RUNNING=true; MODE=\"stand\"; END_TIME=$END_TIME;" > "$STATE_FILE"
             afplay /System/Library/Sounds/Glass.aiff &
             MODE="stand"
             TIME_LEFT=$STAND_DURATION
@@ -77,7 +71,7 @@ else
         else
             # Switch to sit
             END_TIME=$((CURRENT_TIME + SIT_DURATION))
-            echo "{\"running\":true,\"mode\":\"sit\",\"end_time\":$END_TIME}" > "$STATE_FILE"
+            echo "RUNNING=true; MODE=\"sit\"; END_TIME=$END_TIME;" > "$STATE_FILE"
             afplay /System/Library/Sounds/Glass.aiff &
             MODE="sit"
             TIME_LEFT=$SIT_DURATION

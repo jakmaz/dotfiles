@@ -3,8 +3,7 @@
 sketchybar --add item kanata right \
     --set kanata update_freq=30 \
     script="$PLUGIN_DIR/kanata.sh" \
-    icon=  \
-    icon.font="Hack Nerd Font:Bold:14" \
+    icon=􀇳  \
     icon.color=0xff666666 \
     padding_left=10 \
     label.drawing=off \

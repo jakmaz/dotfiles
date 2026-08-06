@@ -2,7 +2,7 @@
 
 sketchybar --add item wifi right \
     --set wifi update_freq=10 \
-    script="$PLUGIN_DIR/wifi.nu" \
+    script="$PLUGIN_DIR/wifi.sh" \
     label.drawing=off \
     --subscribe wifi wifi_change system_woke
 
