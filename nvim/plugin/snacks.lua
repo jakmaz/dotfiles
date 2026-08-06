@@ -173,6 +173,7 @@ require('snacks').setup {
         },
         { icon = '', key = 'f', desc = 'Find Files', action = ":lua Snacks.dashboard.pick('files')" },
         { icon = '', key = 'g', desc = 'Find Text', action = ":lua Snacks.dashboard.pick('live_grep')" },
+        { icon = '󰚰', key = 'u', desc = 'Update Plugins', action = ":lua vim.pack.update()" },
         { icon = ' ', key = 'q', desc = 'Quit', action = ':qa' },
       },
     },
@@ -244,6 +245,18 @@ map('n', '<leader>sq', function() Snacks.picker.qflist() end, { desc = 'Quickfix
 map('n', '<leader>sR', function() Snacks.picker.resume() end, { desc = 'Resume' })
 map('n', '<leader>su', function() Snacks.picker.undo() end, { desc = 'Undo History' })
 map('n', '<leader>uC', function() Snacks.picker.colorschemes() end, { desc = 'Colorschemes' })
+
+-- Todo comments picker
+map('n', '<leader>st', function()
+  -- Lazy register todo-comments source if not already registered
+  if not Snacks.picker.sources.todo_comments then
+    local ok, todo_snacks = pcall(require, 'todo-comments.snacks')
+    if ok and todo_snacks.source then
+      Snacks.picker.sources.todo_comments = todo_snacks.source
+    end
+  end
+  Snacks.picker.pick('todo_comments', {})
+end, { desc = 'Search Todos' })
 
 -- LSP
 map('n', 'gd', function() Snacks.picker.lsp_definitions() end, { desc = 'Goto Definition' })
