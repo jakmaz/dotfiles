@@ -2,6 +2,13 @@
 
 Quick reference for converting common Bash patterns to idiomatic Nushell.
 
+## Contents
+
+- Redirections, variables, strings, and conditionals
+- Loops, files, command substitution, and functions
+- Lists, records, processes, and JSON
+- Error handling and common migration patterns
+
 ## Redirections & Pipes
 
 | Bash                          | Nushell                                | Notes                    |
@@ -32,15 +39,24 @@ Quick reference for converting common Bash patterns to idiomatic Nushell.
 
 | Bash              | Nushell                             |
 | ----------------- | ----------------------------------- |
-| `${var^^}`        | `$var \| str upcase`                |
-| `${var,,}`        | `$var \| str downcase`              |
-| `${var:0:5}`      | `$var \| str substring 0..5`        |
+| `${var^^}`        | `$var \| str uppercase`             |
+| `${var,,}`        | `$var \| str lowercase`             |
+| `${var:0:5}`      | `$var \| str substring 0..<5`       |
 | `${#var}`         | `$var \| str length`                |
 | `${var/old/new}`  | `$var \| str replace old new`       |
 | `${var//old/new}` | `$var \| str replace --all old new` |
 | `${var%.ext}`     | `$var \| path parse \| get stem`    |
 
+Nu 0.114 also adds stream-specific `ignore` flags. Use them when they make a
+Bash redirection clearer: `ignore --stderr` consumes stderr, `ignore --stdout`
+consumes stdout, and `ignore --show-errors` keeps errors visible while updating
+`$env.LAST_EXIT_CODE`.
+
 ## Conditionals
+
+Use `if` for single boolean predicates and short threshold checks. When several
+branches dispatch on the same value, prefer `match` over an `if`/`else if`
+chain.
 
 ```bash
 # Bash
@@ -61,6 +77,26 @@ if $x > 10 {
     'medium'
 } else {
     'small'
+}
+```
+
+```bash
+# Bash case dispatch
+case "$status" in
+    ok) handle_ok ;;
+    error) handle_error ;;
+    pending) handle_pending ;;
+    *) handle_unknown ;;
+esac
+```
+
+```nu
+# Nushell — prefer match for enum-like or multi-branch dispatch
+match $status {
+    ok => { handle-ok }
+    error => { handle-error }
+    pending => { handle-pending }
+    _ => { handle-unknown }
 }
 ```
 
@@ -109,20 +145,24 @@ open file.txt | lines | each {|line| $line }
 
 ## File Operations
 
-| Bash                  | Nushell                          |
-| --------------------- | -------------------------------- |
-| `cat file`            | `open file` or `open --raw file` |
-| `wc -l file`          | `open file \| lines \| length`   |
-| `touch file`          | `touch file`                     |
-| `mkdir -p dir`        | `mkdir dir`                      |
-| `rm -rf dir`          | `rm -r dir`                      |
-| `cp src dst`          | `cp src dst`                     |
-| `mv src dst`          | `mv src dst`                     |
-| `find . -name "*.rs"` | `glob **/*.rs`                   |
-| `test -f file`        | `('file' \| path exists)`        |
-| `test -d dir`         | `('dir' \| path type) == dir`    |
-| `basename path`       | `'path' \| path basename`        |
-| `dirname path`        | `'path' \| path dirname`         |
+| Bash                  | Nushell                                                                         |
+| --------------------- | ------------------------------------------------------------------------------- |
+| `cat file`            | `open --raw file`                                                               |
+| `wc -l file`          | `open --raw file \| lines \| length`                                            |
+| `touch file`          | `touch file`                                                                    |
+| `mkdir -p dir`        | `mkdir dir`                                                                     |
+| `rm -rf dir`          | `rm -r -f dir`                                                                  |
+| `cp src dst`          | `cp src dst`                                                                    |
+| `mv src dst`          | `mv src dst`                                                                    |
+| `find . -name "*.rs"` | `glob **/*.rs`                                                                  |
+| `test -f file`        | `try { ('file' \| path expand --strict \| path type) == file } catch { false }` |
+| `test -d dir`         | `try { ('dir' \| path expand --strict \| path type) == dir } catch { false }`   |
+| `basename path`       | `'path' \| path basename`                                                       |
+| `dirname path`        | `'path' \| path dirname`                                                        |
+
+These are common-intent mappings, not byte-for-byte POSIX equivalences. In
+particular, `glob` differs from `find` in hidden-file, symlink, depth, and
+matching behavior; set its flags explicitly when those details matter.
 
 ## Command Substitution
 
@@ -214,7 +254,7 @@ curl -s api | jq '.data | sort_by(.date)'
 ```
 
 ```nu
-# Nushell — native structured data
+# Nushell — automatically parsed when Content-Type names a supported format
 http get api | get users | select name email
 http get api | get items | length
 http get api | get data | sort-by date
@@ -283,4 +323,19 @@ EOF
 # Nushell raw string
 r#'line 1
 line 2'#
+```
+
+### Semantic versions
+
+```bash
+# Bash — fragile lexical/manual version handling
+printf '%s\n' "$@" | sort -V
+IFS=. read -r major minor patch <<< "$version"
+```
+
+```nu
+# Nushell 0.114+ — SemVer values sort and bump correctly
+$versions | each { into semver } | sort
+$version | into semver | semver bump patch
+$version | into semver | $in in ('>=1.0.0' | into semver-range)
 ```

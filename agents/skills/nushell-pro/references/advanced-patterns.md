@@ -1,5 +1,13 @@
 # Advanced Nushell Patterns Reference
 
+## Contents
+
+- Performance and memory-efficient patterns
+- Nu 0.113/0.114 command behavior
+- Closures, streams, and iteration pitfalls
+- Error handling and stable diagnostics
+- Globs, custom data, row conditions, and debugging
+
 ## Performance Optimization
 
 ### Lazy vs eager evaluation
@@ -17,6 +25,31 @@ $data | length
 
 **Use lazy when:** Large files/streams, single-pass operations, memory constrained
 **Use eager when:** Small datasets (<10k rows), multiple operations on same data, random access needed
+
+> The lazy/eager split above is about **native** row-oriented streaming. For
+> **columnar** large-data work (heavy group-by/join/aggregation over big
+> CSV/Parquet), use the Polars plugin's lazy dataframes instead — see
+> [Dataframes](dataframes.md).
+
+### Inspect streams without collecting: `peek`
+
+Use `peek` when a command needs to inspect whether input is a stream, or sample
+the first few values, without forcing the whole stream into memory. It exposes
+the information through pipeline metadata, which you read with `metadata access`.
+
+```nu
+.. | peek 1 | metadata access {|md|
+    if $md.peek.stream {
+        # Keep the stream lazy; do not call `collect` just to inspect it.
+        $in
+    } else if ($md.peek.value?.0? != null) {
+        $in
+    }
+}
+```
+
+This is useful for commands that want different behavior for lists vs streams,
+or that need to decide based on a small sample while preserving streaming.
 
 ### Avoid repeated computation
 
@@ -71,13 +104,11 @@ ls **/*.nu | each --flatten {|f|
 ### Processing large files
 
 ```nu
-# Bad — loads entire file into memory then filters
-open large.log | lines | where {$in =~ 'ERROR'}
+# Bad — `collect` materializes the whole stream before filtering
+open large.log | lines | collect | where {$in =~ 'ERROR'}
 
-# Good — streams line by line
-open large.log | lines | each --flatten {|line|
-    if ($line =~ 'ERROR') { $line }
-}
+# Good — `where` preserves streaming input
+open large.log | lines | where {$in =~ 'ERROR'}
 ```
 
 ### Batched processing
@@ -88,6 +119,71 @@ open large.csv | chunks 1000 | each {|batch|
     $batch | process-batch
 } | flatten
 ```
+
+### `parse` stream behavior in 0.113+
+
+`parse` no longer implicitly splits byte/string streams into lines. It collects
+the stream and parses it as one input value. If you intend line-by-line parsing,
+insert `lines` explicitly:
+
+```nu
+# Whole-input parse: useful for multiline regexes
+open file.txt | parse -r r#'(?ms)^(?<id>\d+): (?<body>.*)$'#
+
+# Line-by-line parse
+open file.txt | lines | parse -r '^(?<level>\w+) (?<message>.*)$'
+```
+
+## Command Behavior Notes (0.113 / 0.114+)
+
+- `mkdir -v`, `mv -v`, and `rm -v` return structured tables. Script against
+  columns such as `path`, `created`, `deleted`, `error`, and `message` instead
+  of parsing human text.
+- `rm` and `mkdir` try the remaining path arguments even when one path errors.
+  Review partial-success behavior for destructive or setup scripts.
+- `from md` now defaults to concise output. Use `from md --verbose` when code
+  needs the full AST-style detail.
+- `watch`'s optional closure argument is deprecated. Pipe events into `each` or
+  iterate with `for event in (watch ...)`.
+- `grid` no longer accepts a single record as input. For table/list input it
+  still uses a `name` column by default when present; pass a column explicitly
+  when another field is intended, for example `ls | grid name`.
+- `metadata set --datasource-ls` was removed. Use
+  `metadata set --path-columns [name]` for path metadata on table columns.
+- On Unix-like systems, `kill -9 pid` shorthand is no longer accepted. Use
+  `kill -s 9 <pid>` (or `kill -s 0 <pid>` for signal 0 checks).
+- `finally` runs for cleanup but its return value does not override `try` or
+  `catch`. Use the `try`/`catch` result for values and keep `finally` for side
+  effects such as cleanup.
+- In 0.113.1, `to yaml` emits more idiomatic plain scalars where safe and uses
+  block style for multiline strings. Do not assert exact quotes around every
+  string in YAML golden tests.
+- Nu 0.114 supports POSIX-style `--` for builtins and ordinary custom commands,
+  which consume it before dash-prefixed positional values. `def --wrapped`
+  commands and known externs preserve/forward `--` to their rest arguments.
+- Use `run script.nu` for reusable pipeline-stage scripts. It is a parser
+  keyword, so the script must exist when the calling block is parsed. It accepts
+  pipeline input, runs isolated from the caller, and supports `--full-reparse`
+  for watch or repeated execution loops.
+- `try/catch` error records now expose structured diagnostics as `$err.details`;
+  `$err.json` was removed.
+- `str upcase` / `str downcase` are deprecated; use `str uppercase` /
+  `str lowercase`.
+- `split row` and `split column` support `--right` to count skipped splits from
+  the right side, useful for package/version strings.
+- `ignore` supports `--stderr`, `--stdout`, and `--show-errors` for precise
+  stream handling.
+- `append` accepts multiple values; `union`, `intersect`, `difference`,
+  `combinations`, and `permutations` cover common immutable list/set work.
+- `from kdl` / `to kdl` support KDL v2 data. `to nuon --pretty` enables the
+  current readable pretty formatting (two-space indentation and aligned table
+  columns in 0.114).
+- `lines` replaces invalid UTF-8 by default; use `lines --strict` when invalid
+  bytes should fail the pipeline.
+- `url encode` accepts binary input and `url decode --binary` can return binary
+  for non-UTF-8 data.
+- `0.1..0.3` now uses natural fractional steps (`0.1, 0.2, 0.3`) and rounds
+  serialized values to the step precision.
 
 ## Advanced Closure Patterns
 
@@ -178,7 +274,7 @@ def robust-fetch [url: string] {
 ### External command error handling with complete
 
 ```nu
-let result = (^cargo build o+e>| complete)
+let result = (^cargo build | complete)
 if $result.exit_code != 0 {
     print -e $'Build failed:\n($result.stderr)'
 } else {
@@ -186,10 +282,39 @@ if $result.exit_code != 0 {
 }
 ```
 
+### Terminal-width-independent diagnostic assertions
+
+Nested Nushell failures captured through `complete` are formatted for humans.
+ANSI styling, diagnostic `|` gutters, and PTY-width hard wrapping make raw
+`stderr` unsuitable for exact or contiguous substring assertions. Prefer
+structured `$err.details` for in-process tests. For a CLI boundary, normalize
+both the captured diagnostic and expected phrase before comparing:
+
+```nu
+def compact-diagnostic [value: any]: nothing -> string {
+    $value
+    | into string
+    | ansi strip
+    | str replace --all --regex r#'[\s|]+'# ''
+}
+
+(
+    assert str contains
+        (compact-diagnostic $result.stderr)
+        (compact-diagnostic 'License JSON exceeds 65536 UTF-8 bytes')
+)
+```
+
+Use a long, domain-specific expected phrase. Verify terminal-sensitive
+regressions with a narrow PTY as well as the normal test command.
+
 ### Suppress errors with `do -i` / `do -c`
 
 `do -i` (ignore errors) runs a closure and suppresses errors, returning null on failure.
-`do -c` (capture errors) catches errors and returns them as values.
+`do -c` (capture errors) turns failures inside the closure, including non-zero
+external exits, into Nushell pipeline errors. Those errors stop downstream
+commands unless an enclosing `try/catch` handles them; they are not ordinary
+record values.
 
 ```nu
 # Fire-and-forget — silently ignore failure
@@ -198,12 +323,16 @@ do -i { rm $old_file }
 # Concise default value pattern
 let config = (do -i { open settings.toml } | default {})
 
-# Capture errors as values (useful to abort downstream pipeline)
-let result = (do -c { ^failing-cmd })
+# Convert an external non-zero exit into a catchable Nushell error
+try {
+    do -c { ^failing-cmd }
+} catch {|err|
+    $err.details
+}
 
 # Compare error handling approaches:
 # do -i    — suppress error, return null (simplest)
-# do -c    — catch error as value, abort downstream pipeline on failure
+# do -c    — convert closure/external failures into pipeline errors
 # try/catch — inspect/log/recover from errors
 # complete  — full exit_code + stdout + stderr for externals
 ```
@@ -261,7 +390,7 @@ $table | where name =~ 'test'          # $it.name =~ 'test'
 ls | where type == file                # Simple and readable
 
 # Limitation: subexpressions need explicit $it
-ls | where ($it.name | str downcase) =~ readme
+ls | where ($it.name | str lowercase) =~ readme
 ```
 
 ### Closures — full flexibility

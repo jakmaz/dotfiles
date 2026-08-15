@@ -8,11 +8,16 @@ Write idiomatic, performant, secure, and maintainable [Nushell](https://www.nush
 
 - **Best Practices** — Naming conventions, type annotations, I/O signatures, functional pipeline style, string format priority, and formatting rules
 - **Security Hardening** — Injection prevention, path traversal protection, credential scoping, safe file/temp operations, environment sanitization
+- **Stable CLI Tests** — PTY-width-independent assertions for nested Nushell diagnostics
+- **IDE Diagnostics** — JSONL-aware `nu --ide-check` validation that catches errors even when the process exits successfully
+- **Daemon & E2E Smoke Tests** — Deadline-based readiness checks, isolated state, tracked jobs/PIDs, and guaranteed cleanup
 - **Code Review** — Comprehensive checklist covering security, correctness, style, performance, and robustness
-- **Anti-Pattern Detection** — 23 common mistakes with idiomatic fixes
+- **Anti-Pattern Detection** — 34 common mistakes with idiomatic fixes
 - **Type System** — Type hierarchy, complex types, type guards, null safety patterns
+- **Nu 0.114 Support** — Stricter type checking, explicit submodule imports, `run`, POSIX `--`, SemVer, spreadsheet import changes, and updated diagnostics
 - **Bash Conversion** — Side-by-side Bash-to-Nushell translation guide
 - **Performance** — Parallel processing with `par-each`, streaming patterns, memory-efficient techniques
+- **Data Processing** — Polars dataframes (lazy/eager), group-by, joins, window/sequence ops, nested list/struct data, reshaping, binning, time zones, SQL, column selectors, and large-data / columnar analytics
 
 ## Install
 
@@ -23,10 +28,10 @@ npx skills add hustcer/nushell-pro
 claude skill add --name nushell-pro hustcer/nushell-pro
 ```
 
-Or clone manually into your skills directory:
+Or clone manually into a skills-compatible runtime directory:
 
 ```bash
-git clone https://github.com/hustcer/nushell-pro.git ~/.claude/skills/nushell-pro
+git clone https://github.com/hustcer/nushell-pro.git /path/to/skills/nushell-pro
 ```
 
 ## Structure
@@ -34,13 +39,18 @@ git clone https://github.com/hustcer/nushell-pro.git ~/.claude/skills/nushell-pr
 ```
 nushell-pro/
 ├── SKILL.md                             # Main skill (core rules, always loaded)
+├── tests/
+│   └── validation-and-daemon-smoke.nu   # Executable IDE/job lifecycle regression test
 └── references/
+    ├── nu-0.114-migration.md            # Version migration and compatibility checklist
     ├── security.md                      # Threat model, safe patterns, Windows risks
     ├── script-review.md                 # Full review checklist (5 categories)
-    ├── anti-patterns.md                 # 23 anti-patterns with fixes
+    ├── anti-patterns.md                 # 34 anti-patterns with fixes
     ├── data-and-types.md                # Type system, collections, conversions
+    ├── dataframes.md                    # Polars dataframes: lazy/eager, group-by, joins, large data
     ├── advanced-patterns.md             # Streaming, closures, parallel, debugging
     ├── modules-and-scripts.md           # Modules, exports, testing, attributes
+    ├── daemon-and-e2e-smoke-tests.md    # Background jobs, readiness, isolation, cleanup
     ├── string-formats.md                # String type priority and rules
     └── bash-to-nushell.md               # Bash/POSIX conversion guide
 ```
@@ -58,7 +68,8 @@ nushell-pro/
 5. Implicit return — last expression is the return value
 6. Scoped environment — `def --env` when caller-side changes are needed
 7. Type safety — annotate parameters and I/O signatures
-8. Parallel ready — immutable code enables easy `par-each`
+8. Prefer `match` for branching — avoid long `if`/`else if` chains when dispatching on one value
+9. Parallel ready — immutable code enables easy `par-each`
 
 ### Security Model
 
@@ -79,6 +90,17 @@ The skill includes a 5-category review checklist:
 3. **Style** — naming, strings, formatting, documentation
 4. **Performance** — parallelism, streaming, caching
 5. **Robustness** — input validation, file safety, process management
+
+## Validation
+
+```bash
+nu --no-config-file --ide-check 100 tests/validation-and-daemon-smoke.nu
+nu --no-config-file tests/validation-and-daemon-smoke.nu
+```
+
+The executable smoke test creates its own temporary fixture, verifies JSONL IDE
+diagnostic classification, starts and tracks a controlled external child, and
+checks that the job and child PID disappear during cleanup.
 
 ## License
 

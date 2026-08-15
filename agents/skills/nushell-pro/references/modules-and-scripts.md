@@ -1,5 +1,12 @@
 # Nushell Modules & Scripts Reference
 
+## Contents
+
+- Module organization, exports, `main`, and submodules
+- Environment setup, inline modules, and imports
+- Scripts, `run`, named flags, shebangs, and attributes
+- Parse-time/runtime behavior and testing
+
 ## Module Organization
 
 ### File-form (simple modules)
@@ -67,12 +74,32 @@ use increment
 export module utils.nu      # Commands accessed as: my-module utils <cmd>
 ```
 
+Nu 0.114+ no longer imports exported submodules implicitly when the parent
+module is imported. If callers should reach a submodule through the parent
+namespace, re-export it explicitly from the parent:
+
+```nu
+export module utils {
+    export def clean [] { 'clean' }
+}
+
+export use utils             # Enables: my-module utils clean
+```
+
+Without the explicit `export use utils`, `use my-module` imports the parent
+exports but not `my-module utils clean`.
+
 ### `export use` — Flattens into parent namespace
 
 ```nu
 # mod.nu
 export use utils.nu *       # Commands accessed as: my-module <cmd>
 ```
+
+Use `export use utils.nu *` only when flattening the commands into the parent is
+the intended public API. Use `export use utils.nu` when preserving the submodule
+namespace is clearer. A `use` inside another module does not run the imported
+module's `export-env` block, matching the previous implicit behavior.
 
 ## Environment Setup
 
@@ -121,6 +148,40 @@ greet 'World'
 
 Definitions run first (regardless of position in file), then the script body runs top-to-bottom.
 
+### Pipeline scripts with `run` (Nu 0.114+)
+
+`run` lets a `.nu` script act as a pipeline stage. Prefer it when the script
+should transform pipeline input and keep its definitions isolated from the
+caller.
+
+```nu
+# shout.nu
+str uppercase
+```
+
+```nu
+'Hello Nushell!' | run shout.nu | str camel-case
+```
+
+If a top-level `def main` exists, `run` invokes it and passes pipeline input
+through the declared signature:
+
+```nu
+# length-plus.nu
+def main []: string -> int {
+    str length
+}
+
+'Hello' | run length-plus.nu
+```
+
+`run` is a parser keyword, so the target script file must already exist when the
+calling block is parsed; do not create the script earlier in the same parsed
+block and expect `run` to see it. Resolution uses the current directory,
+`NU_LIB_DIRS`, or explicit paths; it does not search `PATH`. Use
+`run --full-reparse script.nu` when the script file can change between
+invocations, such as file-watch loops or tests that regenerate the script.
+
 ### Parameterized scripts with main
 
 ```nu
@@ -153,6 +214,34 @@ nu myscript.nu test      # => Testing...
 
 **Important:** You must define a `main` command for subcommands to be accessible. An empty `def main [] {}` suffices.
 
+### Multiline calls with named flags
+
+When calling custom commands with named flags, keep short invocations on one
+line. If a call must span lines, wrap the whole invocation in parentheses. A
+bare newline can end the command before the flags are parsed.
+
+```nu
+# Good
+deploy staging --target api --dry-run
+
+# Good
+let plan = (
+    deploy staging
+        --target api
+        --dry-run
+)
+
+# Bad
+deploy staging
+--target api
+--dry-run
+```
+
+A multiline closure argument is the exception: braces keep the parser inside
+the call, so flags on the closing-brace line — for example
+`wait-until { ... } --timeout 3sec` — parse as part of the same invocation
+without extra parentheses.
+
 ### Shebang
 
 ```nu
@@ -178,6 +267,7 @@ For stdin access: `#!/usr/bin/env -S nu --stdin`
 | `const` values         | Yes             | No (already resolved) |
 | `let` values           | No              | Yes                   |
 | `source` / `use` paths | Must be known   | N/A                   |
+| `run` script paths     | File must exist | Runs isolated         |
 | Type checking          | Yes             | Some                  |
 | `def` names            | Must be literal | N/A                   |
 | Syntax errors          | Caught here     | N/A                   |
@@ -246,6 +336,37 @@ def "assert positive" [n: int] {
     }
 }
 ```
+
+### Stable assertions for nested Nushell diagnostics
+
+Rendered diagnostics from `nu script.nu | complete` are presentation text, not
+a stable protocol. They may include ANSI sequences and `|` gutters, and can
+hard-wrap according to PTY width, sometimes inside words. Direct substring checks can pass
+in CI but fail in a narrower interactive terminal.
+
+Prefer direct `try/catch` and `$err.details` for in-process tests. When a CLI
+integration test must inspect rendered `stderr`, normalize both values:
+
+```nu
+def diagnostic-text [value: any]: nothing -> string {
+    $value
+    | into string
+    | ansi strip
+    | str replace --all --regex r#'[\s|]+'# ''
+}
+
+def "assert diagnostic contains" [value: any, expected: string] {
+    assert str contains (diagnostic-text $value) (diagnostic-text $expected)
+}
+
+let result = (^nu failing-script.nu | complete)
+assert not equal $result.exit_code 0
+assert diagnostic contains $result.stderr 'OpenSSL key generation failed'
+```
+
+Use a long, domain-specific phrase to keep the normalized assertion selective.
+For a regression involving diagnostics or tables, also run the test under a
+narrow PTY such as `stty cols 24 && nu tests/example.nu`.
 
 ### Basic test framework (without Nupm)
 

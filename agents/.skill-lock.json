@@ -1,0 +1,59 @@
+{
+  "version": 3,
+  "skills": {
+    "nushell-pro": {
+      "source": "hustcer/nushell-pro",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/hustcer/nushell-pro.git",
+      "skillPath": "SKILL.md",
+      "skillFolderHash": "a560c2c218edc4bf71c5d5993ea88f98756eb032",
+      "installedAt": "2026-08-15T20:47:21.022Z",
+      "updatedAt": "2026-08-15T20:47:21.022Z"
+    },
+    "find-skills": {
+      "source": "vercel-labs/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/skills.git",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "skillFolderHash": "76a98a285cb0434f3d39e1a873823556330e398b",
+      "installedAt": "2026-08-15T20:47:27.714Z",
+      "updatedAt": "2026-08-15T20:47:27.714Z"
+    },
+    "typst": {
+      "source": "lucifer1004/claude-skill-typst",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lucifer1004/claude-skill-typst.git",
+      "skillPath": "skills/typst/SKILL.md",
+      "skillFolderHash": "4f2c3a83d58dbb62d3dea0e41e9a6e327cfdd1f8",
+      "installedAt": "2026-08-15T20:47:33.878Z",
+      "updatedAt": "2026-08-15T20:47:33.878Z"
+    },
+    "postgresql-table-design": {
+      "source": "wshobson/agents",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/wshobson/agents.git",
+      "skillPath": "plugins/database-design/skills/postgresql/SKILL.md",
+      "skillFolderHash": "af5f00c55b492ba36ea67d34393fb3003ad320d2",
+      "installedAt": "2026-08-15T20:47:52.983Z",
+      "updatedAt": "2026-08-15T20:47:52.983Z"
+    }
+  },
+  "dismissed": {
+    "findSkillsPrompt": true
+  },
+  "lastSelectedAgents": [
+    "amp",
+    "antigravity",
+    "antigravity-cli",
+    "cline",
+    "codex",
+    "cursor",
+    "deepagents",
+    "gemini-cli",
+    "github-copilot",
+    "kimi-code-cli",
+    "opencode",
+    "warp",
+    "zed"
+  ]
+}

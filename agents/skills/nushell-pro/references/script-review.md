@@ -10,12 +10,13 @@ Comprehensive checklist for reviewing Nushell scripts. Check items in order of p
 
 - [ ] No `nu -c $variable` with untrusted input
 - [ ] No `source $variable` with runtime paths (must be `const`)
+- [ ] No `run` of untrusted `.nu` script paths; `run` targets must be parse-time constants
 - [ ] No `^sh -c`, `^bash -c`, or `^cmd.exe /C` with interpolated user input
 - [ ] No `run-external` with user-controlled command names
 
 ### Path safety
 
-- [ ] User-provided paths validated with `path expand` + prefix check
+- [ ] Existing user-provided paths validated with strict expansion + `path relative-to`; no string-prefix containment checks
 - [ ] No raw `open $user_input` without path traversal guard
 - [ ] `..` sequences in user paths detected and rejected
 - [ ] Base directory enforcement for file operations
@@ -29,15 +30,15 @@ Comprehensive checklist for reviewing Nushell scripts. Check items in order of p
 
 ### Destructive operations
 
-- [ ] `rm` operations validate target path (not `/`, not `$nu.home-path`)
+- [ ] `rm` operations validate target path (not `/`, not `$nu.home-dir`)
 - [ ] Glob patterns from user input are validated (no unintended expansion)
 - [ ] `--depth` limits on `glob` to prevent DoS on large trees
 
 ### Temp files
 
-- [ ] Temp files created with `^mktemp`, not predictable paths
+- [ ] Temp files created with built-in `mktemp`, not predictable paths
 - [ ] Temp files cleaned up in `try/catch` or equivalent
-- [ ] Temp directories use `^mktemp -d`
+- [ ] Temp directories use `mktemp --directory`
 
 ### Environment safety
 
@@ -55,13 +56,18 @@ Comprehensive checklist for reviewing Nushell scripts. Check items in order of p
 - [ ] I/O pipeline signatures (`]: type -> type {`) match actual behavior
 - [ ] Complex types use proper syntax: `record<name: string>`, `list<int>`, `table<col: type>`
 - [ ] Optional parameters use `?` suffix: `name?: string`
+- [ ] Optional params and typed named options without defaults are handled as `oneof<T, nothing>`; boolean switch flags remain `bool`
 - [ ] Rest parameters typed: `...args: string`
+- [ ] Runtime assignment annotations are valid under Nu 0.114's default `enforce-runtime-annotations`
 
 ### Error handling
 
 - [ ] Fallible operations wrapped in `try/catch`
 - [ ] External commands checked with `complete` when exit code matters
+- [ ] Tests do not assert raw nested-Nu diagnostics without normalizing ANSI, PTY wrapping, and `|` gutters
 - [ ] `catch` blocks include meaningful error context (not empty)
+- [ ] `finally` used for cleanup side effects, not as the returned value
+- [ ] `catch` blocks read `$err.details` for structured diagnostics, not removed `$err.json`
 - [ ] Custom errors include `label` with `span` for good error messages
 - [ ] No bare `error make {msg: '...'}` without span when metadata is available
 
@@ -77,8 +83,13 @@ Comprehensive checklist for reviewing Nushell scripts. Check items in order of p
 - [ ] `for` not used as final expression (returns null, use `each`)
 - [ ] `mut` variables not captured in closures (will error)
 - [ ] `source`/`use` paths are `const`, not `let`
+- [ ] Long `if`/`else if` chains on one value prefer `match` unless `if` is clearer
+- [ ] `if`/`match` expressions have `else`/`_` fallbacks when a non-null output is required
 - [ ] `each` not used on single records (use `items` or `transpose`)
+- [ ] `parse` gets `lines` first when line-by-line parsing of stream input is intended
 - [ ] Correct operator: `>` in non-pipeline context is comparison, not redirect
+- [ ] Multiline custom command calls with named flags are one-line or wrapped in parentheses
+- [ ] SemVer logic uses `into semver` / `into semver-range` / `semver bump`, not string surgery
 
 ### External commands
 
@@ -86,6 +97,7 @@ Comprehensive checklist for reviewing Nushell scripts. Check items in order of p
 - [ ] `find` (Nushell builtin) vs `^find` (Unix) distinction maintained
 - [ ] `sort` (Nushell builtin) vs `^sort` (Unix) distinction maintained
 - [ ] Arguments to external commands separated (not concatenated strings)
+- [ ] Format strings passed to external commands use double quotes for simple escapes, or `char tab` / `char nl` when interpolation is needed
 
 ---
 
@@ -104,8 +116,11 @@ Comprehensive checklist for reviewing Nushell scripts. Check items in order of p
 - [ ] Bare words in arrays: `[foo bar]` not `["foo" "bar"]`
 - [ ] Single quotes for simple strings: `'hello'` not `"hello"`
 - [ ] Single-quoted interpolation preferred: `$'val: ($x)'` not `$"val: ($x)"`
+- [ ] Strings needing a **literal** `(` use `$"...\(..."`, never `$'...'` — in
+      `$'...'` the paren always opens an expression and `\(` does not escape it
 - [ ] Double quotes only when escape sequences needed: `"\n"`, `"\t"`
 - [ ] Raw strings for regex: `r#'pattern'#`
+- [ ] `str uppercase` / `str lowercase` used instead of deprecated `str upcase` / `str downcase`
 
 ### Pipeline & functional style
 
@@ -114,6 +129,7 @@ Comprehensive checklist for reviewing Nushell scripts. Check items in order of p
 - [ ] `ls | where size > 1mb` instead of manual filtering
 - [ ] `enumerate` instead of manual index counters
 - [ ] `reduce` instead of `mut` accumulator + `for`
+- [ ] `match` preferred for multi-branch dispatch on a single value
 
 ### Formatting
 
@@ -134,6 +150,7 @@ Comprehensive checklist for reviewing Nushell scripts. Check items in order of p
 
 - [ ] Only necessary definitions are `export`-ed
 - [ ] `export def main` used when command matches module name
+- [ ] Submodules are re-exported explicitly when callers need the submodule namespace in Nu 0.114+
 - [ ] Private helpers are not exported
 - [ ] `export-env` for environment setup blocks
 
@@ -153,6 +170,7 @@ Comprehensive checklist for reviewing Nushell scripts. Check items in order of p
 - [ ] `each --flatten` for streaming nested results
 - [ ] Large files not loaded entirely when streaming suffices
 - [ ] `lines` + pipeline for line-by-line processing of large files
+- [ ] `peek` used for stream metadata/sample inspection instead of collecting
 - [ ] `first N` / `take while` to limit processing early
 
 ### Caching & computation
@@ -178,6 +196,10 @@ Comprehensive checklist for reviewing Nushell scripts. Check items in order of p
 - [ ] `path exists` checked before `open` when file may not exist
 - [ ] `save --force` used intentionally (overwrites without warning)
 - [ ] File encoding handled appropriately (`open --raw` for binary)
+- [ ] `from xlsx` / `from ods` output handled as a record of sheet tables
+- [ ] Spreadsheet imports use `--noheaders`, `--first-row`, or `--prefer-integers` instead of removed `--header-row`
+- [ ] `mkdir -v` / `mv -v` / `rm -v` outputs treated as tables, not parsed text
+- [ ] `rm` / `mkdir` partial-success behavior considered when multiple paths are passed
 
 ### Process management
 
