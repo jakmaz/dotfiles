@@ -61,14 +61,14 @@ The keyboard setup uses **Kanata** for key mapping with a hyper layer system. Wh
    git clone https://github.com/jakmaz/dotfiles.git ~/git/dotfiles
    ```
 
-2. **Use GNU Stow to create symlinks:**
+2. **Run setup script to create symlinks:**
 
    ```bash
    cd ~/git/dotfiles
-   stow .
+   nu setup.nu
    ```
 
-   This command will automatically symlink all configuration files into their correct locations based on the `.stowrc` settings.
+   This script will automatically symlink all configuration files and CLI scripts to their correct locations (`~/.config/`, `$HOME`, and `~/.local/bin/`).
 
 3. **Configure Hammerspoon (if using):**
 

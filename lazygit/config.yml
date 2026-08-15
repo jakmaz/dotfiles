@@ -1,0 +1,41 @@
+customCommands:
+  - key: "<c-a>"
+    context: "global"
+    command: >-
+      gh run list --limit 20
+      --json status,conclusion,workflowName,displayTitle,headBranch,event,databaseId
+      --jq 'def trunc(n): if length > n then .[:n - 3] + "..." else . end; def result: if .conclusion == "success" then "PASS" elif .conclusion == "skipped" then "SKIP" elif .conclusion == null then "RUN " + .status else "FAIL " + .conclusion end; .[] | "\(result | trunc(14))  \(.workflowName | trunc(12))  #\(.databaseId)  \(.displayTitle | trunc(44))"'
+    description: "Show GitHub Actions runs"
+    output: popup
+    outputTitle: "GitHub Actions"
+gui:
+  language: en
+  theme:
+    activeBorderColor:
+      - '#cecece'
+      - bold
+    inactiveBorderColor:
+      - '#3a3a3a'
+    searchingActiveBorderColor:
+      - '#cecece'
+      - bold
+    optionsTextColor:
+      - '#ed756e'
+    selectedLineBgColor:
+      - '#222222'
+    inactiveViewSelectedLineBgColor:
+      - '#2e2e2e'
+    cherryPickedCommitFgColor:
+      - '#ed756e'
+    cherryPickedCommitBgColor:
+      - '#3ba6f5'
+    markedBaseCommitFgColor:
+      - '#ed756e'
+    markedBaseCommitBgColor:
+      - '#c39900'
+    unstagedChangesColor:
+      - '#ed756e'
+    defaultFgColor:
+      - '#cecece'
+  authorColors:
+    '*': '#968ff7'
