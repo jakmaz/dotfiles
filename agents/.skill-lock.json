@@ -36,6 +36,43 @@
       "skillFolderHash": "af5f00c55b492ba36ea67d34393fb3003ad320d2",
       "installedAt": "2026-08-15T20:47:52.983Z",
       "updatedAt": "2026-08-15T20:47:52.983Z"
+    },
+    "use-railway": {
+      "source": "railwayapp/railway-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/railwayapp/railway-skills.git",
+      "skillPath": "plugins/railway/skills/use-railway/SKILL.md",
+      "skillFolderHash": "bb3efd4b3dc2f5e1c23782d0ecc6bac0280800ca",
+      "installedAt": "2026-08-15T20:53:47.671Z",
+      "updatedAt": "2026-08-15T20:53:47.671Z"
+    },
+    "frontend-design": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/anthropics/skills.git",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "skillFolderHash": "0d5b74a14bdf3ebcd64f352d06376a2ef05ed296",
+      "pluginName": "example-skills",
+      "installedAt": "2026-08-15T20:54:34.886Z",
+      "updatedAt": "2026-08-15T20:54:34.886Z"
+    },
+    "framer-motion-animator": {
+      "source": "patricio0312rev/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/patricio0312rev/skills.git",
+      "skillPath": "frontend/framer-motion-animator/SKILL.md",
+      "skillFolderHash": "6a87b2e36a814f630f15f887efa28a19094ee45c",
+      "installedAt": "2026-08-15T20:55:38.554Z",
+      "updatedAt": "2026-08-15T20:55:38.554Z"
+    },
+    "cli-just": {
+      "source": "paulrberg/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/paulrberg/agent-skills.git",
+      "skillPath": "skills/cli-just/SKILL.md",
+      "skillFolderHash": "ee473c0bb7c6ade1fb9b3319fb0ed98234d2a2d1",
+      "installedAt": "2026-08-15T20:56:08.343Z",
+      "updatedAt": "2026-08-15T20:56:08.343Z"
     }
   },
   "dismissed": {
