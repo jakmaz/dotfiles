@@ -12,7 +12,7 @@
   "buffer_line_height": {
     "custom": 1.5
   },
-  "relative_line_numbers": true,
+  "relative_line_numbers": "enabled",
   "scrollbar": {
     "show": "auto"
   },
@@ -81,12 +81,11 @@
       "type": "registry"
     }
   },
-  "assistant": {
+  "agent": {
     "default_model": {
       "provider": "copilot_chat",
       "model": "gpt-4o"
     },
-    "version": "2"
   },
 
   // Language Specific Settings
