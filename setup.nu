@@ -4,24 +4,29 @@
 # Links configuration directories and files to their expected destinations.
 
 def link-item [src_name: string, dst_expr: string, dotfiles: string] {
-    let src_path = ($"($dotfiles)/($src_name)")
-    let dst_path = ($dst_expr | path expand)
+    let src_path = ($"($dotfiles)/($src_name)" | path expand)
+    let dst_path = ($dst_expr | str replace "~" $env.HOME)
 
     if not ($src_path | path exists) {
         print $"⚠️  Skipping ($src_name): source does not exist at ($src_path)"
         return
     }
 
+    if ($src_path == $dst_path) {
+        print $"⚠️  Skipping ($src_name): source and destination are identical"
+        return
+    }
+
     mkdir ($dst_path | path dirname)
 
-    # Safely handle existing destination (unlink symlink or remove real file/dir), then link
-    bash -c $"if [ -L '($dst_path)' ]; then unlink '($dst_path)'; elif [ -e '($dst_path)' ]; then rm -rf '($dst_path)'; fi; ln -s '($src_path)' '($dst_path)'"
+    # Safely remove existing destination and create symlink (-n prevents following symlinks to dirs)
+    bash -c $"rm -rf '($dst_path)' 2>/dev/null || true; ln -sfn '($src_path)' '($dst_path)'"
 
     print $"✓ Linked ($src_name) -> ($dst_expr)"
 }
 
 def main [] {
-    let dotfiles = ($env.FILE_PWD)
+    let dotfiles = ("." | path expand)
 
     let mappings = [
         [src, dst];
@@ -43,6 +48,7 @@ def main [] {
         ["karabiner",    "~/.config/karabiner"]
         ["yabai",        "~/.config/yabai"]
         ["cmux",         "~/.config/cmux"]
+        ["zed",          "~/.config/zed"]
         ["gitconfig",    "~/.gitconfig"]
         ["zshrc",        "~/.zshrc"]
         ["bunfig.toml",  "~/.bunfig.toml"]
@@ -55,7 +61,7 @@ def main [] {
     }
 
     # Link scripts to ~/.local/bin
-    let local_bin = ("~/.local/bin" | path expand)
+    let local_bin = ("~/.local/bin" | str replace "~" $env.HOME)
     mkdir $local_bin
 
     let script_files = (ls ($"($dotfiles)/scripts") | where type == 'file' | get name)
@@ -67,7 +73,7 @@ def main [] {
         # Ensure executable
         run-external "chmod" "+x" $script
 
-        bash -c $"if [ -L '($target_script)' ]; then unlink '($target_script)'; elif [ -e '($target_script)' ]; then rm -f '($target_script)'; fi; ln -s '($script)' '($target_script)'"
+        bash -c $"rm -f '($target_script)' 2>/dev/null || true; ln -sfn '($script)' '($target_script)'"
 
         print $"✓ Linked script ($script_name) -> ~/.local/bin/($script_name)"
     }

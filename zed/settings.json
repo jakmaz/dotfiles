@@ -1,0 +1,118 @@
+{
+  // UI & Font Settings
+  "diff_view_style": "unified",
+  "cursor_shape": "bar",
+  "cursor_blink": false,
+  "text_rendering_mode": "platform_default",
+  "ui_font_family": "JetBrains Mono",
+  "ui_font_size": 16,
+  "buffer_font_family": "JetBrains Mono",
+  "buffer_font_size": 20.0,
+  "buffer_font_weight": 400.0,
+  "buffer_line_height": {
+    "custom": 1.5
+  },
+  "relative_line_numbers": true,
+  "scrollbar": {
+    "show": "auto"
+  },
+  "icon_theme": {
+    "mode": "light",
+    "light": "Zed (Default)",
+    "dark": "Zed (Default)"
+  },
+  "theme": {
+    "mode": "dark",
+    "light": "One Light",
+    "dark": "Oxide"
+  },
+
+  // Vim Mode & Keymap Base
+  "vim_mode": true,
+  "base_keymap": "JetBrains",
+
+  // Formatting & LSP
+  "format_on_save": "on",
+
+  // Panel Docking
+  "project_panel": {
+    "dock": "left"
+  },
+  "outline_panel": {
+    "dock": "left"
+  },
+  "collaboration_panel": {
+    "dock": "left"
+  },
+  "git_panel": {
+    "tree_view": true,
+    "dock": "left"
+  },
+
+  // Tabs & Tab Bar
+  "tab_bar": {
+    "show_nav_history_buttons": false
+  },
+  "tabs": {
+    "close_position": "right",
+    "file_icons": true,
+    "git_status": true
+  },
+
+  // Predictions
+  "show_edit_predictions": false,
+  "edit_predictions": {
+    "disabled_globs": [".env", "week1/htdp.rkt"]
+  },
+
+  // Terminal Settings
+  "terminal": {
+    "font_family": "MesloLGS NF",
+    "font_size": 12,
+    "working_directory": "current_project_directory"
+  },
+
+  // AI & Assistant Settings
+  "agent_servers": {
+    "opencode": {
+      "default_config_options": {
+        "model": "opencode/nemotron-3-ultra-free"
+      },
+      "type": "registry"
+    }
+  },
+  "assistant": {
+    "default_model": {
+      "provider": "copilot_chat",
+      "model": "gpt-4o"
+    },
+    "version": "2"
+  },
+
+  // Language Specific Settings
+  "languages": {
+    "TypeScript": {
+      "inlay_hints": {
+        "enabled": false,
+        "show_parameter_hints": false,
+        "show_other_hints": true,
+        "show_type_hints": true
+      },
+      "code_actions_on_format": {
+        "source.organizeImports": true,
+        "source.fixAll.eslint": true
+      }
+    },
+    "TSX": {
+      "code_actions_on_format": {
+        "source.organizeImports": true
+      }
+    }
+  },
+
+  // Telemetry Settings
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false
+  }
+}

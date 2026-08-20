@@ -1,0 +1,6 @@
+# Ignore runtime generated files and directories
+conversations/
+embeddings/
+prompts/
+*.tmp*
+.DS_Store
