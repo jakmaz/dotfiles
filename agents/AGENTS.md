@@ -18,7 +18,7 @@ I wanted to share some of my preferences here so we can be more aligned as we wo
 ## Workflow, Git & Safety
 
 - **Analyze before coding**: Before implementing, analyze the existing codebase and external knowledge if needed, and ask meaningful questions — don't jump straight into code.
-- **Do not commit changes unless explicitly asked to**: Never run `git commit` unless directed by the user. When asked to commit, always use lowercase conventional commit messages (e.g., `feat: ...`, `fix: ...`, `refactor: ...`, `chore: ...`).
+- **Do not commit changes unless explicitly asked to**: Never run `git commit` unless directed by the user. When asked to commit, always use lowercase conventional commit messages (e.g., `feat: ...`, `fix: ...`, `refactor: ...`, `chore: ...`). Include a body/description only for non-trivial changes where the rationale, context, or trade-offs are not obvious from the subject line and diff.
 - **Flag large refactors**: If a change would require significant refactoring, flag it and discuss the approach instead of silently rewriting half the codebase.
 - **Blast radius**: Never touch production, live databases, or daily-driver build/preview channels unless explicitly told to. When a task is adjacent to any of them, name what you are about to touch before touching it. Be careful with destructive actions not explicitly requested.
 - **Match ceremony to the task**: Do not spawn subagents or a multi-agent panel for work a single agent finishes in one pass. Delegation is for breadth or adversarial review, not for ordinary tasks. When several agents work in parallel, state file ownership up front so they do not collide.
