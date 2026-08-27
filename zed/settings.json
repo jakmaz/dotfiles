@@ -1,35 +1,41 @@
 {
   // UI & Font Settings
+  "proxy": "",
+  "git": {
+    "inline_blame": {
+      "show_commit_summary": true
+    }
+  },
+  "auto_signature_help": false,
+  "ui_font_size": 18.0,
+  "buffer_font_size": 16.0,
+  "buffer_line_height": {
+    "custom": 1.5
+  },
+  "preview_tabs": {
+    "enable_preview_from_file_finder": false,
+    "enabled": true
+  },
+  "which_key": {
+    "enabled": true
+  },
+  "autosave": "on_focus_change",
+  "ui_font_weight": 400.0,
   "diff_view_style": "unified",
   "cursor_shape": "bar",
   "cursor_blink": false,
   "text_rendering_mode": "platform_default",
-  "ui_font_family": "JetBrains Mono",
-  "ui_font_size": 16,
   "buffer_font_family": "JetBrains Mono",
-  "buffer_font_size": 20.0,
   "buffer_font_weight": 400.0,
-  "buffer_line_height": {
-    "custom": 1.5
-  },
   "relative_line_numbers": "enabled",
   "scrollbar": {
     "show": "auto"
   },
-  "icon_theme": {
-    "mode": "light",
-    "light": "Zed (Default)",
-    "dark": "Zed (Default)"
-  },
-  "theme": {
-    "mode": "dark",
-    "light": "One Light",
-    "dark": "Oxide"
-  },
+  "icon_theme": "Zed (Default)",
+  "theme": "Oxide",
 
   // Vim Mode & Keymap Base
   "vim_mode": true,
-  "base_keymap": "JetBrains",
 
   // Formatting & LSP
   "format_on_save": "on",
@@ -67,8 +73,9 @@
 
   // Terminal Settings
   "terminal": {
-    "font_family": "MesloLGS NF",
-    "font_size": 12,
+    "shell": {
+      "program": "nu"
+    },
     "working_directory": "current_project_directory"
   },
 
@@ -85,7 +92,20 @@
     "default_model": {
       "provider": "copilot_chat",
       "model": "gpt-4o"
+    }
+  },
+
+  // MCP Context Servers
+  "context_servers": {
+    "context7": {
+      "command": "bunx",
+      "args": ["-y", "@upstash/context7-mcp"]
     },
+    "flashcards": {
+      "enabled": false,
+      "command": "bun",
+      "args": ["/Users/jakubmazur/git/atlas/apps/flashcards-mcp/index.ts"]
+    }
   },
 
   // Language Specific Settings
