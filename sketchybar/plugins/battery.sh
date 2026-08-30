@@ -24,7 +24,7 @@ elif [ "$PERCENTAGE" -ge 65 ]; then
     ICON="􀺸"
 elif [ "$PERCENTAGE" -ge 40 ]; then
     ICON="􀺶"
-elif [ "$PERCENTAGE" -ge 15 ]; then
+elif [ "$PERCENTAGE" -ge 20 ]; then
     ICON="􀛪"
 else
     ICON="􀛪"
