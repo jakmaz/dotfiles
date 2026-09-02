@@ -12,119 +12,125 @@
 )
 
 (defalias
-  zen        (cmd "open" "-a" "Zen")
-  ghostty    (cmd "open" "-a" "Ghostty")
-  firefox    (cmd "open" "-a" "Firefox")
-  whatsapp   (cmd "open" "-a" "WhatsApp")
-  mail       (cmd "open" "-a" "Mail")
-  vesktop    (cmd "open" "-a" "Vesktop")
-  obsidian   (cmd "open" "-a" "Obsidian")
-  preview    (cmd "open" "-a" "Preview")
-  reminders  (cmd "open" "-a" "Reminders")
-  finder     (cmd "open" "-a" "Finder")
-  spotify    (cmd "open" "-a" "Spotify")
-  terminal   (cmd "open" "-a" "Terminal")
-  chrome     (cmd "open" "-a" "Google Chrome")
-  vscode     (cmd "open" "-a" "Visual Studio Code")
-  yaak       (cmd "open" "-a" "Yaak")
-  beekeper   (cmd "open" "-a" "Beekeeper Studio")
-  music      (cmd "open" "-a" "Music")
-  podcasts   (cmd "open" "-a" "Podcasts")
-  calendar   (cmd "open" "-a" "Calendar")
-  antinote   (multi lmeta lctrl lalt lshift a)
+  ;; apps (a)
+  zen             (cmd "open" "-a" "Zen")
+  ghostty         (cmd "open" "-a" "Ghostty")
+  firefox         (cmd "open" "-a" "Firefox")
+  whatsapp        (cmd "open" "-a" "WhatsApp")
+  mail            (cmd "open" "-a" "Mail")
+  vesktop         (cmd "open" "-a" "Vesktop")
+  obsidian        (cmd "open" "-a" "Obsidian")
+  preview         (cmd "open" "-a" "Preview")
+  reminders       (cmd "open" "-a" "Reminders")
+  finder          (cmd "open" "-a" "Finder")
+  spotify         (cmd "open" "-a" "Spotify")
+  terminal        (cmd "open" "-a" "Terminal")
+  chrome          (cmd "open" "-a" "Google Chrome")
+  vscode          (cmd "open" "-a" "Visual Studio Code")
+  yaak            (cmd "open" "-a" "Yaak")
+  beekeeper       (cmd "open" "-a" "Beekeeper Studio")
+  music           (cmd "open" "-a" "Music")
+  podcasts        (cmd "open" "-a" "Podcasts")
+  calendar        (cmd "open" "-a" "Calendar")
+  antinote        (multi lmeta lctrl lalt lshift a)
 
-  ;; browse
-  github     (cmd "open" "-a" "Zen" "https://github.com")
-  raindrop   (cmd "open" "-a" "Zen" "https://app.raindrop.io/my/0")
-  reddit     (cmd "open" "-a" "Zen" "https://reddit.com")
-  youtube    (cmd "open" "-a" "Zen" "https://www.youtube.com")
-  linkedin   (cmd "open" "-a" "Zen" "https://www.linkedin.com")
-  portfolio  (cmd "open" "-a" "Zen" "https://jakmaz.com")
+  ;; raycast (r)
+  raycp           (cmd "open" "-g" "raycast://extensions/raycast/clipboard-history/clipboard-history")
+  rayfile         (cmd "open" "-g" "raycast://extensions/raycast/file-search/search-files")
+  rayemoji        (cmd "open" "-g" "raycast://extensions/raycast/emoji-symbols/search-emoji-symbols")
+  rayconfetti     (cmd "open" "-g" "raycast://extensions/raycast/raycast/confetti")
+  raydocker       (cmd "open" "-g" "raycast://extensions/priithaamer/docker/projects_list")
+  raytranslate    (cmd "open" "-g" "raycast://extensions/raycast/translator/translate")
+  raytransldutch  (cmd "open" "-g" "raycast://extensions/raycast/translator/translate-to-dutch")
+  raybrew         (cmd "open" "-g" "raycast://extensions/nhojb/brew/search")
+  rayvercel       (cmd "open" "-g" "raycast://extensions/vercel/vercast/search-deployments")
+  raygithub       (cmd "open" "-g" "raycast://extensions/raycast/github/my-latest-repositories")
+  rayfocus        (cmd "open" "-g" "raycast://extensions/raycast/raycast-focus/start-focus-session")
+  raynewtab       (cmd "open" "-g" "raycast://extensions/Keyruu/zen-browser/new-tab")
+  raytasks        (cmd "open" "-g" "raycast://extensions/raycast/apple-reminders/my-reminders")
+  rayaddtask      (cmd "open" "-g" "raycast://extensions/raycast/apple-reminders/create-reminder")
 
-  raycp        (cmd "open" "-g" "raycast-x://extensions/raycast/clipboard-history/clipboard-history")
-  rayfile      (cmd "open" "-g" "raycast-x://extensions/raycast/file-search/search-files")
-  rayemoji     (cmd "open" "-g" "raycast-x://extensions/raycast/emoji-symbols/search-emoji-symbols")
-  rayconfetti  (cmd "open" "-g" "raycast-x://extensions/raycast/raycast/confetti")
-  raydocker    (cmd "open" "-g" "raycast-x://extensions/priithaamer/docker/projects_list")
-  raytranslate (cmd "open" "-g" "raycast-x://extensions/gebeto/translate/quick-translate")
-  raybrew      (cmd "open" "-g" "raycast-x://extensions/nhojb/brew/search")
-  rayvercel    (cmd "open" "-g" "raycast-x://extensions/vercel/vercast/search-deployments")
-  raygithub    (cmd "open" "-g" "raycast-x://extensions/raycast/github/my-latest-repositories")
-  rayfocus     (cmd "open" "-g" "raycast-x://extensions/raycast/raycast-focus/start-focus-session")
-  raynewtab    (cmd "open" "-g" "raycast-x://extensions/Keyruu/zen-browser/new-tab")
-  raytasks     (cmd "open" "-g" "raycast-x://extensions/raycast/apple-reminders/my-reminders")
-  rayaddtask   (cmd "open" "-g" "raycast-x://extensions/raycast/apple-reminders/create-reminder")
+  ;; window (w)
+  wnext           (multi lctrl tab)
+  wprev           (multi lctrl S-tab)
+  wclose          (multi lmeta w)
+  wforward        (multi lmeta ])
+  wback           (multi lmeta [)
+  wnextwin        (multi lmeta grv)
+  wspacel         (multi lctrl left)
+  wspacer         (multi lctrl right)
+  wleft           (cmd "open" "-g" "rectangle://execute-action?name=left-half")
+  wright          (cmd "open" "-g" "rectangle://execute-action?name=right-half")
+  wtop            (cmd "open" "-g" "rectangle://execute-action?name=top-half")
+  wbottom         (cmd "open" "-g" "rectangle://execute-action?name=bottom-half")
+  wmax            (cmd "open" "-g" "rectangle://execute-action?name=maximize")
+  walmost         (cmd "open" "-g" "rectangle://execute-action?name=almost-maximize")
+  wcenter         (cmd "open" "-g" "rectangle://execute-action?name=center")
 
-  wnext        (multi lctrl tab)
-  wprev        (multi lctrl S-tab)
-  wclose       (multi lmeta w)
-  wforward     (multi lmeta ])
-  wback        (multi lmeta [)
-  wnextwin     (multi lmeta grv)
-  wspacel      (multi lctrl left)
-  wspacer      (multi lctrl right)
-  wleft        (cmd "open" "-g" "rectangle://execute-action?name=left-half")
-  wright       (cmd "open" "-g" "rectangle://execute-action?name=right-half") 
-  wtop         (cmd "open" "-g" "rectangle://execute-action?name=top-half")
-  wbottom      (cmd "open" "-g" "rectangle://execute-action?name=bottom-half")
-  wmax         (cmd "open" "-g" "rectangle://execute-action?name=maximize")
-  walmost      (cmd "open" "-g" "rectangle://execute-action?name=almost-maximize")
-  wcenter      (cmd "open" "-g" "rectangle://execute-action?name=center")
+  ;; files (f)
+  downloads       (cmd "open" "-g" "raycast://extensions/timothy_boye/open-folders/downloads")
+  documents       (cmd "open" "-g" "raycast://extensions/timothy_boye/open-folders/documents")
+  git             (cmd "open" "$HOME/git")
+  home            (cmd "open" "$HOME")
+  managefiles     (cmd "open" "-g" "raycast://extensions/erics118/file-manager/manage-files")
+  recents         (cmd "open" "-g" "raycast://extensions/GastroGeek/recents/recents")
+  managedownloads (cmd "open" "-g" "raycast://extensions/thomas/downloads-manager/manage-downloads")
 
-  musictoggle (cmd "open" "-g" "raycast-x://extensions/fedevitaledev/music/toggle-play-pause?launchType=background")
-  musicprev   (cmd "open" "-g" "raycast-x://extensions/fedevitaledev/music/previous-track?launchType=background")
-  musicnext   (cmd "open" "-g" "raycast-x://extensions/fedevitaledev/music/next-track?launchType=background")
-  musiclib    (cmd "open" "-g" "raycast-x://extensions/fedevitaledev/music/play-library-album")
-  musicadd    (cmd "open" "-g" "raycast-x://extensions/fedevitaledev/music/add-to-playlist?launchType=background")
+  ;; ai (p)
+  chat            (multi lmeta lctrl lalt lshift p)
+  aiscreenshot    (cmd "open" "-g" "raycast://extensions/raycast/raycast-ai/send-screen-to-ai-chat")
+  quickfix        (cmd "open" "-g" "raycast://extensions/raycast/ai/quick-fix")
+  flashcards      (cmd "open" "-g" "raycast://extensions/raycast/flashcards/ask-flashcards")
 
-  ;; radio
-  radiotoggle (cmd "$HOME/.config/kanata/radio-toggle.sh" "toggle")
+  ;; browse (b)
+  github          (cmd "open" "-a" "Zen" "https://github.com")
+  raindrop        (cmd "open" "-a" "Zen" "https://app.raindrop.io/my/0")
+  reddit          (cmd "open" "-a" "Zen" "https://reddit.com")
+  youtube         (cmd "open" "-a" "Zen" "https://www.youtube.com")
+  linkedin        (cmd "open" "-a" "Zen" "https://www.linkedin.com")
+  portfolio       (cmd "open" "-a" "Zen" "https://jakmaz.com")
 
-  ;; capture
-  ssfull     (multi lmeta lctrl lalt lshift m)
-  sswin      (multi lmeta lctrl lalt lshift n)
-  ssarea     (multi lmeta lctrl lalt lshift e)
-  ssocr      (multi lmeta lctrl lalt lshift o)
-  ssshow     (cmd "open" "shottr://show")
-  ssrecord   (multi lctrl lshift lmeta lalt enter)
-  ssfulledit (cmd "open" "shottr://grab/fullscreen?then=edit")
-  sswinedit  (cmd "open" "shottr://grab/window?then=edit")
-  ssaredit   (cmd "open" "shottr://grab/area?then=edit")
-  ssappend   (cmd "open" "-g" "shottr://grab/append")
-  ssscroll   (cmd "open" "-g" "shottr://grab/scrolling")
-  ssrepeat   (cmd "open" "-g" "shottr://grab/repeat")
-  ssdelay    (cmd "open" "-g" "shottr://grab/delayed")
-  ssclip     (cmd "open" "-g" "shottr://load/clipboard")
+  ;; music & radio (d)
+  musictoggle     (cmd "open" "-g" "raycast://extensions/fedevitaledev/music/toggle-play-pause?launchType=background")
+  musicprev       (cmd "open" "-g" "raycast://extensions/fedevitaledev/music/previous-track?launchType=background")
+  musicnext       (cmd "open" "-g" "raycast://extensions/fedevitaledev/music/next-track?launchType=background")
+  musiclib        (cmd "open" "-g" "raycast://extensions/fedevitaledev/music/play-library-album")
+  musicadd        (cmd "open" "-g" "raycast://extensions/fedevitaledev/music/add-to-playlist?launchType=background")
+  radiotoggle     (cmd "$HOME/.config/kanata/radio-toggle.sh" "toggle")
 
-  homerowmove   (multi lctrl f)
-  homerowscroll (multi lctrl j)
-  homerowdict   (multi rshift rmeta d)
-  paragraphup   (multi lalt up)
-  paragraphdown (multi lalt down)
-  selectline    (multi lshift lmeta right)
-  selectall     (multi lmeta a)
+  ;; system (x)
+  lock            (multi lctrl lmeta q)
+  sleep           (cmd "open" "-g" "raycast://extensions/raycast/system/sleep")
+  bluetooth       (cmd "open" "-g" "raycast://extensions/VladCuciureanu/toothpick/manage-bluetooth-connections")
 
-  lock      (multi lctrl lmeta q)
-  sleep     (cmd "open" "-g" "raycast-x://extensions/raycast/system/sleep")
-  bluetooth (cmd "open" "-g" "raycast-x://extensions/VladCuciureanu/toothpick/manage-bluetooth-connections")
+  ;; capture (c)
+  ssfull          (multi lmeta lctrl lalt lshift m)
+  sswin           (multi lmeta lctrl lalt lshift n)
+  ssarea          (multi lmeta lctrl lalt lshift e)
+  ssocr           (multi lmeta lctrl lalt lshift o)
+  ssshow          (cmd "open" "shottr://show")
+  ssrecord        (multi lctrl lshift lmeta lalt enter)
+  ssfulledit      (cmd "open" "shottr://grab/fullscreen?then=edit")
+  sswinedit       (cmd "open" "shottr://grab/window?then=edit")
+  ssaredit        (cmd "open" "shottr://grab/area?then=edit")
+  ssappend        (cmd "open" "-g" "shottr://grab/append")
+  ssscroll        (cmd "open" "-g" "shottr://grab/scrolling")
+  ssrepeat        (cmd "open" "-g" "shottr://grab/repeat")
+  ssdelay         (cmd "open" "-g" "shottr://grab/delayed")
+  ssclip          (cmd "open" "-g" "shottr://load/clipboard")
 
-  ;; ai
-  chat (multi lmeta lctrl lalt lshift p)
-  aiscreenshot  (cmd "open" "-g" "raycast-x://extensions/raycast/raycast-ai/send-screen-to-ai-chat")
-  flashcards (cmd "open" "-g" "raycast-x://extensions/raycast/flashcards/ask-flashcards")
-
-  ;; folders
-  downloads        (cmd "open" "-g" "raycast-x://extensions/timothy_boye/open-folders/downloads")
-  documents        (cmd "open" "-g" "raycast-x://extensions/timothy_boye/open-folders/documents")
-  git              (cmd "open" "-g" "")
-  home             (cmd "open" "-g" "")
-  managefiles      (cmd "open" "-g" "raycast-x://extensions/erics118/file-manager/manage-files")
-  recents          (cmd "open" "-g" "raycast-x://extensions/GastroGeek/recents/recents")
-  managedownloads  (cmd "open" "-g" "raycast-x://extensions/thomas/downloads-manager/manage-downloads")
+  ;; movement (v)
+  homerowmove     (multi lctrl f)
+  homerowscroll   (multi lctrl j)
+  homerowdict     (multi rshift rmeta d)
+  paragraphup     (multi lalt up)
+  paragraphdown   (multi lalt down)
+  selectline      (multi lshift lmeta right)
+  selectall       (multi lmeta a)
 )
 
 (defsrc
-  tab    q w e r t   y u i o p [ 
+  tab    q w e r t   y u i o p [
   caps   a s d f g   h j k l ; '
   lshift z x c v b   n m , . / rshift
   lctrl lalt lmeta   spc rmeta ralt
@@ -132,9 +138,9 @@
 
 (deflayer colemak
   tab    q w f p b   j l u y S-; bspc
-  esc    a r s t g   m n e i o enter
-  lshift z x c d v   k h , . / '
-  lctrl (layer-while-held hyper) lmeta spc (layer-while-held symbol) ralt
+  esc    a r s t g   m n e i o   enter
+  lshift z x c d v   k h , . /   '
+  lctrl (layer-while-held hyper) lmeta   spc (layer-while-held symbol) ralt
 )
 
 (deflayer symbol
@@ -153,81 +159,80 @@
 
 ;; app - a
 (deflayer app
-  _ _ _ _ _ _  _ @firefox @yaak @beekeper _ _
-  _ _ _ _ _ _  @preview @obsidian @whatsapp @mail @reminders _
-  _ _ _ _ _ _  @finder @calendar @music @podcasts @vesktop _
+  _ _ _ _ _ _   _        @firefox   @yaak      @beekeeper _          _
+  _ _ _ _ _ _   @preview @obsidian  @whatsapp  @mail      @reminders _
+  _ _ _ _ _ _   @finder  @calendar  @music     @podcasts  @vesktop   _
   _ _ _ _ _ _
 )
 
 ;; ai - p
 (deflayer ai
-  _ _ _ _ _ _  _ _ _ _ _ _
-  _ _ _ _ _ _  _ @chat @aiscreenshot _ _ _
-  _ _ _ _ _ _  _ @flashcards _ _ _ _
+  _ _ _ _ _ _   _ _     _             _         _ _
+  _ _ _ _ _ _   _ @chat @aiscreenshot @quickfix _ _
+  _ _ _ _ _ _   _ @flashcards _       _         _ _
   _ _ _ _ _ _
 )
 
 ;; files/folders - f
 (deflayer files
-  _ _ _ _ _ _  _ @downloads @documents @git @home _
-  _ _ _ _ _ _  _ @managedownloads @managefiles @recents _ _
-  _ _ _ _ _ _  _ _ _ _ _ _
+  _ _ _ _ _ _   _ @downloads       @documents   @git     @home _
+  _ _ _ _ _ _   _ @managedownloads @managefiles @recents _     _
+  _ _ _ _ _ _   _ _                _            _        _     _
   _ _ _ _ _ _
 )
+
 ;; browse - b
 (deflayer browse
-  _ _ _ _ _ _   _ _ _ _ _ _
-  _ _ _ _ _ _  @portfolio @raynewtab @reddit @raindrop _ _
-  _ _ _ _ _ _  _ @github @youtube @linkedin _ _
+  _ _ _ _ _ _   _          _          _       _         _ _
+  _ _ _ _ _ _   @portfolio @raynewtab @reddit @raindrop _ _
+  _ _ _ _ _ _   _          @github    @youtube @linkedin _ _
   _ _ _ _ _ _
 )
 
 ;; window - w
 (deflayer window
-  _ _ _ _ _ _        @wspacel _ _ @wspacer _ _
-  _ _ _ _ _ _        @wback @wnext @wprev @wforward _ _
-  _ _ _ @wclose _ _  @wleft @wbottom @wtop @wright @walmost @wmax
+  _ _ _ _ _ _         @wspacel _       _    @wspacer _        _
+  _ _ _ _ _ _         @wback   @wnext  @wprev @wforward _     _
+  _ _ _ @wclose _ _   @wleft   @wbottom @wtop @wright  @walmost @wmax
   _ _ _ _ _ _
 )
 
 ;; music - d
 (deflayer music
-  _ _ _ _ _ _   @radiotoggle _ _ _ _ _
-  _ _ _ _ _ _   _ @musicprev @musicnext @musiclib @musicadd _
-  _ _ _ _ _ _  _ _ _ _ _ _
+  _ _ _ _ _ _   @radiotoggle _          _          _        _        _
+  _ _ _ _ _ _   _            @musicprev @musicnext @musiclib @musicadd _
+  _ _ _ _ _ _   _            _          _          _        _        _
   _ _ _ _ _ _
 )
 
 ;; system - x
 (deflayer system
-  _ _ _ _ _ _  _ brdown brup _ _ _
-  _ _ _ _ _ _  _ vold volu @musictoggle pp _
-  _ _ _ _ _ _  _ @sleep @lock dnd _ _
+  _ _ _ _ _ _   _ brdown brup _             _  _
+  _ _ _ _ _ _   _ vold   volu @musictoggle pp _
+  _ _ _ _ _ _   _ @sleep @lock dnd          _  _
   _ _ _ _ _ _
 )
 
 ;; movement - v
 (deflayer movement
-  _ _ _ _ _ _       @paragraphup _ @selectline @selectall @paragraphdown _
-  _ _ _ _ _ _       home pgdn pgup end _ _
-  _ _ _ _ _ _       @homerowmove @homerowscroll @homerowdict _ _ _
+  _ _ _ _ _ _   @paragraphup _              @selectline  @selectall @paragraphdown _
+  _ _ _ _ _ _   home         pgdn           pgup         end        _              _
+  _ _ _ _ _ _   @homerowmove @homerowscroll @homerowdict _          _              _
   _ _ _ _ _ _
 )
 
 ;; capture - c
 (deflayer capture
   _ _ _ _ _ _   @ssrepeat @ssdelay @ssscroll @ssrecord _ _
-  _ _ _ _ _ _   @ssfull @sswin @ssarea @ssshow @ssocr _
-  _ _ _ _ _ _   _ @ssclip @ssappend _ _ _
+  _ _ _ _ _ _   @ssfull   @sswin   @ssarea   @ssshow   @ssocr _
+  _ _ _ _ _ _   _         @ssclip  @ssappend _         _      _
   _ _ _ _ _ _
 )
 
 ;; raycast - r
 (deflayer raycast
-  _ _ _ _ _ _  _ @rayconfetti @rayfocus @raytasks @rayaddtask _
-  _ _ _ _ _ _  _ @raycp @rayfile @rayemoji @raytranslate _
-  _ _ _ _ _ _  _ @raybrew @raygithub @rayvercel @raydocker _
+  _ _ _ _ _ _   _ @rayconfetti @rayfocus @raytasks @rayaddtask _
+  _ _ _ _ _ _   _ @raycp       @rayfile  @rayemoji @raytranslate @raytransldutch
+  _ _ _ _ _ _   _ @raybrew     @raygithub @rayvercel @raydocker _
   _ _ _ _ _ _
 )
-
-
