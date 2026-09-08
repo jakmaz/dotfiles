@@ -32,6 +32,7 @@
   music           (cmd "open" "-a" "Music")
   podcasts        (cmd "open" "-a" "Podcasts")
   calendar        (cmd "open" "-a" "Calendar")
+  atlas           (cmd "open" "-a" "Atlas")
   antinote        (multi lmeta lctrl lalt lshift a)
 
   ;; raycast (r)
@@ -51,12 +52,13 @@
   rayaddtask      (cmd "open" "-g" "raycast://extensions/raycast/apple-reminders/create-reminder")
 
   ;; window (w)
-  wnext           (multi lctrl tab)
-  wprev           (multi lctrl S-tab)
+  wnext           (multi lmeta lshift ])
+  wprev           (multi lmeta lshift [)
   wclose          (multi lmeta w)
   wforward        (multi lmeta ])
   wback           (multi lmeta [)
   wnextwin        (multi lmeta grv)
+  wfullscreen     (multi lmeta lctrl f)
   wspacel         (multi lctrl left)
   wspacer         (multi lctrl right)
   wleft           (cmd "open" "-g" "rectangle://execute-action?name=left-half")
@@ -137,7 +139,7 @@
 )
 
 (deflayer colemak
-  tab    q w f p b   j l u y S-; bspc
+  tab    q w f p b   j l u y ;   bspc
   esc    a r s t g   m n e i o   enter
   lshift z x c d v   k h , . /   '
   lctrl (layer-while-held hyper) lmeta   spc (layer-while-held symbol) ralt
@@ -152,7 +154,7 @@
 
 (deflayer hyper
   _ _                  (layer-toggle window)  (layer-toggle files)   (layer-toggle ai)    (layer-toggle browse)   _    _    _   _    _   _
-  _ (layer-toggle app) (layer-toggle raycast) @ghostty               @zen                 _                       left down up right tab _
+  _ (layer-toggle app) (layer-toggle raycast) @ghostty               @zen                 @atlas                  left down up right tab _
   _ _                  (layer-toggle system)  (layer-toggle capture) (layer-toggle music) (layer-toggle movement) _    _    _  _     _   _
   _ _ _ @antinote _ _
 )
@@ -191,7 +193,7 @@
 
 ;; window - w
 (deflayer window
-  _ _ _ _ _ _         @wspacel _       _    @wspacer _        _
+  _ _ _ _ _ _         @wspacel @wnextwin @wfullscreen @wspacer _        _
   _ _ _ _ _ _         @wback   @wnext  @wprev @wforward _     _
   _ _ _ @wclose _ _   @wleft   @wbottom @wtop @wright  @walmost @wmax
   _ _ _ _ _ _

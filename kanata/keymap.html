@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Corne Keyboard — Keymap Visualizer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+            sans: ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Text', 'Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Symmetrical Corne Stagger */
+    .stagger-l-0 { transform: translateY(8px); }
+    .stagger-l-1 { transform: translateY(4px); }
+    .stagger-l-2 { transform: translateY(0px); }
+    .stagger-l-3 { transform: translateY(4px); }
+    .stagger-l-4 { transform: translateY(8px); }
+    .stagger-l-5 { transform: translateY(12px); }
+
+    .stagger-r-0 { transform: translateY(12px); }
+    .stagger-r-1 { transform: translateY(8px); }
+    .stagger-r-2 { transform: translateY(4px); }
+    .stagger-r-3 { transform: translateY(0px); }
+    .stagger-r-4 { transform: translateY(4px); }
+    .stagger-r-5 { transform: translateY(8px); }
+
+    .thumb-l-0 { transform: translateY(4px); }
+    .thumb-l-1 { transform: translateY(8px); }
+    .thumb-l-2 { transform: translateY(12px); }
+
+    .thumb-r-0 { transform: translateY(12px); }
+    .thumb-r-1 { transform: translateY(8px); }
+    .thumb-r-2 { transform: translateY(4px); }
+
+    .key-btn {
+      transition: all 0.12s ease;
+    }
+    .key-btn:hover {
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body class="bg-zinc-950 text-zinc-100 min-h-screen font-sans antialiased selection:bg-zinc-800">
+
+<!-- Hidden fallback config if fetch fails on file:// -->
+<script type="text/plain" id="embedded-kbd">;; Kanata config
+;; All the keycodes can be found here
+;; https://github.com/jtroo/kanata/blob/main/parser/src/keys/mod.rs
+
+(defcfg
+  process-unmapped-keys yes
+  danger-enable-cmd yes
+  macos-dev-names-include (
+    "Apple Internal Keyboard / Trackpad"
+    "Corne"
+  )
+)
+
+(defalias
+  ;; apps (a)
+  zen             (cmd "open" "-a" "Zen")
+  ghostty         (cmd "open" "-a" "Ghostty")
+  firefox         (cmd "open" "-a" "Firefox")
+  whatsapp        (cmd "open" "-a" "WhatsApp")
+  mail            (cmd "open" "-a" "Mail")
+  vesktop         (cmd "open" "-a" "Vesktop")
+  obsidian        (cmd "open" "-a" "Obsidian")
+  preview         (cmd "open" "-a" "Preview")
+  reminders       (cmd "open" "-a" "Reminders")
+  finder          (cmd "open" "-a" "Finder")
+  spotify         (cmd "open" "-a" "Spotify")
+  terminal        (cmd "open" "-a" "Terminal")
+  chrome          (cmd "open" "-a" "Google Chrome")
+  vscode          (cmd "open" "-a" "Visual Studio Code")
+  yaak            (cmd "open" "-a" "Yaak")
+  beekeeper       (cmd "open" "-a" "Beekeeper Studio")
+  music           (cmd "open" "-a" "Music")
+  podcasts        (cmd "open" "-a" "Podcasts")
+  calendar        (cmd "open" "-a" "Calendar")
+  atlas           (cmd "open" "-a" "Atlas")
+  antinote        (multi lmeta lctrl lalt lshift a)
+
+  ;; raycast (r)
+  raycp           (cmd "open" "-g" "raycast://extensions/raycast/clipboard-history/clipboard-history")
+  rayfile         (cmd "open" "-g" "raycast://extensions/raycast/file-search/search-files")
+  rayemoji        (cmd "open" "-g" "raycast://extensions/raycast/emoji-symbols/search-emoji-symbols")
+  rayconfetti     (cmd "open" "-g" "raycast://extensions/raycast/raycast/confetti")
+  raydocker       (cmd "open" "-g" "raycast://extensions/priithaamer/docker/projects_list")
+  raytranslate    (cmd "open" "-g" "raycast://extensions/raycast/translator/translate")
+  raytransldutch  (cmd "open" "-g" "raycast://extensions/raycast/translator/translate-to-dutch")
+  raybrew         (cmd "open" "-g" "raycast://extensions/nhojb/brew/search")
+  rayvercel       (cmd "open" "-g" "raycast://extensions/vercel/vercast/search-deployments")
+  raygithub       (cmd "open" "-g" "raycast://extensions/raycast/github/my-latest-repositories")
+  rayfocus        (cmd "open" "-g" "raycast://extensions/raycast/raycast-focus/start-focus-session")
+  raynewtab       (cmd "open" "-g" "raycast://extensions/Keyruu/zen-browser/new-tab")
+  raytasks        (cmd "open" "-g" "raycast://extensions/raycast/apple-reminders/my-reminders")
+  rayaddtask      (cmd "open" "-g" "raycast://extensions/raycast/apple-reminders/create-reminder")
+
+  ;; window (w)
+  wnext           (multi lmeta lshift ])
+  wprev           (multi lmeta lshift [)
+  wclose          (multi lmeta w)
+  wforward        (multi lmeta ])
+  wback           (multi lmeta [)
+  wnextwin        (multi lmeta grv)
+  wfullscreen     (multi lmeta lctrl f)
+  wspacel         (multi lctrl left)
+  wspacer         (multi lctrl right)
+  wleft           (cmd "open" "-g" "rectangle://execute-action?name=left-half")
+  wright          (cmd "open" "-g" "rectangle://execute-action?name=right-half")
+  wtop            (cmd "open" "-g" "rectangle://execute-action?name=top-half")
+  wbottom         (cmd "open" "-g" "rectangle://execute-action?name=bottom-half")
+  wmax            (cmd "open" "-g" "rectangle://execute-action?name=maximize")
+  walmost         (cmd "open" "-g" "rectangle://execute-action?name=almost-maximize")
+  wcenter         (cmd "open" "-g" "rectangle://execute-action?name=center")
+
+  ;; files (f)
+  downloads       (cmd "open" "-g" "raycast://extensions/timothy_boye/open-folders/downloads")
+  documents       (cmd "open" "-g" "raycast://extensions/timothy_boye/open-folders/documents")
+  git             (cmd "open" "$HOME/git")
+  home            (cmd "open" "$HOME")
+  managefiles     (cmd "open" "-g" "raycast://extensions/erics118/file-manager/manage-files")
+  recents         (cmd "open" "-g" "raycast://extensions/GastroGeek/recents/recents")
+  managedownloads (cmd "open" "-g" "raycast://extensions/thomas/downloads-manager/manage-downloads")
+
+  ;; ai (p)
+  chat            (multi lmeta lctrl lalt lshift p)
+  aiscreenshot    (cmd "open" "-g" "raycast://extensions/raycast/raycast-ai/send-screen-to-ai-chat")
+  quickfix        (cmd "open" "-g" "raycast://extensions/raycast/ai/quick-fix")
+  flashcards      (cmd "open" "-g" "raycast://extensions/raycast/flashcards/ask-flashcards")
+
+  ;; browse (b)
+  github          (cmd "open" "-a" "Zen" "https://github.com")
+  raindrop        (cmd "open" "-a" "Zen" "https://app.raindrop.io/my/0")
+  reddit          (cmd "open" "-a" "Zen" "https://reddit.com")
+  youtube         (cmd "open" "-a" "Zen" "https://www.youtube.com")
+  linkedin        (cmd "open" "-a" "Zen" "https://www.linkedin.com")
+  portfolio       (cmd "open" "-a" "Zen" "https://jakmaz.com")
+
+  ;; music & radio (d)
+  musictoggle     (cmd "open" "-g" "raycast://extensions/fedevitaledev/music/toggle-play-pause?launchType=background")
+  musicprev       (cmd "open" "-g" "raycast://extensions/fedevitaledev/music/previous-track?launchType=background")
+  musicnext       (cmd "open" "-g" "raycast://extensions/fedevitaledev/music/next-track?launchType=background")
+  musiclib        (cmd "open" "-g" "raycast://extensions/fedevitaledev/music/play-library-album")
+  musicadd        (cmd "open" "-g" "raycast://extensions/fedevitaledev/music/add-to-playlist?launchType=background")
+  radiotoggle     (cmd "$HOME/.config/kanata/radio-toggle.sh" "toggle")
+
+  ;; system (x)
+  lock            (multi lctrl lmeta q)
+  sleep           (cmd "open" "-g" "raycast://extensions/raycast/system/sleep")
+  bluetooth       (cmd "open" "-g" "raycast://extensions/VladCuciureanu/toothpick/manage-bluetooth-connections")
+
+  ;; capture (c)
+  ssfull          (multi lmeta lctrl lalt lshift m)
+  sswin           (multi lmeta lctrl lalt lshift n)
+  ssarea          (multi lmeta lctrl lalt lshift e)
+  ssocr           (multi lmeta lctrl lalt lshift o)
+  ssshow          (cmd "open" "shottr://show")
+  ssrecord        (multi lctrl lshift lmeta lalt enter)
+  ssfulledit      (cmd "open" "shottr://grab/fullscreen?then=edit")
+  sswinedit       (cmd "open" "shottr://grab/window?then=edit")
+  ssaredit        (cmd "open" "shottr://grab/area?then=edit")
+  ssappend        (cmd "open" "-g" "shottr://grab/append")
+  ssscroll        (cmd "open" "-g" "shottr://grab/scrolling")
+  ssrepeat        (cmd "open" "-g" "shottr://grab/repeat")
+  ssdelay         (cmd "open" "-g" "shottr://grab/delayed")
+  ssclip          (cmd "open" "-g" "shottr://load/clipboard")
+
+  ;; movement (v)
+  homerowmove     (multi lctrl f)
+  homerowscroll   (multi lctrl j)
+  homerowdict     (multi rshift rmeta d)
+  paragraphup     (multi lalt up)
+  paragraphdown   (multi lalt down)
+  selectline      (multi lshift lmeta right)
+  selectall       (multi lmeta a)
+)
+
+(defsrc
+  tab    q w e r t   y u i o p [
+  caps   a s d f g   h j k l ; '
+  lshift z x c v b   n m , . / rshift
+  lctrl lalt lmeta   spc rmeta ralt
+)
+
+(deflayer colemak
+  tab    q w f p b   j l u y ;   bspc
+  esc    a r s t g   m n e i o   enter
+  lshift z x c d v   k h , . /   '
+  lctrl (layer-while-held hyper) lmeta   spc (layer-while-held symbol) ralt
+)
+
+(deflayer symbol
+  _ 1   2       3   4     5   6 7   8 9 0   _
+  _ S-- -   S-[ S-9 [     ] S-0 S-] +   =   _
+  _ S-1 S-2 S-3 S-4 S-5   S-6 S-7 S-8 \ grv _
+  _ _ spc _ _ _
+)
+
+(deflayer hyper
+  _ _                  (layer-toggle window)  (layer-toggle files)   (layer-toggle ai)    (layer-toggle browse)   _    _    _   _    _   _
+  _ (layer-toggle app) (layer-toggle raycast) @ghostty               @zen                 @atlas                  left down up right tab _
+  _ _                  (layer-toggle system)  (layer-toggle capture) (layer-toggle music) (layer-toggle movement) _    _    _  _     _   _
+  _ _ _ @antinote _ _
+)
+
+;; app - a
+(deflayer app
+  _ _ _ _ _ _   _        @firefox   @yaak      @beekeeper _          _
+  _ _ _ _ _ _   @preview @obsidian  @whatsapp  @mail      @reminders _
+  _ _ _ _ _ _   @finder  @calendar  @music     @podcasts  @vesktop   _
+  _ _ _ _ _ _
+)
+
+;; ai - p
+(deflayer ai
+  _ _ _ _ _ _   _ _     _             _         _ _
+  _ _ _ _ _ _   _ @chat @aiscreenshot @quickfix _ _
+  _ _ _ _ _ _   _ @flashcards _       _         _ _
+  _ _ _ _ _ _
+)
+
+;; files/folders - f
+(deflayer files
+  _ _ _ _ _ _   _ @downloads       @documents   @git     @home _
+  _ _ _ _ _ _   _ @managedownloads @managefiles @recents _     _
+  _ _ _ _ _ _   _ _                _            _        _     _
+  _ _ _ _ _ _
+)
+
+;; browse - b
+(deflayer browse
+  _ _ _ _ _ _   _          _          _       _         _ _
+  _ _ _ _ _ _   @portfolio @raynewtab @reddit @raindrop _ _
+  _ _ _ _ _ _   _          @github    @youtube @linkedin _ _
+  _ _ _ _ _ _
+)
+
+;; window - w
+(deflayer window
+  _ _ _ _ _ _         @wspacel @wnextwin @wfullscreen @wspacer _        _
+  _ _ _ _ _ _         @wback   @wnext  @wprev @wforward _     _
+  _ _ _ @wclose _ _   @wleft   @wbottom @wtop @wright  @walmost @wmax
+  _ _ _ _ _ _
+)
+
+;; music - d
+(deflayer music
+  _ _ _ _ _ _   @radiotoggle _          _          _        _        _
+  _ _ _ _ _ _   _            @musicprev @musicnext @musiclib @musicadd _
+  _ _ _ _ _ _   _            _          _          _        _        _
+  _ _ _ _ _ _
+)
+
+;; system - x
+(deflayer system
+  _ _ _ _ _ _   _ brdown brup _             _  _
+  _ _ _ _ _ _   _ vold   volu @musictoggle pp _
+  _ _ _ _ _ _   _ @sleep @lock dnd          _  _
+  _ _ _ _ _ _
+)
+
+;; movement - v
+(deflayer movement
+  _ _ _ _ _ _   @paragraphup _              @selectline  @selectall @paragraphdown _
+  _ _ _ _ _ _   home         pgdn           pgup         end        _              _
+  _ _ _ _ _ _   @homerowmove @homerowscroll @homerowdict _          _              _
+  _ _ _ _ _ _
+)
+
+;; capture - c
+(deflayer capture
+  _ _ _ _ _ _   @ssrepeat @ssdelay @ssscroll @ssrecord _ _
+  _ _ _ _ _ _   @ssfull   @sswin   @ssarea   @ssshow   @ssocr _
+  _ _ _ _ _ _   _         @ssclip  @ssappend _         _      _
+  _ _ _ _ _ _
+)
+
+;; raycast - r
+(deflayer raycast
+  _ _ _ _ _ _   _ @rayconfetti @rayfocus @raytasks @rayaddtask _
+  _ _ _ _ _ _   _ @raycp       @rayfile  @rayemoji @raytranslate @raytransldutch
+  _ _ _ _ _ _   _ @raybrew     @raygithub @rayvercel @raydocker _
+  _ _ _ _ _ _
+)
+</script>
+
+<div x-data="keymapViewer()" x-init="init()" class="max-w-6xl mx-auto px-6 py-8 flex flex-col gap-6">
+
+  <!-- Minimal Header -->
+  <header class="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-6 border-b border-zinc-800/80 gap-4">
+    <div>
+      <div class="flex items-center gap-2.5">
+        <h1 class="text-base font-medium tracking-tight text-zinc-100">Corne Keymap</h1>
+        <span class="text-[11px] font-mono px-2 py-0.5 rounded border border-zinc-800 text-zinc-400 bg-zinc-900">42-key split</span>
+        <span class="text-[11px] font-mono px-2 py-0.5 rounded border border-zinc-800 text-zinc-500 bg-zinc-900" x-text="sourceStatus"></span>
+      </div>
+      <p class="text-xs text-zinc-500 mt-1">Dynamically parsed from <span class="font-mono text-zinc-400">colemak.kbd</span></p>
+    </div>
+
+    <!-- Search input & Reload -->
+    <div class="flex items-center gap-2 w-full sm:w-auto">
+      <div class="relative w-full sm:w-64">
+        <input 
+          type="text" 
+          x-model="search" 
+          placeholder="Filter actions or keys..."
+          class="w-full bg-zinc-900 border border-zinc-800 rounded-md px-3 py-1.5 text-xs text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-zinc-600 font-mono"
+        >
+        <button 
+          x-show="search.length > 0" 
+          @click="search = ''" 
+          class="absolute right-2 top-1.5 text-zinc-500 hover:text-zinc-300 text-xs"
+        >Esc</button>
+      </div>
+
+      <button 
+        @click="loadConfig()" 
+        title="Reload colemak.kbd"
+        class="px-2.5 py-1.5 rounded-md border border-zinc-800 hover:border-zinc-700 bg-zinc-900 hover:bg-zinc-800 text-xs text-zinc-400 hover:text-zinc-200 font-mono transition-colors shrink-0"
+      >
+        Reload
+      </button>
+    </div>
+  </header>
+
+  <!-- Layer Tabs (Minimal shadcn style) -->
+  <nav class="flex items-center gap-1 overflow-x-auto pb-1 border-b border-zinc-800/60 no-scrollbar">
+    <template x-for="layer in layers" :key="layer.id">
+      <button 
+        @click="currentLayerId = layer.id"
+        :class="currentLayerId === layer.id 
+          ? 'bg-zinc-800 text-zinc-100 border-zinc-700 font-medium' 
+          : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900/60 border-transparent'"
+        class="px-3 py-1.5 text-xs rounded-md border font-mono transition-colors whitespace-nowrap"
+      >
+        <span x-text="layer.title"></span>
+      </button>
+    </template>
+  </nav>
+
+  <!-- Search Results Bar (if searching) -->
+  <div x-show="search.trim().length > 0" class="border border-zinc-800 bg-zinc-900/70 rounded-lg p-3 text-xs">
+    <div class="text-zinc-400 font-mono mb-2 flex items-center justify-between">
+      <span>Matches for "<span x-text="search" class="text-zinc-200"></span>":</span>
+      <span class="text-zinc-500" x-text="filteredMatches.length + ' found'"></span>
+    </div>
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-1.5 max-h-40 overflow-y-auto font-mono">
+      <template x-for="m in filteredMatches" :key="m.layerId + '-' + m.index">
+        <button 
+          @click="currentLayerId = m.layerId; selectedKeyIndex = m.index"
+          class="text-left px-2 py-1.5 rounded bg-zinc-950 border border-zinc-800/80 hover:border-zinc-700 flex items-center justify-between text-[11px]"
+        >
+          <span class="text-zinc-300 font-medium truncate" x-text="m.label"></span>
+          <span class="text-zinc-500 text-[10px]" x-text="m.layerId"></span>
+        </button>
+      </template>
+    </div>
+  </div>
+
+  <!-- KEYBOARD BOARD CONTAINER (Corne 3x6+3 Split) -->
+  <div class="border border-zinc-800/90 rounded-xl bg-zinc-900/30 p-6 md:p-8 overflow-x-auto shadow-sm">
+    <div class="min-w-[780px] max-w-4xl mx-auto flex justify-between gap-12 items-start">
+
+      <!-- LEFT HALF -->
+      <div class="flex flex-col gap-3">
+        <!-- 6 Main Columns (0 to 5) -->
+        <div class="flex gap-2 items-start">
+          <template x-for="col in [0, 1, 2, 3, 4, 5]" :key="'l-col-' + col">
+            <div :class="'flex flex-col gap-2 stagger-l-' + col">
+              <template x-for="row in [0, 1, 2]" :key="'l-k-' + row + '-' + col">
+                <div 
+                  @click="selectedKeyIndex = getKey(row, col).index"
+                  :class="[
+                    getKey(row, col).isActive ? 'bg-zinc-900 border-zinc-700 text-zinc-100 hover:border-zinc-500' : 'bg-zinc-950/70 border-zinc-800/40 text-zinc-500 hover:border-zinc-700/60',
+                    selectedKeyIndex === getKey(row, col).index ? 'ring-1 ring-zinc-200 border-zinc-200 z-10' : '',
+                    isMatched(getKey(row, col)) ? 'border-amber-400/80 bg-amber-950/20 text-amber-200' : ''
+                  ]"
+                  class="key-btn w-[54px] h-[54px] rounded-lg border p-1.5 flex flex-col justify-between cursor-pointer select-none font-mono"
+                >
+                  <div class="flex justify-between items-center text-[9px] text-zinc-500">
+                    <span x-text="getKey(row, col).baseLabel"></span>
+                    <span x-text="getKey(row, col).sublabel"></span>
+                  </div>
+                  <div class="text-center text-[11px] font-medium leading-tight truncate" x-text="getKey(row, col).label"></div>
+                  <div class="h-0.5"></div>
+                </div>
+              </template>
+            </div>
+          </template>
+        </div>
+
+        <!-- Left Thumbs (3 keys aligned under cols 3, 4, 5) -->
+        <div class="flex justify-end gap-2 pr-[2px] pt-2">
+          <template x-for="c in [0, 1, 2]" :key="'l-thumb-' + c">
+            <div 
+              @click="selectedKeyIndex = getThumbKey('left', c).index"
+              :class="[
+                'thumb-l-' + c,
+                getThumbKey('left', c).isActive ? 'bg-zinc-900 border-zinc-700 text-zinc-100 hover:border-zinc-500' : 'bg-zinc-950/70 border-zinc-800/40 text-zinc-500 hover:border-zinc-700/60',
+                selectedKeyIndex === getThumbKey('left', c).index ? 'ring-1 ring-zinc-200 border-zinc-200 z-10' : '',
+                isMatched(getThumbKey('left', c)) ? 'border-amber-400/80 bg-amber-950/20 text-amber-200' : ''
+              ]"
+              class="key-btn w-[54px] h-[48px] rounded-lg border p-1.5 flex flex-col justify-between cursor-pointer select-none font-mono"
+            >
+              <div class="flex justify-between items-center text-[9px] text-zinc-500">
+                <span x-text="getThumbKey('left', c).baseLabel"></span>
+                <span x-text="getThumbKey('left', c).sublabel"></span>
+              </div>
+              <div class="text-center text-[11px] font-medium leading-tight truncate" x-text="getThumbKey('left', c).label"></div>
+              <div class="h-0.5"></div>
+            </div>
+          </template>
+        </div>
+      </div>
+
+      <!-- RIGHT HALF (Symmetrically Mirrored) -->
+      <div class="flex flex-col gap-3">
+        <!-- 6 Main Columns (0 to 5) -->
+        <div class="flex gap-2 items-start">
+          <template x-for="col in [0, 1, 2, 3, 4, 5]" :key="'r-col-' + col">
+            <div :class="'flex flex-col gap-2 stagger-r-' + col">
+              <template x-for="row in [0, 1, 2]" :key="'r-k-' + row + '-' + col">
+                <div 
+                  @click="selectedKeyIndex = getKey(row, col + 6).index"
+                  :class="[
+                    getKey(row, col + 6).isActive ? 'bg-zinc-900 border-zinc-700 text-zinc-100 hover:border-zinc-500' : 'bg-zinc-950/70 border-zinc-800/40 text-zinc-500 hover:border-zinc-700/60',
+                    selectedKeyIndex === getKey(row, col + 6).index ? 'ring-1 ring-zinc-200 border-zinc-200 z-10' : '',
+                    isMatched(getKey(row, col + 6)) ? 'border-amber-400/80 bg-amber-950/20 text-amber-200' : ''
+                  ]"
+                  class="key-btn w-[54px] h-[54px] rounded-lg border p-1.5 flex flex-col justify-between cursor-pointer select-none font-mono"
+                >
+                  <div class="flex justify-between items-center text-[9px] text-zinc-500">
+                    <span x-text="getKey(row, col + 6).baseLabel"></span>
+                    <span x-text="getKey(row, col + 6).sublabel"></span>
+                  </div>
+                  <div class="text-center text-[11px] font-medium leading-tight truncate" x-text="getKey(row, col + 6).label"></div>
+                  <div class="h-0.5"></div>
+                </div>
+              </template>
+            </div>
+          </template>
+        </div>
+
+        <!-- Right Thumbs (3 keys aligned under cols 0, 1, 2) -->
+        <div class="flex justify-start gap-2 pl-[2px] pt-2">
+          <template x-for="c in [0, 1, 2]" :key="'r-thumb-' + c">
+            <div 
+              @click="selectedKeyIndex = getThumbKey('right', c).index"
+              :class="[
+                'thumb-r-' + c,
+                getThumbKey('right', c).isActive ? 'bg-zinc-900 border-zinc-700 text-zinc-100 hover:border-zinc-500' : 'bg-zinc-950/70 border-zinc-800/40 text-zinc-500 hover:border-zinc-700/60',
+                selectedKeyIndex === getThumbKey('right', c).index ? 'ring-1 ring-zinc-200 border-zinc-200 z-10' : '',
+                isMatched(getThumbKey('right', c)) ? 'border-amber-400/80 bg-amber-950/20 text-amber-200' : ''
+              ]"
+              class="key-btn w-[54px] h-[48px] rounded-lg border p-1.5 flex flex-col justify-between cursor-pointer select-none font-mono"
+            >
+              <div class="flex justify-between items-center text-[9px] text-zinc-500">
+                <span x-text="getThumbKey('right', c).baseLabel"></span>
+                <span x-text="getThumbKey('right', c).sublabel"></span>
+              </div>
+              <div class="text-center text-[11px] font-medium leading-tight truncate" x-text="getThumbKey('right', c).label"></div>
+              <div class="h-0.5"></div>
+            </div>
+          </template>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Key Inspector (Minimalist Drawer / Panel) -->
+  <div class="border border-zinc-800 rounded-xl bg-zinc-900/40 p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 font-mono">
+    
+    <!-- Current Selected Key Info -->
+    <div class="space-y-1">
+      <div class="flex items-center gap-2">
+        <span class="text-sm font-semibold text-zinc-100" x-text="selectedKey.label"></span>
+        <span class="text-[11px] px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400 border border-zinc-700" x-text="selectedKey.sublabel || 'direct'"></span>
+        <span class="text-[11px] text-zinc-500">Key #<span x-text="selectedKey.index"></span> (Colemak <span class="text-zinc-300" x-text="selectedKey.baseLabel"></span>)</span>
+      </div>
+      <div class="text-xs text-zinc-400 font-sans" x-text="selectedKey.detail || 'Standard key action'"></div>
+      <div class="text-[11px] text-zinc-500">Raw Kanata: <code class="text-zinc-300" x-text="selectedKey.raw"></code></div>
+    </div>
+
+    <!-- What this physical key does across other layers -->
+    <div class="flex flex-wrap gap-1.5 max-w-lg justify-start md:justify-end text-[11px]">
+      <template x-for="l in layers" :key="l.id">
+        <button 
+          @click="currentLayerId = l.id"
+          :class="currentLayerId === l.id ? 'border-zinc-400 bg-zinc-800 text-zinc-100' : 'border-zinc-800 bg-zinc-950 text-zinc-500 hover:text-zinc-300'"
+          class="px-2 py-1 rounded border flex items-center gap-1 transition-colors"
+        >
+          <span class="text-zinc-500" x-text="l.id + ':'"></span>
+          <span class="font-medium" x-text="l.keys[selectedKeyIndex].label"></span>
+        </button>
+      </template>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+  function keymapViewer() {
+    return {
+      rawKbd: '',
+      layers: [],
+      currentLayerId: 'colemak',
+      selectedKeyIndex: 19, // default to Colemak 'n'
+      search: '',
+      sourceStatus: 'loading...',
+
+      async init() {
+        await this.loadConfig();
+      },
+
+      async loadConfig() {
+        this.sourceStatus = 'reading...';
+        try {
+          const resp = await fetch('colemak.kbd?t=' + Date.now());
+          if (!resp.ok) throw new Error('HTTP ' + resp.status);
+          this.rawKbd = await resp.text();
+          this.sourceStatus = 'live (colemak.kbd)';
+        } catch (e) {
+          // Fallback to embedded
+          this.rawKbd = document.getElementById('embedded-kbd').textContent;
+          this.sourceStatus = 'cached';
+        }
+        this.parseConfig();
+      },
+
+      tokenize(s) {
+        const tokens = [];
+        let i = 0;
+        while (i < s.length) {
+          const c = s[i];
+          if (/\s/.test(c)) { i++; continue; }
+          if (c === ';' && i + 1 < s.length && s[i+1] === ';') {
+            while (i < s.length && s[i] !== '\n') i++;
+            continue;
+          }
+          if (c === '(') {
+            const start = i;
+            let depth = 0;
+            let inStr = false;
+            while (i < s.length) {
+              if (s[i] === '"' && (i === 0 || s[i-1] !== '\\')) inStr = !inStr;
+              else if (!inStr) {
+                if (s[i] === '(') depth++;
+                else if (s[i] === ')') {
+                  depth--;
+                  if (depth === 0) { i++; tokens.push(s.slice(start, i)); break; }
+                }
+              }
+              i++;
+            }
+            continue;
+          } else if (c === '"') {
+            const start = i;
+            i++;
+            while (i < s.length && (s[i] !== '"' || s[i-1] === '\\')) i++;
+            i++;
+            tokens.push(s.slice(start, i));
+          } else {
+            const start = i;
+            while (i < s.length && !/\s/.test(s[i]) && s[i] !== '(' && s[i] !== ')' && s[i] !== '"') {
+              if (s[i] === ';' && i + 1 < s.length && s[i+1] === ';') break;
+              i++;
+            }
+            tokens.push(s.slice(start, i));
+          }
+        }
+        return tokens;
+      },
+
+      parseConfig() {
+        const text = this.rawKbd;
+        const aliasMatch = text.match(/\(defalias([\s\S]*?)\)\s*\(defsrc/);
+        const aliasTokens = aliasMatch ? this.tokenize(aliasMatch[1]) : [];
+        const aliases = {};
+        for (let i = 0; i < aliasTokens.length; i += 2) {
+          if (i + 1 < aliasTokens.length) aliases[aliasTokens[i]] = aliasTokens[i+1];
+        }
+
+        const layerRegex = /\(deflayer\s+([a-zA-Z0-9_-]+)([\s\S]*?)\n\)/g;
+        let m;
+        const rawLayers = [];
+        while ((m = layerRegex.exec(text)) !== null) {
+          rawLayers.push({ id: m[1], tokens: this.tokenize(m[2]) });
+        }
+
+        const colemakLayer = rawLayers.find(l => l.id === 'colemak');
+        const colemakTokens = colemakLayer ? colemakLayer.tokens : [];
+
+        // Parse key representations
+        this.layers = rawLayers.map(l => {
+          const keys = [];
+          for (let idx = 0; idx < 42; idx++) {
+            const raw = l.tokens[idx] || '_';
+            const baseRaw = colemakTokens[idx] || '';
+            const baseLabel = this.formatKeyLabel(baseRaw);
+            const parsed = this.resolveKey(raw, baseLabel, aliases);
+            keys.push({
+              index: idx,
+              raw: raw,
+              baseLabel: baseLabel,
+              label: parsed.label,
+              sublabel: parsed.sublabel,
+              detail: parsed.detail,
+              isActive: raw !== '_' && raw !== 'XX'
+            });
+          }
+          return {
+            id: l.id,
+            title: l.id.toUpperCase(),
+            keys: keys
+          };
+        });
+      },
+
+      formatKeyLabel(token) {
+        if (!token) return '';
+        if (token === 'bspc') return 'Bksp';
+        if (token === 'spc') return 'Space';
+        if (token === 'enter') return 'Enter';
+        if (token === 'tab') return 'Tab';
+        if (token === 'esc') return 'Esc';
+        if (token.startsWith('(layer')) return token.split(' ').pop().replace(')', '');
+        return token.toUpperCase();
+      },
+
+      resolveKey(raw, baseLabel, aliases) {
+        if (raw === '_') {
+          return { label: '', sublabel: '', detail: 'Pass through to ' + baseLabel };
+        }
+        if (raw === 'XX') {
+          return { label: '', sublabel: '', detail: 'Disabled' };
+        }
+        if (raw.startsWith('(layer-while-held')) {
+          const layer = raw.split(' ').pop().replace(')', '');
+          return { label: layer, sublabel: 'hold', detail: 'Hold for layer: ' + layer };
+        }
+        if (raw.startsWith('(layer-toggle')) {
+          const layer = raw.split(' ').pop().replace(')', '');
+          return { label: layer, sublabel: 'toggle', detail: 'Toggle layer: ' + layer };
+        }
+        if (raw.startsWith('@')) {
+          const alias = raw.slice(1);
+          const val = aliases[alias] || '';
+          return this.formatAlias(alias, val);
+        }
+        if (raw.startsWith('S-')) {
+          return { label: raw.slice(2), sublabel: 'shift', detail: 'Shifted ' + raw.slice(2) };
+        }
+        const label = this.formatKeyLabel(raw);
+        return { label: label, sublabel: '', detail: 'Key: ' + label };
+      },
+
+      formatAlias(name, val) {
+        // App open
+        const appM = val.match(/open"\s+"-a"\s+"([^"]+)"/);
+        if (appM) return { label: appM[1], sublabel: 'app', detail: 'Open ' + appM[1] };
+
+        // Rectangle
+        const rectM = val.match(/name=([a-zA-Z0-9_-]+)/);
+        if (rectM) {
+          const act = rectM[1].replace('-', ' ');
+          return { label: act, sublabel: 'rect', detail: 'Rectangle: ' + act };
+        }
+
+        // Raycast
+        const rayM = val.match(/raycast:\/\/extensions\/[^\/]+\/[^\/]+\/([^"?\s]+)/);
+        if (rayM) {
+          const act = rayM[1].replace(/-/g, ' ');
+          return { label: act, sublabel: 'raycast', detail: 'Raycast: ' + act };
+        }
+
+        // Shottr
+        const shottrM = val.match(/shottr:\/\/([^"?\s]+)/);
+        if (shottrM) {
+          const act = shottrM[1].replace('grab/', '');
+          return { label: act + ' shot', sublabel: 'shottr', detail: 'Shottr: ' + act };
+        }
+
+        // Common multi shortcuts
+        const multiLabels = {
+          wnext: { label: 'Next Tab', sub: '⌘⇧]', desc: 'Next Tab (Cmd+Shift+])' },
+          wprev: { label: 'Prev Tab', sub: '⌘⇧[', desc: 'Previous Tab (Cmd+Shift+[)' },
+          wclose: { label: 'Close', sub: '⌘W', desc: 'Close Tab/Window' },
+          wforward: { label: 'Forward', sub: '⌘]', desc: 'History Forward' },
+          wback: { label: 'Back', sub: '⌘[', desc: 'History Back' },
+          wnextwin: { label: 'Next Win', sub: '⌘`', desc: 'Next Window in App (Cmd+`)' },
+          wfullscreen: { label: 'Fullscreen', sub: '⌃⌘F', desc: 'Toggle Fullscreen (Cmd+Ctrl+F)' },
+          wspacel: { label: 'Space L', sub: '⌃←', desc: 'Switch Space Left' },
+          wspacer: { label: 'Space R', sub: '⌃→', desc: 'Switch Space Right' },
+        };
+        if (multiLabels[name]) {
+          const item = multiLabels[name];
+          return { label: item.label, sublabel: item.sub, detail: item.desc };
+        }
+
+        return { label: name, sublabel: 'alias', detail: val };
+      },
+
+      get currentLayer() {
+        return this.layers.find(l => l.id === this.currentLayerId) || this.layers[0] || { keys: [] };
+      },
+
+      get selectedKey() {
+        return this.currentLayer.keys[this.selectedKeyIndex] || { label: '—', sublabel: '', detail: '', raw: '' };
+      },
+
+      getKey(row, col) {
+        const idx = (row * 12) + col;
+        return this.currentLayer.keys[idx] || { label: '—' };
+      },
+
+      getThumbKey(side, c) {
+        const idx = side === 'left' ? (36 + c) : (39 + c);
+        return this.currentLayer.keys[idx] || { label: '—' };
+      },
+
+      isMatched(k) {
+        if (!this.search.trim()) return false;
+        const q = this.search.toLowerCase();
+        return k.label.toLowerCase().includes(q) || (k.sublabel && k.sublabel.toLowerCase().includes(q));
+      },
+
+      get filteredMatches() {
+        const q = this.search.trim().toLowerCase();
+        if (!q) return [];
+        const res = [];
+        this.layers.forEach(l => {
+          l.keys.forEach(k => {
+            if (k.isActive && (k.label.toLowerCase().includes(q) || (k.sublabel && k.sublabel.toLowerCase().includes(q)))) {
+              res.push({ ...k, layerId: l.id });
+            }
+          });
+        });
+        return res;
+      }
+    };
+  }
+</script>
+</body>
+</html>

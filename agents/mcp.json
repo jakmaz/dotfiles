@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "context7": {
+      "command": "bunx",
+      "args": ["-y", "@upstash/context7-mcp"]
+    },
+    "flashcards": {
+      "command": "bun",
+      "args": ["/Users/jakubmazur/git/atlas/apps/flashcards-mcp/index.ts"]
+    },
+    "atlas-local": {
+      "url": "http://localhost:8080/api/mcp"
+    }
+  }
+}

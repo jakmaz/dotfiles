@@ -10,8 +10,11 @@ $env.PATH = (
     | append '/Users/jakubmazur/.bun/bin'
     | append '/Users/jakubmazur/go/bin'
     | append '/Users/jakubmazur/.local/bin'
+    | append ($env.HOME | path join 'Applications/Coq-Platform~8.20~2025.01.app/Contents/Resources/bin')
     | uniq
 )
+
+$env.COQLIB = ($env.HOME | path join 'Applications/Coq-Platform~8.20~2025.01.app/Contents/Resources/lib/coq')
 
 $env.EDITOR = "nvim"
 $env.VISUAL = "nvim"

@@ -73,6 +73,24 @@
       "skillFolderHash": "ee473c0bb7c6ade1fb9b3319fb0ed98234d2a2d1",
       "installedAt": "2026-08-15T20:56:08.343Z",
       "updatedAt": "2026-08-15T20:56:08.343Z"
+    },
+    "transitions-dev": {
+      "source": "Jakubantalik/transitions.dev",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/Jakubantalik/transitions.dev.git",
+      "skillPath": "skills/transitions-dev/SKILL.md",
+      "skillFolderHash": "c942e6c9cbabf11ae8d28ec3717b4f108f0ad230",
+      "installedAt": "2026-08-22T11:36:25.902Z",
+      "updatedAt": "2026-08-22T11:36:25.902Z"
+    },
+    "transitions-polish": {
+      "source": "Jakubantalik/transitions.dev",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/Jakubantalik/transitions.dev.git",
+      "skillPath": "skills/transitions-polish/SKILL.md",
+      "skillFolderHash": "afd053fa85269d70d7e76f56321d7eb5bebde212",
+      "installedAt": "2026-08-22T11:36:25.904Z",
+      "updatedAt": "2026-08-22T11:36:25.904Z"
     }
   },
   "dismissed": {

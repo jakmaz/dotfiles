@@ -1,5 +1,6 @@
 {
   // UI & Font Settings
+  "cli_default_open_behavior": "existing_window",
   "proxy": "",
   "git": {
     "inline_blame": {
@@ -31,8 +32,16 @@
   "scrollbar": {
     "show": "auto"
   },
-  "icon_theme": "Zed (Default)",
-  "theme": "Oxide",
+  "icon_theme": {
+    "mode": "light",
+    "light": "Zed (Default)",
+    "dark": "Zed (Default)"
+  },
+  "theme": {
+    "mode": "system",
+    "light": "One Light",
+    "dark": "Oxide"
+  },
 
   // Vim Mode & Keymap Base
   "vim_mode": true,
@@ -57,12 +66,12 @@
 
   // Tabs & Tab Bar
   "tab_bar": {
+    "show": false,
     "show_nav_history_buttons": false
   },
   "tabs": {
-    "close_position": "right",
     "file_icons": true,
-    "git_status": true
+    "close_position": "right"
   },
 
   // Predictions
