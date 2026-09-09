@@ -50,6 +50,7 @@ When building or uncertain, default to:
 - **`any` is the enemy**: Never use `any` unless 100% necessary or specifically instructed. Inferred types are our friend. Our systems should adapt to changes, instead of requiring changes everywhere.
 - **Write idiomatic TypeScript**: If your TS code looks like a Python dev wrote it, it is bad TS code. Avoid one-line functions that are just casting wrappers.
 - **No type or lint suppression**: Never use `@ts-ignore`, `@ts-expect-error`, or disable linter rules to silence errors. Always fix the root cause.
+- **File naming**: Prefer `kebab-case` file naming if the framework or language does not have a preferred or idiomatic naming convention.
 - **Dead code cleanup**: When refactoring or replacing code, actively clean up unused imports and delete obsolete files instead of leaving dead code behind.
 - **Keep things simple (YAGNI)**: Always strive for concise, simple solutions. Propose simpler alternatives if a problem can be solved more cleanly. Propose bold ideas if they meaningfully benefit our work.
 - **Comments**: Comments are a great way to clarify functionality and usage. Don't comment every line, but feel free to describe (concisely) how functions, classes, and types are used above their definitions. Keep comments updated and in sync when making changes.
