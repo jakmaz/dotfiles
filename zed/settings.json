@@ -20,7 +20,6 @@
   "which_key": {
     "enabled": true
   },
-  "autosave": "on_focus_change",
   "ui_font_weight": 400.0,
   "diff_view_style": "unified",
   "cursor_shape": "bar",
@@ -90,10 +89,7 @@
 
   // AI & Assistant Settings
   "agent_servers": {
-    "opencode": {
-      "default_config_options": {
-        "model": "opencode/nemotron-3-ultra-free"
-      },
+    "antigravity-acp": {
       "type": "registry"
     }
   },
