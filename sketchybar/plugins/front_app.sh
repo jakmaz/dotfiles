@@ -1,18 +1,13 @@
 #!/bin/sh
 
-source "$CONFIG_DIR/plugins/icon_map.sh"  # source the script so __icon_map is loaded
+source "${CONFIG_DIR:-$HOME/.config/sketchybar}/plugins/icon_map.sh" 2>/dev/null
 
-if [ "$SENDER" = "front_app_switched" ]; then
-    __icon_map "$INFO"                 # call the function which sets icon_result
-
-    # Calculate dynamic width based on app name length
-    # Base width (for icon) + approx 8px per character + padding
-    APP_NAME_LENGTH=${#INFO}
-    WIDTH=$(( 20 + (APP_NAME_LENGTH * 8) + 20 ))
-
-    # Set properties without animation
-    sketchybar --set "$NAME" \
-        label="$INFO" \
-        icon="$icon_result" \
-        width="$WIDTH"
+if [ -z "$INFO" ]; then
+    INFO=$(osascript -e 'tell application "System Events" to name of first process whose frontmost is true' 2>/dev/null)
 fi
+
+__icon_map "$INFO"
+
+sketchybar --set "${NAME:-front_app}" \
+    label="$INFO" \
+    icon="$icon_result"

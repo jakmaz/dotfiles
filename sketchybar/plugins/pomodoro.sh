@@ -50,8 +50,8 @@ source "$STATE_FILE"
 
 # Update display based on current state
 if [ "$RUNNING" = "false" ]; then
-    # Paused state
-    sketchybar --set "$NAME" icon="􀊆" label="PAUSED"
+    # Paused state: show SF Symbol stopwatch timer, keep clickable, hide text label
+    sketchybar --set "$NAME" icon="􀐫" label.drawing=off
 else
     # Running - calculate time left
     CURRENT_TIME=$(date +%s)
@@ -85,12 +85,12 @@ else
     SECONDS=$((TIME_LEFT % 60))
     TIME_STR=$(printf "%02d:%02d" $MINUTES $SECONDS)
 
-    # Set icon based on mode
+    # Set SF Symbol icon based on mode
     if [ "$MODE" = "sit" ]; then
         ICON="􁐷"
     else
         ICON="􀳾"
     fi
 
-    sketchybar --set "$NAME" icon="$ICON" label="$TIME_STR"
+    sketchybar --set "$NAME" icon="$ICON" label="$TIME_STR" label.drawing=on
 fi
