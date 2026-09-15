@@ -145,7 +145,9 @@ alias myip = curl ifconfig.me
 alias ports = netstat -tulpn
 alias path = echo $env.PATH | split row ':'
 alias moviessync = rsync -av --progress --ignore-existing `/Volumes/Jakub's SSD/Movies/` /Volumes/main-pool/Upload/Movies/
-alias tunnel = cloudflared --url localhost:
+def tunnel [port: any = 3000] {
+    cloudflared --url $"http://localhost:($port)"
+}
 
 def brewup [] {
     brew update

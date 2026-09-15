@@ -18,3 +18,5 @@
 	editor = nvim
 	excludesfile = ~/.gitignore
 	ignorecase = false
+[credential]
+	helper = osxkeychain
