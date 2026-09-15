@@ -91,6 +91,34 @@
       "skillFolderHash": "afd053fa85269d70d7e76f56321d7eb5bebde212",
       "installedAt": "2026-08-22T11:36:25.904Z",
       "updatedAt": "2026-08-22T11:36:25.904Z"
+    },
+    "brandkit": {
+      "source": "Leonxlnx/taste-skill",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/Leonxlnx/taste-skill.git",
+      "skillPath": "skills/brandkit/SKILL.md",
+      "skillFolderHash": "d278ff748cafab01e4ae5dd7758fc0b53258621c",
+      "installedAt": "2026-09-14T04:47:55.064Z",
+      "updatedAt": "2026-09-14T04:47:55.064Z"
+    },
+    "design-taste-frontend": {
+      "source": "Leonxlnx/taste-skill",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/Leonxlnx/taste-skill.git",
+      "skillPath": "skills/taste-skill/SKILL.md",
+      "skillFolderHash": "a6d128e53b4ec0238baee751dde33bf707adb5ec",
+      "installedAt": "2026-09-14T04:47:55.073Z",
+      "updatedAt": "2026-09-14T04:47:55.073Z"
+    },
+    "humanizer": {
+      "source": "blader/humanizer",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/blader/humanizer.git",
+      "skillPath": "SKILL.md",
+      "skillFolderHash": "9862685f575c65a8247f90369951df1b3416e3d6",
+      "pluginName": "humanizer",
+      "installedAt": "2026-09-15T04:39:30.910Z",
+      "updatedAt": "2026-09-15T04:39:30.910Z"
     }
   },
   "dismissed": {
