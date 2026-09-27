@@ -133,6 +133,12 @@ $env.PROMPT_MULTILINE_INDICATOR = ": "
 # Integrations
 source ~/.zoxide.nu
 source ~/.cache/carapace/init.nu
+# Carapace still generates the pre-0.116 completer signature.
+if (version | get version | into semver) >= ('0.116.0' | into semver) {
+    $env.config.completions.external.completer = {|place|
+        carapace ($place.command | first) nushell ...$place.command | from json
+    }
+}
 source ~/.local/share/atuin/init.nu
 
 # Behavior overrides — keep as aliases so history stays short.
