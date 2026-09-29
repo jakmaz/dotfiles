@@ -15,6 +15,7 @@
   ;; apps (a)
   zen             (cmd "open" "-a" "Zen")
   ghostty         (cmd "open" "-a" "Ghostty")
+  zed             (cmd "open" "-a" "Zed")
   firefox         (cmd "open" "-a" "Firefox")
   whatsapp        (cmd "open" "-a" "WhatsApp")
   mail            (cmd "open" "-a" "Mail")
@@ -83,6 +84,8 @@
   aiscreenshot    (cmd "open" "-g" "raycast://extensions/raycast/raycast-ai/send-screen-to-ai-chat")
   quickfix        (cmd "open" "-g" "raycast://extensions/raycast/ai/quick-fix")
   flashcards      (cmd "open" "-g" "raycast://extensions/raycast/flashcards/ask-flashcards")
+  atlasmcp        (cmd "open" "-g" "raycast://extensions/raycast/mcp/ask-atlas")
+
 
   ;; browse (b)
   github          (cmd "open" "-a" "Zen" "https://github.com")
@@ -154,7 +157,7 @@
 
 (deflayer hyper
   _ _                  (layer-toggle window)  (layer-toggle files)   (layer-toggle ai)    (layer-toggle browse)   _    _    _   _    _   _
-  _ (layer-toggle app) (layer-toggle raycast) @ghostty               @zen                 @atlas                  left down up right tab _
+  _ (layer-toggle app) (layer-toggle raycast) @zed                   @zen                 @atlas                  left down up right tab _
   _ _                  (layer-toggle system)  (layer-toggle capture) (layer-toggle music) (layer-toggle movement) _    _    _  _     _   _
   _ _ _ @antinote _ _
 )
@@ -162,7 +165,7 @@
 ;; app - a
 (deflayer app
   _ _ _ _ _ _   _        @firefox   @yaak      @beekeeper _          _
-  _ _ _ _ _ _   @preview @obsidian  @whatsapp  @mail      @reminders _
+  _ _ _ _ _ _   @preview @obsidian  @whatsapp  @mail      @ghostty   _
   _ _ _ _ _ _   @finder  @calendar  @music     @podcasts  @vesktop   _
   _ _ _ _ _ _
 )
@@ -171,7 +174,7 @@
 (deflayer ai
   _ _ _ _ _ _   _ _     _             _         _ _
   _ _ _ _ _ _   _ @chat @aiscreenshot @quickfix _ _
-  _ _ _ _ _ _   _ @flashcards _       _         _ _
+  _ _ _ _ _ _   _ @flashcards @atlasmcp       _         _ _
   _ _ _ _ _ _
 )
 
