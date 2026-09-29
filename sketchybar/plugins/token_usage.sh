@@ -28,6 +28,21 @@ def parse_epoch:
   else
     null
   end;
+def get_reset:
+  ((.reset_at // .resetsAt) | parse_epoch) as $epoch |
+  if $epoch != null then
+    (now | strflocaltime("%Y-%m-%d")) as $today |
+    ($epoch | strflocaltime("%Y-%m-%d")) as $resetDay |
+    if $resetDay == $today then
+      ($epoch | strflocaltime("%H:%M"))
+    else
+      ($epoch | strflocaltime("%a %H:%M"))
+    end
+  elif .resetDescription != null then
+    (.resetDescription | gsub("\u202f"; " "))
+  else
+    null
+  end;
 
 def format_token:
   if . == null then
@@ -36,23 +51,17 @@ def format_token:
     ((.used_percent // .usedPercent) | if . == null then null else (100 - . | round) end) as $left |
     if $left == null then
       "--%"
-    elif $left > 0 then
-      "\($left)%"
-    else
-      ((.reset_at // .resetsAt) | parse_epoch) as $epoch |
-      if $epoch != null then
-        (now | strflocaltime("%Y-%m-%d")) as $today |
-        ($epoch | strflocaltime("%Y-%m-%d")) as $resetDay |
-        if $resetDay == $today then
-          ($epoch | strflocaltime("%H:%M"))
-        else
-          ($epoch | strflocaltime("%a %H:%M"))
-        end
-      elif .resetDescription != null then
-        (.resetDescription | gsub("\u202f"; " "))
+    elif $left <= 0 then
+      ((get_reset) // "0%")
+    elif $left < 20 then
+      (get_reset) as $reset |
+      if $reset != null then
+        "\($left)% \($reset)"
       else
-        "0%"
+        "\($left)%"
       end
+    else
+      "\($left)%"
     end
   end;
 
