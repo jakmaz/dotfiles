@@ -159,6 +159,7 @@ def brewup [] {
     brew update
     brew upgrade
     brew cleanup
+    brew vulns --severity=high
 }
 
 def --env y [...args] {
