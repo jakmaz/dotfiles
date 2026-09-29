@@ -3,7 +3,10 @@
 # Kanata Toggle Script
 # Toggles Kanata on/off and updates SketchyBar
 
+export PATH="/usr/local/bin:/opt/homebrew/bin:$PATH"
+
 CONFIG_FILE="$HOME/.config/kanata/colemak.kbd"
+KANATA_BIN="/usr/local/bin/kanata-cmd"
 PID_FILE="/tmp/kanata.pid"
 LOG_FILE="/tmp/kanata-toggle.log"
 
@@ -43,7 +46,7 @@ start_kanata() {
     sleep 1
 
     # Start kanata in background
-    sudo kanata-cmd -c "$CONFIG_FILE" > /dev/null 2>&1 &
+    sudo "$KANATA_BIN" -c "$CONFIG_FILE" > /dev/null 2>&1 &
 
     # Wait a moment to ensure it started properly
     sleep 2
