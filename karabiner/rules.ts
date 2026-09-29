@@ -77,7 +77,7 @@ const rules: KarabinerRules[] = [
 
 		// Single keystroke
 		t: app("Zen"),
-		s: app("Ghostty"),
+		s: app("Zed"),
 
 		spacebar: raycast("stellate/mxstbr-commands/create-notion-todo"),
 
