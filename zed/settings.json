@@ -1,5 +1,6 @@
 {
   // UI & Font Settings
+  "colorize_brackets": false,
   "cli_default_open_behavior": "existing_window",
   "proxy": "",
   "git": {
@@ -74,7 +75,7 @@
   },
 
   // Predictions
-  "show_edit_predictions": false,
+  "show_edit_predictions": true,
   "edit_predictions": {
     "disabled_globs": [".env", "week1/htdp.rkt"]
   },
