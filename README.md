@@ -14,7 +14,6 @@ Personal configuration files for macOS
 | **kanata** | Keyboard remapping with Colemak and hyper layers |
 | **nushell** | Modern shell |
 | **nvim** | Neovim with lazy.nvim |
-| **opencode** | AI assistant |
 | **sesh** | Session manager |
 | **sketchybar** | Menu bar customization |
 | **tmux** | Terminal multiplexer |
@@ -27,6 +26,7 @@ Personal configuration files for macOS
 | **aerospace** | Tiling window manager |
 | **hammerspoon** | macOS automation |
 | **karabiner** | Key remapping |
+| **opencode** | AI assistant |
 | **yabai** | Tiling window manager |
 | **zellij** | Terminal workspace manager |
 
