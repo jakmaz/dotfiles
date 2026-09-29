@@ -51,6 +51,7 @@ def main [] {
         ["cmux",         "~/.config/cmux"]
         ["zed",          "~/.config/zed"]
         ["gitconfig",    "~/.gitconfig"]
+        ["gitignore",    "~/.gitignore"]
         ["zshrc",        "~/.zshrc"]
         ["bunfig.toml",  "~/.bunfig.toml"]
     ]
