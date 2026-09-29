@@ -31,6 +31,7 @@ def main [] {
     let mappings = [
         [src, dst];
         ["agents",       "~/.agents"]
+        ["agents/AGENTS.md", "~/.codex/AGENTS.md"]
         ["atuin",        "~/.config/atuin"]
         ["ghostty",      "~/.config/ghostty"]
         ["hammerspoon",  "~/.config/hammerspoon"]

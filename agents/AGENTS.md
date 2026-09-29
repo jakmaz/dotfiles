@@ -25,7 +25,6 @@ I wanted to share some of my preferences here so we can be more aligned as we wo
 
 ## Commands & Execution
 
-- **Dev servers**: Don't run dev server commands (e.g., `bun run dev`, `bun dev`) — assume it's already running.
 - **Builds**: Don't run build commands unless specifically told to.
 - **Verification**: Focus on lightweight checking commands like `bun run typecheck`, `bun run lint`, etc.
 - **Scripting defaults**: Do not default to Python for scripts or automation. Prefer **Bun / TypeScript** or **Nushell** first; only use Python when it is clearly the best fit or explicitly requested.
