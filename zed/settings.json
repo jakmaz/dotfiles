@@ -22,7 +22,7 @@
     "enabled": true
   },
   "ui_font_weight": 400.0,
-  "diff_view_style": "unified",
+  "diff_view_style": "split",
   "cursor_shape": "bar",
   "cursor_blink": false,
   "text_rendering_mode": "platform_default",
@@ -66,7 +66,7 @@
 
   // Tabs & Tab Bar
   "tab_bar": {
-    "show": false,
+    "show": true,
     "show_nav_history_buttons": false
   },
   "tabs": {

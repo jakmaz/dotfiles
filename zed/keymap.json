@@ -1,9 +1,62 @@
 [
   {
+    "context": "Editor && vim_mode == normal && !menu",
+    "bindings": {
+      "s": "vim::HelixJumpToWord",
+      "space e": "project_panel::ToggleFocus"
+    }
+  },
+  {
     "context": "Editor && vim_mode == insert && !menu",
     "bindings": {
       "j k": "vim::NormalBefore",
       "j j": "vim::NormalBefore"
+    }
+  },
+  {
+    "context": "ProjectPanel && not_editing",
+    "bindings": {
+      "space e": "project_panel::ToggleFocus",
+      "a": "project_panel::NewFile",
+      "shift-a": "project_panel::NewDirectory",
+      "d": ["project_panel::Trash", { "skip_prompt": false }],
+      "o": "workspace::OpenWithSystem",
+      "r": "project_panel::Rename",
+      "y": "project_panel::Copy",
+      "p": "project_panel::Paste"
+    }
+  },
+  {
+    "context": "!menu && ((Editor && mode == full && vim_mode == normal) || (ProjectPanel && not_editing) || (GitPanel && (ChangesList || HistoryList) && !GitBranchSelector && !GitRepositorySelector))",
+    "bindings": {
+      "space g g": "git_panel::ToggleFocus",
+      "space g b": "git::Branch",
+      "space g shift-d": "git::DiffHead",
+      "space g l": "git_graph::Open",
+      "space g s": "git::ViewStash"
+    }
+  },
+  {
+    "context": "Editor && mode == full && vim_mode == normal && !menu",
+    "bindings": {
+      "space g d": "git::OpenFileDiff",
+      "space g o": "editor::OpenPermalinkToLine",
+      "space g h r": "git::Restore",
+      "space g h shift-r": ["git::RestoreFile", { "skip_prompt": false }],
+      "space g h p": "editor::ToggleSelectedDiffHunks",
+      "space g h b": "editor::BlameHover",
+      "space g h shift-b": "git::Blame",
+      "space g t b": "editor::ToggleGitBlameInline",
+      "space n b": "pane::ActivateNextItem",
+      "space p b": "pane::ActivatePreviousItem",
+      "space n d": "editor::GoToDiagnostic",
+      "space p d": "editor::GoToPreviousDiagnostic",
+      "space n e": ["editor::GoToDiagnostic", { "severity": "error" }],
+      "space p e": ["editor::GoToPreviousDiagnostic", { "severity": "error" }],
+      "space n h": "editor::GoToHunk",
+      "space p h": "editor::GoToPreviousHunk",
+      "space n w": ["editor::GoToDiagnostic", { "severity": "warning" }],
+      "space p w": ["editor::GoToPreviousDiagnostic", { "severity": "warning" }]
     }
   }
 ]
