@@ -14,20 +14,15 @@
 (defalias
   ;; apps (a)
   zen             (cmd "open" "-a" "Zen")
-  ghostty         (cmd "open" "-a" "Ghostty")
+  rex             (cmd "open" "-a" "Rex")
   zed             (cmd "open" "-a" "Zed")
-  firefox         (cmd "open" "-a" "Firefox")
+  t3code          (cmd "open" "-b" "com.t3tools.t3code")
+  chatgpt         (cmd "open" "-a" "ChatGPT")
   whatsapp        (cmd "open" "-a" "WhatsApp")
   mail            (cmd "open" "-a" "Mail")
-  vesktop         (cmd "open" "-a" "Vesktop")
-  obsidian        (cmd "open" "-a" "Obsidian")
+  passwords       (cmd "open" "-a" "Passwords")
   preview         (cmd "open" "-a" "Preview")
-  reminders       (cmd "open" "-a" "Reminders")
   finder          (cmd "open" "-a" "Finder")
-  spotify         (cmd "open" "-a" "Spotify")
-  terminal        (cmd "open" "-a" "Terminal")
-  chrome          (cmd "open" "-a" "Google Chrome")
-  vscode          (cmd "open" "-a" "Visual Studio Code")
   yaak            (cmd "open" "-a" "Yaak")
   beekeeper       (cmd "open" "-a" "Beekeeper Studio")
   music           (cmd "open" "-a" "Music")
@@ -36,7 +31,7 @@
   atlas           (cmd "open" "-a" "Atlas")
   antinote        (multi lmeta lctrl lalt lshift a)
 
-  ;; raycast (r)
+  ;; raycast (q)
   raycp           (cmd "open" "-g" "raycast://extensions/raycast/clipboard-history/clipboard-history")
   rayfile         (cmd "open" "-g" "raycast://extensions/raycast/file-search/search-files")
   rayemoji        (cmd "open" "-g" "raycast://extensions/raycast/emoji-symbols/search-emoji-symbols")
@@ -100,7 +95,7 @@
   musicprev       (cmd "open" "-g" "raycast://extensions/fedevitaledev/music/previous-track?launchType=background")
   musicnext       (cmd "open" "-g" "raycast://extensions/fedevitaledev/music/next-track?launchType=background")
   musiclib        (cmd "open" "-g" "raycast://extensions/fedevitaledev/music/play-library-album")
-  musicadd        (cmd "open" "-g" "raycast://extensions/fedevitaledev/music/add-to-playlist?launchType=background")
+  musicplaylist   (cmd "open" "-g" "raycast://extensions/fedevitaledev/music/start-playlist")
   radiotoggle     (cmd "$HOME/.config/kanata/radio-toggle.sh" "toggle")
 
   ;; system (x)
@@ -156,17 +151,17 @@
 )
 
 (deflayer hyper
-  _ _                  (layer-toggle window)  (layer-toggle files)   (layer-toggle ai)    (layer-toggle browse)   _    _    _   _    _   _
-  _ (layer-toggle app) (layer-toggle raycast) @zed                   @zen                 @atlas                  left down up right tab _
-  _ _                  (layer-toggle system)  (layer-toggle capture) (layer-toggle music) (layer-toggle movement) _    _    _  _     _   _
+  _ (layer-toggle raycast) (layer-toggle window) (layer-toggle files)   (layer-toggle ai)    (layer-toggle browse)     _    _    _  _     _   _
+  _ (layer-toggle app)     @zed                  @t3code                @zen                 @atlas                    left down up right tab _
+  _ _                      (layer-toggle system) (layer-toggle capture) (layer-toggle music) (layer-toggle movement)   _    _    _  _     _   _
   _ _ _ @antinote _ _
 )
 
 ;; app - a
 (deflayer app
-  _ _ _ _ _ _   _        @firefox   @yaak      @beekeeper _          _
-  _ _ _ _ _ _   @preview @obsidian  @whatsapp  @mail      @ghostty   _
-  _ _ _ _ _ _   @finder  @calendar  @music     @podcasts  @vesktop   _
+  _ _ _ _ _ _   _        @rex  @yaak     @beekeeper _          _
+  _ _ _ _ _ _   @finder  @chatgpt  @whatsapp @mail      @passwords _
+  _ _ _ _ _ _   @preview @calendar @music    @podcasts  _          _
   _ _ _ _ _ _
 )
 
@@ -204,9 +199,9 @@
 
 ;; music - d
 (deflayer music
-  _ _ _ _ _ _   @radiotoggle _          _          _        _        _
-  _ _ _ _ _ _   _            @musicprev @musicnext @musiclib @musicadd _
-  _ _ _ _ _ _   _            _          _          _        _        _
+  _ _ _ _ _ _   @radiotoggle _          _         _              _          _
+  _ _ _ _ _ _   _            @musicprev @musiclib @musicplaylist @musicnext _
+  _ _ _ _ _ _   _            _          _         _              _          _
   _ _ _ _ _ _
 )
 
@@ -234,7 +229,7 @@
   _ _ _ _ _ _
 )
 
-;; raycast - r
+;; raycast - q
 (deflayer raycast
   _ _ _ _ _ _   _ @rayconfetti @rayfocus @raytasks @rayaddtask _
   _ _ _ _ _ _   _ @raycp       @rayfile  @rayemoji @raytranslate @raytransldutch
