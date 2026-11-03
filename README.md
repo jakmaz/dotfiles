@@ -9,14 +9,12 @@ Personal configuration files for macOS
 | Tool | Description |
 |------|-------------|
 | **atuin** | Shell history sync |
-| **ghostty** | Terminal emulator with custom shaders |
 | **gitconfig** | Global Git configuration |
 | **kanata** | Keyboard remapping with Colemak and hyper layers |
 | **nushell** | Modern shell |
 | **nvim** | Neovim with lazy.nvim |
-| **sesh** | Session manager |
+| **rex** | Terminal and multiplexer with Lua configuration and a project session picker |
 | **sketchybar** | Menu bar customization |
-| **tmux** | Terminal multiplexer |
 | **yazi** | File manager |
 
 ## Inactive / Not Used
@@ -24,9 +22,12 @@ Personal configuration files for macOS
 | Tool | Description |
 |------|-------------|
 | **aerospace** | Tiling window manager |
+| **ghostty** | Previous terminal emulator, replaced by Rex |
 | **hammerspoon** | macOS automation |
 | **karabiner** | Key remapping |
 | **opencode** | AI assistant |
+| **sesh** | Previous tmux session manager, replaced by the Rex picker |
+| **tmux** | Previous terminal multiplexer, replaced by Rex |
 | **yabai** | Tiling window manager |
 | **zellij** | Terminal workspace manager |
 
@@ -80,7 +81,12 @@ The keyboard setup uses **Kanata** for key mapping with a hyper layer system. Wh
 
 ### Manual Setup Required
 
-When setting up a new device, these hyper key shortcuts from the Kanata config need to be manually configured in their respective apps:
+Some app settings and hyper key shortcuts need to be configured manually on a new device:
+
+#### Rex
+
+- Enable **Remote Control** in **Settings > Server > Client Info** so the `Alt+S` project picker can switch sessions through the CLI.
+- Configure appearance and the startup shell in Rex Settings. Lua configuration lives in `rex/init.lua`, with pinned session locations in `rex/projects.lua`.
 
 #### AntiNote
 
