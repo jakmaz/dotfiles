@@ -10,4 +10,5 @@ __icon_map "$INFO"
 
 sketchybar --set "${NAME:-front_app}" \
     label="$INFO" \
-    icon="$icon_result"
+    icon="$icon_result" \
+    --trigger front_app_updated

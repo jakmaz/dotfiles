@@ -51,8 +51,6 @@ sketchybar --default "${default[@]}"
 ##### Adding Left Items #####
 source $ITEM_DIR/apple.sh
 source $ITEM_DIR/front_app.sh
-
-##### Adding Center Items #####
 source $ITEM_DIR/apple_music.sh
 
 ##### Adding Right Items #####

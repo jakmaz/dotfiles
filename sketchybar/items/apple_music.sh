@@ -1,16 +1,13 @@
 #!/bin/bash
 
-# Initialization
-sketchybar --add item apple_music center
-
-# Config
-APPLE_MUSIC_EVENT="com.apple.iTunes.playerInfo"
-sketchybar --add event apple_music_change $APPLE_MUSIC_EVENT
-sketchybar --set apple_music script="$PLUGIN_DIR/apple_music.sh"
-sketchybar --set apple_music click_script="$PLUGIN_DIR/apple_music.sh"
-sketchybar --subscribe apple_music apple_music_change mouse.clicked mouse.entered mouse.exited
-
-# Overrides of default settings
-sketchybar --set apple_music background.border_color=0x00000000
-sketchybar --set apple_music background.color=0x00000000
-sketchybar --set apple_music background.border_width=0
+sketchybar --add event apple_music_change com.apple.iTunes.playerInfo \
+    --add event apple_music_fade_finished \
+    --add event front_app_updated \
+    --add item apple_music center \
+    --add item apple_music_laptop left \
+    --set '/^apple_music/' drawing=off display=0 icon="󰝚 " \
+        icon.color=0x00ffffff label.color=0x00ffffff script="$PLUGIN_DIR/apple_music.sh" \
+    --set apple_music_laptop padding_left=10 icon.drawing=off \
+    --subscribe apple_music apple_music_change apple_music_fade_finished display_change \
+        front_app_updated system_woke mouse.clicked mouse.entered mouse.exited \
+    --subscribe apple_music_laptop mouse.clicked mouse.entered mouse.exited
