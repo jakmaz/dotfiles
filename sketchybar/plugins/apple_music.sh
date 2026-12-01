@@ -86,7 +86,7 @@ ICON_COLOR=${ITEM_STATE%% *}
 DISPLAYED_TRACK=${ITEM_STATE#* }
 
 case "$SENDER" in
-    display_change|front_app_updated|apple_music_fade_finished)
+    display_change|front_app_updated|front_app_will_resize|apple_music_fade_finished)
         # Playback events also refresh the layout when Music starts.
         [ "$DRAWING" = on ] || exit 0
         ;;
@@ -113,7 +113,12 @@ latest_playback_notice() {
 }
 
 PLAYBACK_NOTICE=$(latest_playback_notice)
-TRACK=$(current_track)
+if [ "$SENDER" = front_app_will_resize ]; then
+    TRACK=$DISPLAYED_TRACK
+    [ -n "$TRACK" ] || exit 0
+else
+    TRACK=$(current_track)
+fi
 
 if [ -z "$TRACK" ]; then
     [ "$DRAWING" = on ] || exit 0
@@ -136,16 +141,33 @@ fi
 
 [ "$SENDER" != apple_music_fade_finished ] || exit 0
 
+# Other playback events can render while the app pill is still growing.
+APP_TARGET_FILE="$MUSIC_RUNTIME_DIR/sketchybar-front-app.target"
+NEXT_APP_LABEL=
+NEXT_APP_ICON=
+if [ -r "$APP_TARGET_FILE" ]; then
+    {
+        IFS= read -r NEXT_APP_LABEL
+        IFS= read -r NEXT_APP_ICON
+    } < "$APP_TARGET_FILE"
+fi
+
 LAYOUT=$(
     DISPLAYS=$(sketchybar --query displays) || exit 1
     FRONT_APP=$(sketchybar --query front_app) || exit 1
-    osascript -l JavaScript - "$DISPLAYS" "$FRONT_APP" "$TRACK" <<'JXA'
+    osascript -l JavaScript - "$DISPLAYS" "$FRONT_APP" "$TRACK" "$NEXT_APP_LABEL" "$NEXT_APP_ICON" <<'JXA'
 ObjC.import('AppKit');
+ObjC.import('CoreText');
 
-function run([displaysJson, frontAppJson, track]) {
+function run([displaysJson, frontAppJson, track, nextLabel, nextIcon]) {
     const displays = JSON.parse(displaysJson);
     const frontApp = JSON.parse(frontAppJson);
     const screens = $.NSScreen.screens;
+    // Both app and music labels use the default bar font.
+    const measureLabel = renderedWidth(frontApp.label);
+    const nextWidth = nextLabel
+        ? measureLabel(nextLabel) + renderedWidth(frontApp.icon)(nextIcon)
+        : 0;
     const external = [];
     let laptop = 0;
     let laptopLabel = '';
@@ -167,8 +189,9 @@ function run([displaysJson, frontAppJson, track]) {
         if (appX < 0) continue;
 
         // Leave room for item padding and clearance at the notch.
-        const available = screen.auxiliaryTopLeftArea.size.width - appX - bounds.size[0] - 40;
-        laptopLabel = fitLabel(track.replace(/\s+/g, ' ').trim(), available);
+        const pillWidth = Math.max(bounds.size[0], nextWidth);
+        const available = screen.auxiliaryTopLeftArea.size.width - appX - pillWidth - 40;
+        laptopLabel = fitLabel(track.replace(/\s+/g, ' ').trim(), available, measureLabel);
         if (laptopLabel) laptop = arrangement;
     }
 
@@ -176,10 +199,24 @@ function run([displaysJson, frontAppJson, track]) {
     return [external.join(',') || 0, laptop, laptopLabel].join('\n');
 }
 
-function fitLabel(label, available) {
-    const font = $.NSFont.systemFontOfSizeWeight(14, $.NSFontWeightSemibold);
+function renderedWidth(text) {
+    if (text.drawing === 'off') return () => 0;
+    const [family, style, size] = text.font.split(':');
+    const descriptor = $.NSFontDescriptor.fontDescriptorWithFontAttributes($({
+        [ObjC.unwrap($.NSFontFamilyAttribute)]: family,
+        [ObjC.unwrap($.NSFontFaceAttribute)]: style,
+    }));
+    const font = $.NSFont.fontWithDescriptorSize(descriptor, Number(size));
     const attributes = $.NSDictionary.dictionaryWithObjectForKey(font, $.NSFontAttributeName);
-    const width = text => $(text).sizeWithAttributes(attributes).width;
+    return value => {
+        const attributed = $.CFAttributedStringCreate(null, $(value), attributes);
+        const line = $.CTLineCreateWithAttributedString(attributed);
+        const width = $.CTLineGetBoundsWithOptions(line, $.kCTLineBoundsUseGlyphPathBounds).size.width;
+        return Math.floor(width + 1.5) + text.padding_left + text.padding_right;
+    };
+}
+
+function fitLabel(label, available, width) {
     if (width(label) <= available) return label;
 
     const segmenter = new Intl.Segmenter(undefined, {granularity: 'grapheme'});
@@ -201,10 +238,14 @@ JXA
 $LAYOUT
 EOF
 
+[ "$(latest_playback_notice)" = "$PLAYBACK_NOTICE" ] || exit 0
+
+if [ "$SENDER" = front_app_will_resize ]; then
+    exec sketchybar --set apple_music_laptop display="$LAPTOP_DISPLAY" label="$LAPTOP_LABEL"
+fi
+
 set -- --set apple_music display="$EXTERNAL_DISPLAYS" label="$TRACK" drawing=on \
     --set apple_music_laptop display="$LAPTOP_DISPLAY" label="$LAPTOP_LABEL" drawing=on
-
-[ "$(latest_playback_notice)" = "$PLAYBACK_NOTICE" ] || exit 0
 
 if [ "$DRAWING" = on ] && [ "$TRACK" != "$DISPLAYED_TRACK" ]; then
     if [ "$ICON_COLOR" != 0xffffff ]; then
