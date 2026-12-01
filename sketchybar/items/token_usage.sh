@@ -9,8 +9,6 @@ sketchybar --add item token_usage right \
     --subscribe token_usage mouse.clicked mouse.exited.global \
     --add item token_usage.secondary popup.token_usage \
     --add item token_usage.primary popup.token_usage \
-    --set '/^token_usage\./' padding_left=8 padding_right=8 icon.width=58 \
+    --set '/^token_usage\./' padding_left=8 padding_right=8 icon.width=56 icon.align=right \
         icon.font="SF Pro:Semibold:13" label.font="SF Pro:Semibold:13" \
-        label="Reset —" \
-    --set token_usage.secondary icon=Secondary \
-    --set token_usage.primary icon=Primary
+        icon="—" label="—"

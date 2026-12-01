@@ -12,9 +12,9 @@ if [ "$SENDER" = mouse.exited.global ] ||
   exec sketchybar --set "$ITEM" popup.drawing=off
 fi
 
-if [ "$ITEM" = cpu ]; then
-  NAME=cpu SENDER=popup_opening "${0%/*}/cpu.sh"
-fi
+case "$ITEM" in
+  cpu|token_usage) NAME="$ITEM" SENDER=popup_opening "${0%/*}/$ITEM.sh" ;;
+esac
 
 # Keep one details panel open at a time.
 ROWS="/^${ITEM}\\./"
