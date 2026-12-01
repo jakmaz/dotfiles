@@ -12,9 +12,13 @@ if [ "$SENDER" = mouse.exited.global ] ||
   exec sketchybar --set "$ITEM" popup.drawing=off
 fi
 
+if [ "$ITEM" = cpu ]; then
+  NAME=cpu SENDER=popup_opening "${0%/*}/cpu.sh"
+fi
+
 # Keep one details panel open at a time.
 ROWS="/^${ITEM}\\./"
-exec sketchybar --set battery popup.drawing=off --set token_usage popup.drawing=off \
+exec sketchybar --set battery popup.drawing=off --set token_usage popup.drawing=off --set cpu popup.drawing=off \
   --set "$ITEM" popup.y_offset=1 popup.background.color=0x001c1c1e \
     popup.background.border_color=0x00ffffff popup.drawing=on \
   --set "$ROWS" icon.color=0x00ffffff label.color=0x00ffffff \
