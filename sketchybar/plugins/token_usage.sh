@@ -3,21 +3,7 @@
 NAME=${NAME:-token_usage}
 
 if [[ "$SENDER" == mouse.clicked || "$SENDER" == mouse.exited.global ]]; then
-  [[ "$SENDER" != mouse.clicked || "$BUTTON" == left ]] || exit 0
-  if [ "${1:-}" != popup ]; then
-    exec lockf -k -t 2 "${TMPDIR:-$HOME/Library/Caches}/sketchybar-token-usage.lock" "$0" popup
-  fi
-  if [ "$SENDER" = mouse.exited.global ] ||
-    sketchybar --query "$NAME" | jq -e '.popup.drawing == "on"' >/dev/null; then
-    exec sketchybar --set "$NAME" popup.drawing=off
-  fi
-
-  exec sketchybar --set "$NAME" popup.y_offset=1 popup.background.color=0x001c1c1e \
-      popup.background.border_color=0x00ffffff popup.drawing=on \
-    --set '/^token_usage\./' icon.color=0x00ffffff label.color=0x00ffffff \
-    --animate sin 9 --set "$NAME" popup.y_offset=5 popup.background.color=0xf01c1c1e \
-      popup.background.border_color=0x36ffffff \
-    --set '/^token_usage\./' icon.color=0xffb5b5bb label.color=0xffffffff
+  exec "${0%/*}/details_popup.sh" "$NAME"
 fi
 
 # Fetch usage directly via curl with bearer token from ~/.codex/auth.json
