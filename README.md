@@ -13,7 +13,7 @@ Personal configuration files for macOS
 | **kanata** | Keyboard remapping with Colemak and hyper layers |
 | **nushell** | Modern shell |
 | **nvim** | Neovim with lazy.nvim |
-| **rex** | Terminal and multiplexer with Lua configuration and a project session picker |
+| **rex** | My only terminal, with built-in multiplexing, Lua configuration, and a project session picker |
 | **sketchybar** | Menu bar customization |
 | **yazi** | File manager |
 
@@ -22,7 +22,7 @@ Personal configuration files for macOS
 | Tool | Description |
 |------|-------------|
 | **aerospace** | Tiling window manager |
-| **ghostty** | Previous terminal emulator, replaced by Rex |
+| **ghostty** | Archived terminal configuration |
 | **hammerspoon** | macOS automation |
 | **karabiner** | Key remapping |
 | **opencode** | AI assistant |
@@ -69,7 +69,7 @@ The keyboard setup uses **Kanata** for key mapping with a hyper layer system. Wh
    nu setup.nu
    ```
 
-   This script will automatically symlink all configuration files and CLI scripts to their correct locations (`~/.config/`, `$HOME`, and `~/.local/bin/`).
+   This script symlinks the configurations listed in `setup.nu` and the CLI scripts to their expected locations (`~/.config/`, `$HOME`, and `~/.local/bin/`).
 
 3. **Configure Hammerspoon (if using):**
 
