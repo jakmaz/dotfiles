@@ -13,12 +13,13 @@ if [ "$SENDER" = mouse.exited.global ] ||
 fi
 
 case "$ITEM" in
-  cpu|token_usage) NAME="$ITEM" SENDER=popup_opening "${0%/*}/$ITEM.sh" ;;
+  calendar|cpu|token_usage|wifi) NAME="$ITEM" SENDER=popup_opening "${0%/*}/$ITEM.sh" ;;
 esac
 
 # Keep one details panel open at a time.
 ROWS="/^${ITEM}\\./"
-exec sketchybar --set battery popup.drawing=off --set token_usage popup.drawing=off --set cpu popup.drawing=off \
+exec sketchybar --set battery popup.drawing=off --set token_usage popup.drawing=off \
+  --set cpu popup.drawing=off --set wifi popup.drawing=off --set calendar popup.drawing=off \
   --set "$ITEM" popup.y_offset=1 popup.background.color=0x001c1c1e \
     popup.background.border_color=0x00ffffff popup.drawing=on \
   --set "$ROWS" icon.color=0x00ffffff label.color=0x00ffffff \
