@@ -134,6 +134,8 @@
   caps   a s d f g   h j k l ; '
   lshift z x c v b   n m , . / rshift
   lctrl lalt lmeta   spc rmeta ralt
+  ;; Keep the MacBook top row after the 42 Corne keys for the keymap visualizer.
+  f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12
 )
 
 (deflayer colemak
@@ -141,6 +143,7 @@
   esc    a r s t g   m n e i o   enter
   lshift z x c d v   k h , . /   '
   lctrl (layer-while-held hyper) lmeta   spc (layer-while-held symbol) ralt
+  brdown brup mctl sls dtn dnd prev pp next mute vold volu
 )
 
 (deflayer symbol
@@ -148,6 +151,7 @@
   _ S-- -   S-[ S-9 [     ] S-0 S-] +   =   _
   _ S-1 S-2 S-3 S-4 S-5   S-6 S-7 S-8 \ grv _
   _ _ spc _ _ _
+  _ _ _ _ _ _ _ _ _ _ _ _
 )
 
 (deflayer hyper
@@ -155,6 +159,7 @@
   _ (layer-toggle app)     @zed                  @t3code                @zen                 @atlas                    left down up right tab _
   _ _                      (layer-toggle system) (layer-toggle capture) (layer-toggle music) (layer-toggle movement)   _    _    _  _     _   _
   _ _ _ @antinote _ _
+  _ _ _ _ _ _ _ _ _ _ _ _
 )
 
 ;; app - a
@@ -163,6 +168,7 @@
   _ _ _ _ _ _   @finder  @chatgpt  @whatsapp @mail      @passwords _
   _ _ _ _ _ _   @preview @calendar @music    @podcasts  _          _
   _ _ _ _ _ _
+  _ _ _ _ _ _ _ _ _ _ _ _
 )
 
 ;; ai - p
@@ -171,6 +177,7 @@
   _ _ _ _ _ _   _ @chat @aiscreenshot @quickfix _ _
   _ _ _ _ _ _   _ @flashcards @atlasmcp       _         _ _
   _ _ _ _ _ _
+  _ _ _ _ _ _ _ _ _ _ _ _
 )
 
 ;; files/folders - f
@@ -179,6 +186,7 @@
   _ _ _ _ _ _   _ @managedownloads @managefiles @recents _     _
   _ _ _ _ _ _   _ _                _            _        _     _
   _ _ _ _ _ _
+  _ _ _ _ _ _ _ _ _ _ _ _
 )
 
 ;; browse - b
@@ -187,6 +195,7 @@
   _ _ _ _ _ _   @portfolio @raynewtab @reddit @raindrop _ _
   _ _ _ _ _ _   _          @github    @youtube @linkedin _ _
   _ _ _ _ _ _
+  _ _ _ _ _ _ _ _ _ _ _ _
 )
 
 ;; window - w
@@ -195,6 +204,7 @@
   _ _ _ _ _ _         @wback   @wnext  @wprev @wforward _     _
   _ _ _ @wclose _ _   @wleft   @wbottom @wtop @wright  @walmost @wmax
   _ _ _ _ _ _
+  _ _ _ _ _ _ _ _ _ _ _ _
 )
 
 ;; music - d
@@ -203,6 +213,7 @@
   _ _ _ _ _ _   _            @musicprev @musiclib @musicplaylist @musicnext _
   _ _ _ _ _ _   _            _          _         _              _          _
   _ _ _ _ _ _
+  _ _ _ _ _ _ _ _ _ _ _ _
 )
 
 ;; system - x
@@ -211,6 +222,7 @@
   _ _ _ _ _ _   _ vold   volu @musictoggle pp _
   _ _ _ _ _ _   _ @sleep @lock dnd          _  _
   _ _ _ _ _ _
+  _ _ _ _ _ _ _ _ _ _ _ _
 )
 
 ;; movement - v
@@ -219,6 +231,7 @@
   _ _ _ _ _ _   home         pgdn           pgup         end        _              _
   _ _ _ _ _ _   @homerowmove @homerowscroll @homerowdict _          _              _
   _ _ _ _ _ _
+  _ _ _ _ _ _ _ _ _ _ _ _
 )
 
 ;; capture - c
@@ -227,6 +240,7 @@
   _ _ _ _ _ _   @ssfull   @sswin   @ssarea   @ssshow   @ssocr _
   _ _ _ _ _ _   _         @ssclip  @ssappend _         _      _
   _ _ _ _ _ _
+  _ _ _ _ _ _ _ _ _ _ _ _
 )
 
 ;; raycast - q
@@ -235,4 +249,5 @@
   _ _ _ _ _ _   _ @raycp       @rayfile  @rayemoji @raytranslate @raytransldutch
   _ _ _ _ _ _   _ @raybrew     @raygithub @rayvercel @raydocker _
   _ _ _ _ _ _
+  _ _ _ _ _ _ _ _ _ _ _ _
 )
