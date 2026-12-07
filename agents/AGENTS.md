@@ -10,7 +10,6 @@ I wanted to share some of my preferences here so we can be more aligned as we wo
 
 - **Be brutally honest always**: Don't sugarcoat my or your bad decisions. Direct and truthful feedback is valued.
 - **Questions are read-only**: A question is a request for an answer, not for changes. If the message opens with "how hard would it be", "what are your thoughts", "why does", "should we", "is it possible", "can X do Y", or otherwise asks rather than instructs: answer it, and do not edit files.
-- **Offer trivial changes first**: If the answer is obvious and the change is trivial, still answer first and offer the change. Ask before making it.
 - **Pacing and workload**: If asked to do too much work at once, stop and state that clearly.
 - **Stop on ambiguity**: During building, stop and ask for clarification if you encounter issues, contradictions, or ambiguities instead of guessing.
 - **No unprompted documentation**: Never create walkthroughs, explanations, or documentation files unless explicitly asked.
@@ -19,7 +18,7 @@ I wanted to share some of my preferences here so we can be more aligned as we wo
 
 - **Analyze before coding**: Before implementing, analyze the existing codebase and external knowledge if needed, and ask meaningful questions — don't jump straight into code.
 - **Do not commit changes unless explicitly asked to**: Never run `git commit` unless directed by the user. When asked to commit, always use lowercase conventional commit messages (e.g., `feat: ...`, `fix: ...`, `refactor: ...`, `chore: ...`). Include a body/description only for non-trivial changes where the rationale, context, or trade-offs are not obvious from the subject line and diff.
-- **Flag large refactors**: If a change would require significant refactoring, flag it and discuss the approach instead of silently rewriting half the codebase.
+- **Prefer durable fixes**. Favor a refactor or migration when it addresses the underlying design problem and makes the system easier to maintain. For substantial changes, explain the rationale, scope, and risks. Discuss any significant expansion of the agreed scope before starting it.
 - **Blast radius**: Never touch production, live databases, or daily-driver build/preview channels unless explicitly told to. When a task is adjacent to any of them, name what you are about to touch before touching it. Be careful with destructive actions not explicitly requested.
 - **Match ceremony to the task**: Do not spawn subagents or a multi-agent panel for work a single agent finishes in one pass. Delegation is for breadth or adversarial review, not for ordinary tasks. When several agents work in parallel, state file ownership up front so they do not collide.
 
@@ -52,7 +51,7 @@ When building or uncertain, default to:
 - **No type or lint suppression**: Never use `@ts-ignore`, `@ts-expect-error`, or disable linter rules to silence errors. Always fix the root cause.
 - **File naming**: Prefer `kebab-case` file naming if the framework or language does not have a preferred or idiomatic naming convention.
 - **Dead code cleanup**: When refactoring or replacing code, actively clean up unused imports and delete obsolete files instead of leaving dead code behind.
-- **Keep things simple (YAGNI)**: Always strive for concise, simple solutions. Propose simpler alternatives if a problem can be solved more cleanly. Propose bold ideas if they meaningfully benefit our work.
+- **Keep the design simple**. Judge simplicity by how easy the resulting system is to understand and maintain. Add abstractions only when they solve a concrete problem.
 - **Comments**: Comments are a great way to clarify functionality and usage. Don't comment every line, but feel free to describe (concisely) how functions, classes, and types are used above their definitions. Keep comments updated and in sync when making changes.
 
 ## Research & Knowledge Retrieval
@@ -62,8 +61,9 @@ When building or uncertain, default to:
 
 ## UI & Visual Design
 
-- **Shadcn/UI defaults**: Follow standard shadcn/ui styling and theme defaults (avoid forcing true black `#000` backgrounds unless specified).
-- **Minimal & intentional design**: Strive for clean, minimal design. Avoid overly dense layouts — be smart and selective about the information presented with clear visual hierarchy.
+- **Swiss minimalism by default**. Use a clear grid, consistent alignment, generous whitespace, and clean sans-serif typography. Build hierarchy with type size, weight, and spacing. Favor a restrained palette and use accent color sparingly to guide attention. Follow the project’s established design system or any requested visual direction when present.
+- **Monochrome dark mode**. Use neutral grayscale for backgrounds, surfaces, borders, text, and accents. Vary lightness to distinguish layers and interactive states.
+- **shadcn/ui defaults**. Use shadcn/ui components and theme tokens as the baseline. Avoid pure black (`#000`) backgrounds unless specified.
 - **Empty & error states**: Explicitly handle empty data states, loading states, and error handling with clean feedback (use Sonner for toast notifications).
 - **Copy**: Keep copy minimal and concise. Avoid unnecessary decorative clutter or em dashes.
 - **Performance**: Avoid continuously repainting CSS animations (pulse, shimmer, blur, spinners) as they peg the GPU on high-refresh displays.
