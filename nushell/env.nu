@@ -8,6 +8,7 @@ $env.PATH = (
     | append '/opt/homebrew/sbin'
     | append '/usr/local/bin'
     | append '/Users/jakubmazur/.bun/bin'
+    | append ($nu.home-dir | path join '.cargo' 'bin')
     | append ($nu.home-dir | path join '.elan' 'bin')
     | append '/Users/jakubmazur/go/bin'
     | append '/Users/jakubmazur/.local/bin'
