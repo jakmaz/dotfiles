@@ -132,7 +132,7 @@ alias cd = z
 # Custom commands with args or specific behavior.
 alias myip = curl ifconfig.me
 alias ports = netstat -tulpn
-alias path = echo $env.PATH | split row ':'
+def path [] { $env.PATH }
 alias moviessync = rsync -av --progress --ignore-existing `/Volumes/Jakub's SSD/Movies/` /Volumes/main-pool/Upload/Movies/
 def tunnel [port: any = 3000] {
     cloudflared --url $"http://localhost:($port)"
