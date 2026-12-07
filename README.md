@@ -85,7 +85,6 @@ Some app settings and hyper key shortcuts need to be configured manually on a ne
 
 #### Rex
 
-- Enable **Remote Control** in **Settings > Server > Client Info** so the `Alt+S` project picker can switch sessions through the CLI.
 - Configure appearance and the startup shell in Rex Settings. Lua configuration lives in `rex/init.lua`, with pinned session locations in `rex/projects.lua`.
 
 #### AntiNote
