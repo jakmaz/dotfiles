@@ -128,6 +128,7 @@ source ~/.local/share/atuin/init.nu
 alias cp = cp -r
 alias vim = nvim
 alias cd = z
+alias press = press.nu
 
 # Custom commands with args or specific behavior.
 alias myip = curl ifconfig.me

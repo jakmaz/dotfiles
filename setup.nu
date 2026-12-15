@@ -38,6 +38,8 @@ def main [] {
         ["nushell",      "~/.config/nushell"]
         ["nvim",         "~/.config/nvim"]
         ["opencode",     "~/.config/opencode"]
+        ["pandoc/templates/swiss.typ", "~/.local/share/pandoc/templates/swiss.typ"]
+        ["raycast/scripts", "~/.config/raycast/scripts"]
         ["rex",          "~/.config/rex"]
         ["rumdl",        "~/.config/rumdl"]
         ["sesh",         "~/.config/sesh"]
