@@ -59,7 +59,8 @@
     rows.push(text(size: 0.95em, fill: palette.ink)[#v])
   }
   block(width: 100%, above: 1.1em, below: 1.1em)[
-    #table(
+    #show highlight.where(fill: palette.surface): h => h.body
+    #grid(
       columns: (auto, 1fr),
       inset: (x: 0pt, y: 6pt),
       stroke: (x: none, y: 0.5pt + palette.border),
@@ -343,7 +344,7 @@
     it
   }
   show figure: set block(above: 1.25em, below: 1.25em)
-  show figure.where(kind: table): set block(width: 100%)
+  show figure.where(kind: table): set align(left)
   show figure.caption: set text(size: 8.5pt, fill: palette.muted)
 
   // Optional cover page or compact split header
