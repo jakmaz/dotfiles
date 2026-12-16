@@ -1,0 +1,7 @@
+[package]
+name = "jakmaz"
+version = "0.1.0"
+entrypoint = "lib.typ"
+authors = ["Jakub Mazur"]
+description = "Personal monochrome document template and typography components."
+compiler = "0.15.0"

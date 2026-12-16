@@ -1,42 +1,56 @@
 ---
 name: press
 description:
-  "Convert Markdown files, piped text, or clipboard content into clean monochrome Swiss PDFs using the user's personal `press.nu` CLI (`pandoc` + `typst` + `swiss.typ`). Use whenever the user asks to generate, export, or convert Markdown, notes, reports, or text into a PDF on macOS."
+  "Generate clean monochrome PDFs in Jakub Mazur's personal style (`press.nu` for Markdown/clipboard/text, or `@local/jakmaz:0.1.0` for rich native `.typ` documents). Use whenever the user asks to generate, export, or format Markdown, notes, reports, specs, or Typst documents into a PDF."
 ---
 
-# Press (Markdown to PDF)
+# Personal PDF & Document Generation
 
-Use `~/.local/bin/press.nu` (on `PATH` as `press.nu`) instead of installing Python/Node PDF libraries or writing ad-hoc Pandoc/Typst scripts.
+Two paths share one personal theme (`@local/jakmaz:0.1.0` — `Geist`, `JetBrains Mono`, monochrome tokens, `JM` mark):
 
-## Agent Rules
+1. **Markdown / text / clipboard → `press.nu`** (fast path)
+2. **Complex documents (reports, specs, multi-column, callouts, citations, cover pages) → native `.typ` importing `@local/jakmaz:0.1.0`**
+
+## 1. Quick Markdown via `press.nu`
 
 - Invoke `press.nu` directly rather than the `press` shell alias (non-interactive shells do not load `nushell/config.nu`).
 - Default to `-n` (`--no-copy`) and an explicit `-o <path.pdf>` when creating workspace files so the user's clipboard is not overwritten unexpectedly. Omit `-n` only when the user asks to copy the PDF to the clipboard or save to `~/Downloads`.
-- YAML frontmatter parsing is disabled (`gfm-yaml_metadata_block`). Do not write `---` metadata blocks; pass header fields with `-T`, `-s`, and `-d`.
-
-## Common Usage
+- YAML frontmatter parsing is disabled (`gfm-yaml_metadata_block`). Pass header fields via flags instead of `---` blocks.
 
 ```bash
-# Convert a Markdown file in place (no clipboard overwrite)
 press.nu notes.md -n -o notes.pdf
-
-# Pipe generated Markdown with optional header
 printf '%s\n' "# Summary..." | press.nu -n -T "Summary" -d today -o summary.pdf
-
-# Plain unbranded draft (no footer logo)
-press.nu draft.md -p -n -o draft.pdf
-
-# Convert clipboard to ~/Downloads and copy resulting PDF file to clipboard
-press.nu --clip
+press.nu draft.md -p -n -o draft.pdf    # plain (no footer mark)
+press.nu --clip                         # clipboard -> ~/Downloads + copy PDF to clipboard
 ```
 
-## Flags
+Flags: `-T/--title`, `-s/--subtitle`, `-d/--date` (`today` → `YYYY-MM-DD`), `-p/--plain`, `--raw`, `-o/--out`, `-n/--no-copy`, `-r/--reveal`, `-O/--open`.
 
-- `-T, --title <text>`: header title (also used as filename slug when reading stdin/clipboard without `-o`)
-- `-s, --subtitle <text>`: header subtitle
-- `-d, --date <text>`: header date (`today` expands to `YYYY-MM-DD`)
-- `-p, --plain`: omit the footer logo
-- `--raw`: plain-text mode (preserve single line breaks, ignore `$math$`)
-- `-o, --out <path>`: output PDF path
-- `-n, --no-copy`: skip copying output PDF to clipboard
-- `-r, --reveal` / `-O, --open`: reveal in Finder / open in Preview
+## 2. Rich Native Typst via `@local/jakmaz:0.1.0`
+
+Use native `.typ` + `typst compile` when the document needs callouts, KPI/stat strips, key-value metadata tables, TOC, section numbering, running headers, cover pages, diagrams, or bibliographies.
+
+```typst
+#import "@local/jakmaz:0.1.0": doc, callout, kv, stat-strip
+
+#show: doc.with(
+  title: "Architecture Spec",
+  subtitle: "Storage & Replication",
+  date: "2026-12-16",
+  brand: true,
+  toc: true,
+  sectionnumbering: "1.1",
+  running-header: true,
+)
+
+#kv(Status: "Draft", Owner: "Jakub Mazur")
+
+#stat-strip(
+  (label: "P99 Latency", value: "14 ms", detail: "eu-central"),
+  (label: "Throughput", value: "12.4k/s"),
+)
+
+#callout(title: "Note")[Important implementation caveat.]
+```
+
+Available `doc(...)` options beyond the Markdown defaults: `toc` (`false`), `toc-depth` (`3`), `sectionnumbering` (`none`), `running-header` (`false` | `true` | custom string), `cover` (`false`), `cols` (`1`), `brand` (`false`), `brandlabel` (`none`).

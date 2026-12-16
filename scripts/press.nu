@@ -1,5 +1,15 @@
 #!/usr/bin/env nu
-# Markdown / clipboard -> monochrome Swiss PDF generator via pandoc + typst.
+# Markdown / clipboard -> personal monochrome PDF generator via pandoc + typst.
+
+const SCRIPT_SELF = path self
+
+def default-template-path []: nothing -> string {
+    $SCRIPT_SELF
+    | path expand --strict
+    | path dirname
+    | path dirname
+    | path join 'pandoc' 'templates' 'jakmaz.typ'
+}
 
 def ensure-homebrew-path []: nothing -> nothing {
     let brew_bin = '/opt/homebrew/bin'
@@ -77,9 +87,15 @@ def main [
     --reveal (-r)             # Reveal generated PDF in Finder
     --open (-O)               # Open generated PDF in Preview
     --no-copy (-n)            # Do not copy generated PDF file to clipboard
-    --template: string = 'swiss.typ'  # Pandoc Typst template name or path
+    --template: string = ''   # Pandoc Typst template name or path (defaults to dotfiles/pandoc/templates/jakmaz.typ)
 ]: nothing -> nothing {
     ensure-homebrew-path
+
+    let resolved_template = if ($template | str trim | is-empty) {
+        default-template-path
+    } else {
+        $template
+    }
 
     let from_fmt = if $raw {
         'gfm-yaml_metadata_block+hard_line_breaks-tex_math_dollars'
@@ -95,7 +111,7 @@ def main [
 
     mut pandoc_args = [
         '-f' $from_fmt
-        $"--template=($template)"
+        $"--template=($resolved_template)"
         '--pdf-engine=typst'
         '-V' $"brand=(not $plain)"
     ]
