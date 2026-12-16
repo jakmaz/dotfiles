@@ -56,3 +56,17 @@ Use native `.typ` + `typst compile` when the document needs callouts, KPI/stat s
 ```
 
 Available `doc(...)` options beyond the Markdown defaults: `editorial` (`false`), `toc` (`false`), `toc-depth` (`3`), `sectionnumbering` (`none`), `running-header` (`false` | `true` | custom string), `cover` (`false`), `cols` (`1`), `brand` (`false`), `brandlabel` (`none`).
+
+## 3. Layout & Restraint Rules
+
+Align with `https://jakmaz.com/design.md` (monochrome Swiss minimalism) and protect whitespace:
+
+- **One-pager = cut scope, not type:** Never shrink `fontsize` below `9.5pt`, reduce margins below `2cm`, or cram prose into `cols: 2` / narrow grids just to force two pages of material onto one sheet. Target ~25–35% open whitespace.
+- **No duplicate explanations:** Never repeat the same facts across an intro paragraph, a `stat-strip`, a diagram, and body steps. Each element must add distinct value.
+- **Single-column prose:** Keep explanations and mathematical derivations in 1 readable column (`~65–75` chars/line). Reserve multi-column grids for short side-by-side labels or compact comparisons.
+- **Component discipline:**
+  - `#stat-strip(...)`: strictly 3–4 concise quantitative metrics/KPIs — never generic conceptual summaries or feature cards.
+  - `#callout(...)`: 1–3 sentences for one focused caveat or note — never a multi-bullet section wrapped in a shaded box (use a `==` heading instead).
+  - Visual budget: on a short 1-page brief, pick **one** primary anchor (a clean diagram **or** a concise table) rather than stacking strip + diagram + table + large callout together.
+- **Monochrome diagrams & labels:** On light paper, use quiet containers (`#ffffff` or `#fafafa` fill, `0.5pt` `#e5e5e5` border, optional `#171717` stroke for emphasis). Avoid large solid `#171717` black fill boxes and avoid em dashes (`—`) in headings, diagram labels, or microcopy.
+- **Inspect rendered output:** For rich `.typ` layouts (especially one-pagers, tables, and custom diagrams), render pages to PNG (`typst compile file.typ page-{p}.png --ppi 144`) and visually verify spacing, table columns, and hierarchy before finishing.

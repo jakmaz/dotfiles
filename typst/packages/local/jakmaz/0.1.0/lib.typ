@@ -338,6 +338,10 @@
   )
   show table.cell.where(y: 0): set text(weight: "semibold", fill: palette.fg, size: 0.92em)
   show table: set align(left)
+  show table: it => {
+    show highlight.where(fill: palette.surface): h => h.body
+    it
+  }
   show figure: set block(above: 1.25em, below: 1.25em)
   show figure.where(kind: table): set block(width: 100%)
   show figure.caption: set text(size: 8.5pt, fill: palette.muted)
