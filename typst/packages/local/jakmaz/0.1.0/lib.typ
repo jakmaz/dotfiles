@@ -290,8 +290,8 @@
   // Monochrome code highlighting
   set raw(theme: mono-theme)
 
-  // Light inline code (uses highlight so wrapping and table alignment stay exact)
-  show raw.where(block: false): set text(font: codefont, size: 0.87em, fill: palette.sub, features: (calt: 0))
+  // Light inline code (Typst `raw` defaults to 0.8em; 1.125em yields 0.90x relative to surrounding text)
+  show raw.where(block: false): set text(font: codefont, size: 1.125em, fill: palette.sub, features: (calt: 0))
   show raw.where(block: false): it => highlight(
     fill: palette.surface,
     radius: 2pt,
@@ -312,7 +312,8 @@
     {
       set par(leading: 0.55em, spacing: 0.5em)
       set block(above: 0pt, below: 0pt)
-      set text(font: codefont, size: 0.85em, features: (calt: 0))
+      // Cancel Typst's 0.8em raw baseline -> 0.85x relative to body (8.93pt at 10.5pt)
+      set text(font: codefont, size: 1.0625em, features: (calt: 0))
       it
     },
   )
