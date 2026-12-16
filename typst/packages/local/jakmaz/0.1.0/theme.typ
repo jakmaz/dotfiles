@@ -15,7 +15,8 @@
 #let fonts = (
   sans: ("Geist", "SF Pro Text", "Helvetica Neue", "Apple Color Emoji"),
   heading: ("Geist", "SF Pro Display", "Helvetica Neue", "Apple Color Emoji"),
-  mono: ("JetBrains Mono", "SF NS Mono", "Menlo"),
+  serif: ("Geist Serif", "Geist", "Georgia", "Apple Color Emoji"),
+  mono: ("Geist Mono", "JetBrains Mono", "SF NS Mono", "Menlo"),
 )
 
 #let mono-theme = bytes("<?xml version=\"1.0\" encoding=\"UTF-8\"?>

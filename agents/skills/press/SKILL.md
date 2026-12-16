@@ -6,7 +6,7 @@ description:
 
 # Personal PDF & Document Generation
 
-Two paths share one personal theme (`@local/jakmaz:0.1.0` — `Geist`, `JetBrains Mono`, monochrome tokens, `JM` mark):
+Two paths share one personal theme (`@local/jakmaz:0.1.0` — `Geist`, `Geist Mono`, optional `Geist Serif` editorial display headings, monochrome tokens, `JM` mark):
 
 1. **Markdown / text / clipboard → `press.nu`** (fast path)
 2. **Complex documents (reports, specs, multi-column, callouts, citations, cover pages) → native `.typ` importing `@local/jakmaz:0.1.0`**
@@ -21,10 +21,11 @@ Two paths share one personal theme (`@local/jakmaz:0.1.0` — `Geist`, `JetBrain
 press.nu notes.md -n -o notes.pdf
 printf '%s\n' "# Summary..." | press.nu -n -T "Summary" -d today -o summary.pdf
 press.nu draft.md -p -n -o draft.pdf    # plain (no footer mark)
+press.nu essay.md -e -n -o essay.pdf    # editorial Geist Serif display headings (Title, H1, H2)
 press.nu --clip                         # clipboard -> ~/Downloads + copy PDF to clipboard
 ```
 
-Flags: `-T/--title`, `-s/--subtitle`, `-d/--date` (`today` → `YYYY-MM-DD`), `-l/--lang` (`en`, `pl`, ...), `-p/--plain`, `--raw`, `-o/--out`, `-n/--no-copy`, `-r/--reveal`, `-O/--open`.
+Flags: `-T/--title`, `-s/--subtitle`, `-d/--date` (`today` → `YYYY-MM-DD`), `-l/--lang` (`en`, `pl`, ...), `-p/--plain`, `-e/--editorial`, `--raw`, `-o/--out`, `-n/--no-copy`, `-r/--reveal`, `-O/--open`.
 
 ## 2. Rich Native Typst via `@local/jakmaz:0.1.0`
 
@@ -38,6 +39,7 @@ Use native `.typ` + `typst compile` when the document needs callouts, KPI/stat s
   subtitle: "Storage & Replication",
   date: "2026-12-16",
   brand: true,
+  editorial: false, // set true for Geist Serif Title/H1/H2 + Geist H3/H4/body
   toc: true,
   sectionnumbering: "1.1",
   running-header: true,
@@ -53,4 +55,4 @@ Use native `.typ` + `typst compile` when the document needs callouts, KPI/stat s
 #callout(title: "Note")[Important implementation caveat.]
 ```
 
-Available `doc(...)` options beyond the Markdown defaults: `toc` (`false`), `toc-depth` (`3`), `sectionnumbering` (`none`), `running-header` (`false` | `true` | custom string), `cover` (`false`), `cols` (`1`), `brand` (`false`), `brandlabel` (`none`).
+Available `doc(...)` options beyond the Markdown defaults: `editorial` (`false`), `toc` (`false`), `toc-depth` (`3`), `sectionnumbering` (`none`), `running-header` (`false` | `true` | custom string), `cover` (`false`), `cols` (`1`), `brand` (`false`), `brandlabel` (`none`).

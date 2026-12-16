@@ -83,6 +83,7 @@ def main [
     --lang (-l): string       # Document language code (e.g. "en", "pl")
     --out (-o): path          # Output PDF path
     --plain (-p)              # Disable footer logo branding
+    --editorial (-e)          # Use Geist Serif display headings (Title, H1, H2)
     --raw                     # Treat input as plain text (preserve line breaks, ignore $math$)
     --clip (-c)               # Force reading from macOS clipboard (pbpaste)
     --reveal (-r)             # Reveal generated PDF in Finder
@@ -128,6 +129,9 @@ def main [
     }
     if $lang != null and not ($lang | str trim | is-empty) {
         $pandoc_args = ($pandoc_args | append ['-V' $"lang=($lang)"])
+    }
+    if $editorial {
+        $pandoc_args = ($pandoc_args | append ['-V' 'editorial=true'])
     }
 
     let out_path = if $input != null {

@@ -84,6 +84,12 @@ $endif$
 $if(mainfont)$
   font: ("$mainfont$", "Apple Color Emoji"),
 $endif$
+$if(headingfont)$
+  headingfont: ($for(headingfont)$"$headingfont$",$endfor$),
+$endif$
+$if(editorial)$
+  editorial: $editorial$,
+$endif$
 $if(fontsize)$
   fontsize: $fontsize$,
 $endif$

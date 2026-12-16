@@ -119,7 +119,8 @@
   lang: "en",
   region: none,
   font: fonts.sans,
-  headingfont: fonts.heading,
+  headingfont: auto,
+  editorial: false,
   fontsize: 10.5pt,
   mathfont: none,
   codefont: fonts.mono,
@@ -229,25 +230,44 @@
 
   set terms(hanging-indent: 1.5em)
 
+  let resolved-headingfont = if headingfont != auto {
+    headingfont
+  } else if editorial {
+    fonts.serif
+  } else {
+    fonts.heading
+  }
+
+  let display-weight = if editorial { "regular" } else { "semibold" }
+  let title-size = if editorial { 2.05 * fontsize } else { 1.95 * fontsize }
+  let title-tracking = if editorial { -0.012em } else { -0.02em }
+  let cover-size = if editorial { 2.45 * fontsize } else { 2.35 * fontsize }
+  let cover-tracking = if editorial { -0.015em } else { -0.025em }
+  let h1-size = if editorial { 1.62 * fontsize } else { 1.52 * fontsize }
+  let h1-tracking = if editorial { -0.01em } else { -0.02em }
+  let h2-size = if editorial { 1.33 * fontsize } else { 1.28 * fontsize }
+  let h2-tracking = if editorial { -0.005em } else { -0.015em }
+  let h3-font = if editorial { font } else { resolved-headingfont }
+
   show math.equation: set text(font: mathfont) if mathfont != none
-  show heading: set text(font: headingfont, fill: palette.fg)
+  show heading: set text(font: resolved-headingfont, fill: palette.fg)
   show heading: set block(sticky: true)
 
   set heading(numbering: sectionnumbering)
 
-  // Distinct typographic hierarchy & proximity spacing (above > par.spacing > below)
-  show heading.where(level: 1): set text(size: 1.65em, weight: "semibold", tracking: -0.025em)
+  // Distinct typographic hierarchy & proximity spacing (size relative to fontsize to avoid Typst heading em compounding)
+  show heading.where(level: 1): set text(size: h1-size, weight: display-weight, tracking: h1-tracking)
   show heading.where(level: 1): set par(leading: 0.55em)
-  show heading.where(level: 1): set block(above: 28pt, below: 12pt)
+  show heading.where(level: 1): set block(above: 24pt, below: 10pt)
 
-  show heading.where(level: 2): set text(size: 1.32em, weight: "semibold", tracking: -0.015em)
-  show heading.where(level: 2): set block(above: 28pt, below: 10pt)
+  show heading.where(level: 2): set text(size: h2-size, weight: display-weight, tracking: h2-tracking)
+  show heading.where(level: 2): set block(above: 22pt, below: 8.5pt)
 
-  show heading.where(level: 3): set text(size: 1.08em, weight: "semibold", tracking: -0.01em)
-  show heading.where(level: 3): set block(above: 22pt, below: 9.5pt)
+  show heading.where(level: 3): set text(font: h3-font, size: 1.10 * fontsize, weight: "semibold", tracking: -0.01em)
+  show heading.where(level: 3): set block(above: 18pt, below: 7.5pt)
 
-  show heading.where(level: 4): set text(size: 1.0em, weight: "semibold", fill: palette.ink)
-  show heading.where(level: 4): set block(above: 18pt, below: 8pt)
+  show heading.where(level: 4): set text(font: h3-font, size: 1.00 * fontsize, weight: "semibold", fill: palette.ink)
+  show heading.where(level: 4): set block(above: 15pt, below: 6.5pt)
 
   // Clean monochrome links
   show link: it => {
@@ -334,7 +354,7 @@
       jm-logo(color: "#0a0a0a", height: 14pt)
       v(1.6em)
     }
-    text(font: headingfont, size: 2.35em, weight: "semibold", tracking: -0.03em, fill: palette.fg, hyphenate: false)[#title]
+    text(font: resolved-headingfont, size: cover-size, weight: display-weight, tracking: cover-tracking, fill: palette.fg, hyphenate: false)[#title]
     if subtitle != none {
       v(0.45em)
       text(size: 1.12em, fill: palette.muted, hyphenate: false)[#subtitle]
@@ -365,7 +385,7 @@
         align: (left + bottom, right + bottom),
         [
           #if title != none {
-            text(font: headingfont, size: 1.8em, weight: "semibold", tracking: -0.025em, fill: palette.fg, hyphenate: false)[
+            text(font: resolved-headingfont, size: title-size, weight: display-weight, tracking: title-tracking, fill: palette.fg, hyphenate: false)[
               #title
               #if thanks != none {
                 footnote(thanks, numbering: "*")
