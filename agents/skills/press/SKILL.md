@@ -24,7 +24,7 @@ press.nu draft.md -p -n -o draft.pdf    # plain (no footer mark)
 press.nu --clip                         # clipboard -> ~/Downloads + copy PDF to clipboard
 ```
 
-Flags: `-T/--title`, `-s/--subtitle`, `-d/--date` (`today` → `YYYY-MM-DD`), `-p/--plain`, `--raw`, `-o/--out`, `-n/--no-copy`, `-r/--reveal`, `-O/--open`.
+Flags: `-T/--title`, `-s/--subtitle`, `-d/--date` (`today` → `YYYY-MM-DD`), `-l/--lang` (`en`, `pl`, ...), `-p/--plain`, `--raw`, `-o/--out`, `-n/--no-copy`, `-r/--reveal`, `-O/--open`.
 
 ## 2. Rich Native Typst via `@local/jakmaz:0.1.0`
 

@@ -80,6 +80,7 @@ def main [
     --title (-T): string      # Document header title (also used for filename slug)
     --subtitle (-s): string   # Document header subtitle
     --date (-d): string       # Document header date ("today" -> YYYY-MM-DD)
+    --lang (-l): string       # Document language code (e.g. "en", "pl")
     --out (-o): path          # Output PDF path
     --plain (-p)              # Disable footer logo branding
     --raw                     # Treat input as plain text (preserve line breaks, ignore $math$)
@@ -124,6 +125,9 @@ def main [
     }
     if $resolved_date != null and not ($resolved_date | str trim | is-empty) {
         $pandoc_args = ($pandoc_args | append ['-M' $"date=($resolved_date)"])
+    }
+    if $lang != null and not ($lang | str trim | is-empty) {
+        $pandoc_args = ($pandoc_args | append ['-V' $"lang=($lang)"])
     }
 
     let out_path = if $input != null {

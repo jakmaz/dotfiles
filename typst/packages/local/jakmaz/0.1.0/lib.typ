@@ -110,14 +110,14 @@
   authors: (),
   keywords: (),
   date: none,
-  abstract-title: "Abstract",
+  abstract-title: auto,
   abstract: none,
   thanks: none,
   cols: 1,
   margin: (x: 2.5cm, y: 2.35cm),
   paper: "a4",
   lang: "en",
-  region: "US",
+  region: none,
   font: fonts.sans,
   headingfont: fonts.heading,
   fontsize: 10.5pt,
@@ -133,6 +133,7 @@
   brandlabel: none,
   toc: false,
   toc-depth: 3,
+  toc-title: auto,
   running-header: false,
   cover: false,
   body,
@@ -204,12 +205,26 @@
     spacing: 1.05em,
   )
 
+  let resolved-region = if region != none {
+    region
+  } else if lang == "pl" {
+    "PL"
+  } else {
+    "US"
+  }
+
+  let resolved-abstract-title = if abstract-title == auto {
+    if lang == "pl" { "Streszczenie" } else { "Abstract" }
+  } else {
+    abstract-title
+  }
+
   set text(
     font: font,
     size: fontsize,
     fill: palette.ink,
     lang: lang,
-    region: region,
+    region: resolved-region,
   )
 
   set terms(hanging-indent: 1.5em)
@@ -295,7 +310,7 @@
   set list(indent: 0.9em, body-indent: 0.55em, spacing: 0.55em)
   set enum(indent: 0.9em, body-indent: 0.55em, spacing: 0.55em)
 
-  // Clean horizontal-rule tables
+  // Clean horizontal-rule tables & restrained figure captions
   set table(
     inset: (x: 8pt, y: 6.5pt),
     stroke: (x: none, y: 0.5pt + palette.border),
@@ -303,7 +318,9 @@
   )
   show table.cell.where(y: 0): set text(weight: "semibold", fill: palette.fg, size: 0.92em)
   show table: set align(left)
-  show figure.where(kind: table): set block(width: 100%, above: 1.2em, below: 1.2em)
+  show figure: set block(above: 1.25em, below: 1.25em)
+  show figure.where(kind: table): set block(width: 100%)
+  show figure.caption: set text(size: 8.5pt, fill: palette.muted)
 
   // Optional cover page or compact split header
   if cover and title != none {
@@ -332,7 +349,7 @@
     )
     if abstract != none {
       v(2em)
-      text(size: 8.5pt, weight: "medium", fill: palette.muted)[#upper(abstract-title)]
+      text(size: 8.5pt, weight: "medium", fill: palette.muted)[#upper(resolved-abstract-title)]
       v(0.35em)
       text(fill: palette.sub)[#abstract]
     }
@@ -379,7 +396,7 @@
         below: 1.3em,
         stroke: (bottom: 0.5pt + palette.border),
       )[
-        #text(size: 8.5pt, weight: "medium", fill: palette.muted)[#upper(abstract-title)]
+        #text(size: 8.5pt, weight: "medium", fill: palette.muted)[#upper(resolved-abstract-title)]
         #v(0.3em)
         #text(fill: palette.sub)[#abstract]
       ]
@@ -388,7 +405,7 @@
 
   if toc {
     block(below: 1.6em)[
-      #outline(title: [Contents], indent: auto, depth: toc-depth)
+      #outline(title: toc-title, indent: auto, depth: toc-depth)
     ]
   }
 
