@@ -25,13 +25,112 @@ def link-item [src_name: string, dst_expr: string, dotfiles: string] {
     print $"✓ Linked ($src_name) -> ($dst_expr)"
 }
 
-def main [] {
+def ensure-agents-dirs []: nothing -> nothing {
+    let agents_dir = ($nu.home-dir | path join '.agents')
+    if ($agents_dir | path type) == 'symlink' {
+        rm $agents_dir
+    }
+
+    let skills_dir = ($agents_dir | path join 'skills')
+    if ($skills_dir | path type) == 'symlink' {
+        rm $skills_dir
+    }
+
+    mkdir $skills_dir
+}
+
+def link-custom-skills [dotfiles: string]: nothing -> nothing {
+    let skills_root = ($dotfiles | path join 'agents' 'skills')
+    if not ($skills_root | path exists) {
+        return
+    }
+
+    let custom_skills = (ls $skills_root | where type == 'dir' | get name)
+    let claude_installed = ($nu.home-dir | path join '.claude' | path exists)
+
+    print "\n🤖 Linking custom agent skills...\n"
+    for $skill_dir in $custom_skills {
+        let skill_name = ($skill_dir | path basename)
+        link-item $"agents/skills/($skill_name)" $"~/.agents/skills/($skill_name)" $dotfiles
+        if $claude_installed {
+            link-item $"agents/skills/($skill_name)" $"~/.claude/skills/($skill_name)" $dotfiles
+        }
+    }
+}
+
+def restore-locked-skills [dotfiles: string]: nothing -> nothing {
+    let lock_path = ($dotfiles | path join 'agents' '.skill-lock.json')
+    if not ($lock_path | path exists) {
+        return
+    }
+
+    let lock = (open --raw $lock_path | from json)
+    let locked_skills = ($lock.skills? | default {} | transpose name entry)
+    let missing = (
+        $locked_skills
+        | where {|row| not ($nu.home-dir | path join '.agents' 'skills' $row.name | path exists) }
+    )
+
+    if ($missing | is-empty) {
+        print "\n✓ All locked global skills already installed"
+        return
+    }
+
+    if (which bunx | is-empty) {
+        print "\n⚠️  Skipping locked skills restore: bunx is not installed"
+        return
+    }
+
+    let selected_agents = ($lock.lastSelectedAgents? | default [])
+    let agent_flags = if ($selected_agents | is-not-empty) {
+        ['-a' ...$selected_agents]
+    } else {
+        []
+    }
+
+    print $"\n📦 Restoring ($missing | length) global skill(s) from .skill-lock.json...\n"
+    for $row in $missing {
+        let name = $row.name
+        let entry = $row.entry
+        let source = if ($entry.sourceType? == 'github') {
+            $entry.source? | default ($entry.sourceUrl? | default '')
+        } else {
+            $entry.sourceUrl? | default ($entry.source? | default '')
+        }
+
+        if ($source | is-empty) {
+            print $"⚠️  Skipping ($name): missing source in .skill-lock.json"
+            continue
+        }
+
+        let upstream_name = ($entry.skillName? | default $name)
+        let rename_flags = if $upstream_name != $name { ['--rename' $name] } else { [] }
+        let args = ['skills' 'add' $source '-g' '-s' $upstream_name '--full-depth' ...$agent_flags ...$rename_flags '-y']
+
+        let result = (do {
+            hide-env -i XDG_STATE_HOME
+            ^bunx ...$args | complete
+        })
+
+        if $result.exit_code == 0 {
+            print $"✓ Restored ($name)"
+        } else {
+            print $"⚠️  Failed to restore ($name): ($result.stderr | str trim)"
+        }
+    }
+}
+
+def main [--skip-skills] {
     let dotfiles = ("." | path expand)
+
+    ensure-agents-dirs
 
     let mappings = [
         [src, dst];
-        ["agents",       "~/.agents"]
-        ["agents/AGENTS.md", "~/.codex/AGENTS.md"]
+        ["agents/AGENTS.md",        "~/.agents/AGENTS.md"]
+        ["agents/AGENTS.md",        "~/.codex/AGENTS.md"]
+        ["agents/mcp.json",         "~/.agents/mcp.json"]
+        ["agents/.skill-lock.json", "~/.agents/.skill-lock.json"]
         ["atuin",        "~/.config/atuin"]
         ["hammerspoon",  "~/.config/hammerspoon"]
         ["kanata",       "~/.config/kanata"]
@@ -60,6 +159,11 @@ def main [] {
 
     for $row in $mappings {
         link-item $row.src $row.dst $dotfiles
+    }
+
+    link-custom-skills $dotfiles
+    if not $skip_skills {
+        restore-locked-skills $dotfiles
     }
 
     # Link scripts to ~/.local/bin

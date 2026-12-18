@@ -146,6 +146,30 @@ def brewup [] {
     brew vulns --severity=high
 }
 
+def skillsup [] {
+    let lock_link = ($nu.home-dir | path join '.agents' '.skill-lock.json')
+    let dotfiles = if ($lock_link | path type) == 'symlink' {
+        $lock_link | path expand | path dirname | path dirname
+    } else {
+        $nu.home-dir | path join 'git' 'dotfiles'
+    }
+
+    let lock_rel = 'agents/.skill-lock.json'
+    let pre_dirty = (git -C $dotfiles status --porcelain -- $lock_rel | str trim | is-not-empty)
+
+    do {
+        hide-env -i XDG_STATE_HOME
+        ^bunx skills update -g
+    }
+
+    let post_dirty = (git -C $dotfiles status --porcelain -- $lock_rel | str trim | is-not-empty)
+    if $post_dirty and not $pre_dirty {
+        git -C $dotfiles commit --only -m 'chore(skills): update lockfile' -- $lock_rel
+    } else if $pre_dirty {
+        print '⚠️  Skipped auto-commit: agents/.skill-lock.json already had uncommitted changes.'
+    }
+}
+
 def --env y [...args] {
     let tmp = (mktemp -t "yazi-cwd.XXXXXX")
     yazi ...$args --cwd-file $tmp

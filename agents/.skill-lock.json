@@ -1,126 +1,4 @@
 {
-  "version": 3,
-  "skills": {
-    "nushell-pro": {
-      "source": "hustcer/nushell-pro",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/hustcer/nushell-pro.git",
-      "skillPath": "SKILL.md",
-      "skillFolderHash": "a560c2c218edc4bf71c5d5993ea88f98756eb032",
-      "installedAt": "2026-08-15T20:47:21.022Z",
-      "updatedAt": "2026-08-15T20:47:21.022Z"
-    },
-    "find-skills": {
-      "source": "vercel-labs/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/vercel-labs/skills.git",
-      "skillPath": "skills/find-skills/SKILL.md",
-      "skillFolderHash": "76a98a285cb0434f3d39e1a873823556330e398b",
-      "installedAt": "2026-08-15T20:47:27.714Z",
-      "updatedAt": "2026-08-15T20:47:27.714Z"
-    },
-    "typst": {
-      "source": "lucifer1004/claude-skill-typst",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lucifer1004/claude-skill-typst.git",
-      "skillPath": "skills/typst/SKILL.md",
-      "skillFolderHash": "4f2c3a83d58dbb62d3dea0e41e9a6e327cfdd1f8",
-      "installedAt": "2026-08-15T20:47:33.878Z",
-      "updatedAt": "2026-08-15T20:47:33.878Z"
-    },
-    "postgresql-table-design": {
-      "source": "wshobson/agents",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/wshobson/agents.git",
-      "skillPath": "plugins/database-design/skills/postgresql/SKILL.md",
-      "skillFolderHash": "af5f00c55b492ba36ea67d34393fb3003ad320d2",
-      "installedAt": "2026-08-15T20:47:52.983Z",
-      "updatedAt": "2026-08-15T20:47:52.983Z"
-    },
-    "use-railway": {
-      "source": "railwayapp/railway-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/railwayapp/railway-skills.git",
-      "skillPath": "plugins/railway/skills/use-railway/SKILL.md",
-      "skillFolderHash": "bb3efd4b3dc2f5e1c23782d0ecc6bac0280800ca",
-      "installedAt": "2026-08-15T20:53:47.671Z",
-      "updatedAt": "2026-08-15T20:53:47.671Z"
-    },
-    "frontend-design": {
-      "source": "anthropics/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/anthropics/skills.git",
-      "skillPath": "skills/frontend-design/SKILL.md",
-      "skillFolderHash": "0d5b74a14bdf3ebcd64f352d06376a2ef05ed296",
-      "pluginName": "example-skills",
-      "installedAt": "2026-08-15T20:54:34.886Z",
-      "updatedAt": "2026-08-15T20:54:34.886Z"
-    },
-    "framer-motion-animator": {
-      "source": "patricio0312rev/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/patricio0312rev/skills.git",
-      "skillPath": "frontend/framer-motion-animator/SKILL.md",
-      "skillFolderHash": "6a87b2e36a814f630f15f887efa28a19094ee45c",
-      "installedAt": "2026-08-15T20:55:38.554Z",
-      "updatedAt": "2026-08-15T20:55:38.554Z"
-    },
-    "cli-just": {
-      "source": "paulrberg/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/paulrberg/agent-skills.git",
-      "skillPath": "skills/cli-just/SKILL.md",
-      "skillFolderHash": "ee473c0bb7c6ade1fb9b3319fb0ed98234d2a2d1",
-      "installedAt": "2026-08-15T20:56:08.343Z",
-      "updatedAt": "2026-08-15T20:56:08.343Z"
-    },
-    "transitions-dev": {
-      "source": "Jakubantalik/transitions.dev",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/Jakubantalik/transitions.dev.git",
-      "skillPath": "skills/transitions-dev/SKILL.md",
-      "skillFolderHash": "c942e6c9cbabf11ae8d28ec3717b4f108f0ad230",
-      "installedAt": "2026-08-22T11:36:25.902Z",
-      "updatedAt": "2026-08-22T11:36:25.902Z"
-    },
-    "transitions-polish": {
-      "source": "Jakubantalik/transitions.dev",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/Jakubantalik/transitions.dev.git",
-      "skillPath": "skills/transitions-polish/SKILL.md",
-      "skillFolderHash": "afd053fa85269d70d7e76f56321d7eb5bebde212",
-      "installedAt": "2026-08-22T11:36:25.904Z",
-      "updatedAt": "2026-08-22T11:36:25.904Z"
-    },
-    "brandkit": {
-      "source": "Leonxlnx/taste-skill",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/Leonxlnx/taste-skill.git",
-      "skillPath": "skills/brandkit/SKILL.md",
-      "skillFolderHash": "d278ff748cafab01e4ae5dd7758fc0b53258621c",
-      "installedAt": "2026-09-14T04:47:55.064Z",
-      "updatedAt": "2026-09-14T04:47:55.064Z"
-    },
-    "design-taste-frontend": {
-      "source": "Leonxlnx/taste-skill",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/Leonxlnx/taste-skill.git",
-      "skillPath": "skills/taste-skill/SKILL.md",
-      "skillFolderHash": "a6d128e53b4ec0238baee751dde33bf707adb5ec",
-      "installedAt": "2026-09-14T04:47:55.073Z",
-      "updatedAt": "2026-09-14T04:47:55.073Z"
-    },
-    "humanizer": {
-      "source": "blader/humanizer",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/blader/humanizer.git",
-      "skillPath": "SKILL.md",
-      "skillFolderHash": "9862685f575c65a8247f90369951df1b3416e3d6",
-      "pluginName": "humanizer",
-      "installedAt": "2026-09-15T04:39:30.910Z",
-      "updatedAt": "2026-09-15T04:39:30.910Z"
-    }
-  },
   "dismissed": {
     "findSkillsPrompt": true
   },
@@ -138,5 +16,129 @@
     "opencode",
     "warp",
     "zed"
-  ]
+  ],
+  "skills": {
+    "cli-just": {
+      "commit": "ed0babdfde091e7324820c86548cd972c799c054",
+      "installedAt": "2026-08-15T20:56:08.343Z",
+      "skillFolderHash": "05610e47ae1b0245d40b9ac4b4103ee7fca6ec08",
+      "skillPath": "skills/cli-just/SKILL.md",
+      "source": "paulrberg/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/paulrberg/agent-skills.git",
+      "updatedAt": "2026-12-18T08:13:11.287Z"
+    },
+    "design-taste-frontend": {
+      "commit": "bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb",
+      "installedAt": "2026-09-14T04:47:55.073Z",
+      "skillFolderHash": "de5b177299737cfe1239e655fc0f38251b01bd3e",
+      "skillPath": "skills/taste-skill/SKILL.md",
+      "source": "Leonxlnx/taste-skill",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/Leonxlnx/taste-skill.git",
+      "updatedAt": "2026-12-18T08:13:52.592Z"
+    },
+    "find-skills": {
+      "commit": "97dc068369c333513f644050f39315cb745d73d4",
+      "installedAt": "2026-08-15T20:47:27.714Z",
+      "skillFolderHash": "58cfe75d8ea41708ad2d4b8e8985e1c6358b3c68",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "source": "vercel-labs/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/skills.git",
+      "updatedAt": "2026-12-18T08:12:56.894Z"
+    },
+    "framer-motion-animator": {
+      "installedAt": "2026-08-15T20:55:38.554Z",
+      "skillFolderHash": "6a87b2e36a814f630f15f887efa28a19094ee45c",
+      "skillPath": "frontend/framer-motion-animator/SKILL.md",
+      "source": "patricio0312rev/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/patricio0312rev/skills.git",
+      "updatedAt": "2026-08-15T20:55:38.554Z"
+    },
+    "frontend-design": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "installedAt": "2026-08-15T20:54:34.886Z",
+      "pluginName": "example-skills",
+      "skillFolderHash": "d79e2a5bb4df4a386c2adcdd9ab8709bba28c3f6",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/anthropics/skills.git",
+      "updatedAt": "2026-12-18T08:13:06.318Z"
+    },
+    "humanizer": {
+      "commit": "a7d8ee075f06e624024beac0d4485b179a5e16ab",
+      "installedAt": "2026-09-15T04:39:30.910Z",
+      "pluginName": "humanizer",
+      "skillFolderHash": "a7d8ee075f06e624024beac0d4485b179a5e16ab",
+      "skillPath": "SKILL.md",
+      "source": "blader/humanizer",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/blader/humanizer.git",
+      "updatedAt": "2026-12-18T08:14:13.034Z"
+    },
+    "nushell-pro": {
+      "commit": "81f2cdc2799696bbf6d5cd1948242bba7b018146",
+      "installedAt": "2026-08-15T20:47:21.022Z",
+      "skillFolderHash": "81f2cdc2799696bbf6d5cd1948242bba7b018146",
+      "skillPath": "SKILL.md",
+      "source": "hustcer/nushell-pro",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/hustcer/nushell-pro.git",
+      "updatedAt": "2026-12-18T08:12:48.060Z"
+    },
+    "postgresql-table-design": {
+      "commit": "ec7a90c03fcb6a453bf79e14de611b23d04c1c53",
+      "installedAt": "2026-08-15T20:47:52.983Z",
+      "skillFolderHash": "15f9d6713b43271f938906fd2ea81d1d01a6d9cb",
+      "skillPath": "plugins/database-design/skills/postgresql-table-design/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/wshobson/agents.git",
+      "updatedAt": "2026-12-18T08:12:57.714Z"
+    },
+    "transitions-dev": {
+      "commit": "cb28b017e304859116f47d4758e429fe27b69ba7",
+      "installedAt": "2026-08-22T11:36:25.902Z",
+      "skillFolderHash": "d3cf88ef571135c9ecb659d2051cb579995f3aae",
+      "skillPath": "skills/transitions-dev/SKILL.md",
+      "source": "Jakubantalik/transitions.dev",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/Jakubantalik/transitions.dev.git",
+      "updatedAt": "2026-12-18T08:13:11.607Z"
+    },
+    "transitions-polish": {
+      "commit": "cb28b017e304859116f47d4758e429fe27b69ba7",
+      "installedAt": "2026-08-22T11:36:25.904Z",
+      "skillFolderHash": "25c1adb387f6cd2d9d5052b9b0b20f1183ef2c25",
+      "skillPath": "skills/transitions-polish/SKILL.md",
+      "source": "Jakubantalik/transitions.dev",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/Jakubantalik/transitions.dev.git",
+      "updatedAt": "2026-12-18T08:13:11.802Z"
+    },
+    "typst": {
+      "commit": "cd1c2cc7608b85a4f98386480c6312159457fe83",
+      "installedAt": "2026-08-15T20:47:33.878Z",
+      "skillFolderHash": "7bc7310babb4be182f0afc8ea69a760bca67011f",
+      "skillPath": "skills/typst/SKILL.md",
+      "source": "lucifer1004/claude-skill-typst",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lucifer1004/claude-skill-typst.git",
+      "updatedAt": "2026-12-18T08:12:57.560Z"
+    },
+    "use-railway": {
+      "commit": "a4064f24f16d856f74d4183abacb876533776c82",
+      "installedAt": "2026-08-15T20:53:47.671Z",
+      "skillFolderHash": "0072a7fd1fbd0788f2b97b27f609ec9306930d0f",
+      "skillPath": "plugins/railway/skills/use-railway/SKILL.md",
+      "source": "railwayapp/railway-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/railwayapp/railway-skills.git",
+      "updatedAt": "2026-12-18T08:13:06.244Z"
+    }
+  },
+  "version": 3
 }
