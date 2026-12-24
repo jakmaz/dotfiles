@@ -129,6 +129,7 @@ alias cp = cp -r
 alias vim = nvim
 alias cd = z
 alias press = press.nu
+alias notify = notify.nu
 
 # Custom commands with args or specific behavior.
 alias myip = curl ifconfig.me
